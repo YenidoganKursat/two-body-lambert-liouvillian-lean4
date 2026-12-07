@@ -1,0 +1,22 @@
+\section{Discussion and open problems}
+\label{sec:discussion}
+
+The obstruction rests on a simple local fact: the kernel differential $(a + x^{-1} - bx^{-2})\,dx$ has no simple pole, whereas every $\cstep{lambertLike}$ generator produces one at a suitable place. The rest of the argument transports this fact through towers and onto the physical motion. Working with relative derivations, discrete valuation rings and formal Laurent series rather than with curves and K\"ahler differentials kept every step elementary enough to formalize completely.
+
+The following questions remain open.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Larger towers.} Allow further step types, for example generalized Lambert functions $Dg = c\,Q(g)$ with other rational $Q$~\cite{mezo2017}, elliptic functions, or Painlev\'e transcendents. Decide whether $B_{\kappa_1}$ and $B_{\kappa_2}$ are algebraically independent for $\kappa_1 \neq \kappa_2$.
+  \item \emph{General kernels.} Formalize \cref{rem:laurent-kernels}.
+  \item \emph{Single components.} Under a nondegeneracy condition on the initial data relative to a unit vector $\mathbf{u}$, prove that the projection $\ip{\vr(t)}{\mathbf{u}}$ alone is transcendental over all towers when $K \neq 0$ and $e \neq 0$.
+  \item \emph{Perturbed problems.} Test whether the same method obstructs closed-form time laws for post-Newtonian corrections, the Stark problem, or the Euler two-centre problem.
+  \item \emph{Software.} A compiled kernel would make the universal solver suitable for large-scale use, for instance as the Kepler step in Wisdom--Holman splittings.
+\end{enumerate}
+
+\section*{Acknowledgements}
+The author thanks the developers of Lean and \texttt{mathlib}~\cite{demoura2021,mathlib2020}, NumPy, SciPy~\cite{virtanen2020}, \texttt{mpmath}~\cite{mpmath2023}, SymPy~\cite{meurer2017} and Matplotlib.
+
+\section*{Use of AI tools}
+The proof architecture, the Lean formalization, the Python package and the manuscript were developed with the assistance of large language models (Gemini, GPT). The review leading to version~1.0.1 was carried out with Claude; it covered the corrections to the Python package, the continuous-integration checks and the revision of this manuscript. The author takes full responsibility for the content. The correctness of the formalized results does not depend on these tools, since it is checked by the Lean kernel.
+
+\section*{Data and code availability}
+All Lean sources, the Python package, benchmark scripts, raw results and the \LaTeX{} source of this paper are available under the MIT licence at \url{https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4}.

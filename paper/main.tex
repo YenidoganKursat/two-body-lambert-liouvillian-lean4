@@ -1,150 +1,43 @@
-\documentclass[10pt, a4paper]{article}
+\documentclass[11pt, a4paper]{amsart}
 \input{preamble}
 
 \begin{document}
 
-% =============================================================================
-% TITLE PAGE (Independent Research Monograph — No Conference Venue)
-% =============================================================================
-\begin{titlepage}
-\thispagestyle{empty}
-\vspace*{0.2cm}
+\title[Two-body problem over Lambert--Liouvillian towers]{Non-expressibility of the Newtonian two-body problem over finite Lambert--Liouvillian towers, with a formally verified universal solution}
 
-\noindent{\color{MonographNavy}\rule{\linewidth}{1.8pt}}
-\vspace{0.22cm}
-\begin{flushleft}
-  {\small\sffamily\bfseries\color{MonographTeal} INDEPENDENT RESEARCH MONOGRAPH \quad$\cdot$\quad MACHINE-VERIFIED IN LEAN 4 (v4.33.0)}
-\end{flushleft}
-\vspace{0.35cm}
+\author{K\"ur\c{s}at Yenido\u{g}an}
+\address{Independent researcher}
+\email{yenidogankursat@gmail.com}
+\urladdr{https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4}
 
-\begin{flushleft}
-  {\fontsize{20.5}{25.2}\selectfont\bfseries\color{MonographNavy}
-  Exact Universal Solution, All-Order Derivative Closure, and Non-Expressibility of the Newtonian Two-Body Problem Over Finite Lambert--Liouvillian Towers}
-\end{flushleft}
-\vspace{0.18cm}
-\begin{flushleft}
-  {\normalsize\itshape\color{MonographSlate}
-  Complete Differential-Algebraic Proofs, Unconditional DVR Uniformization, Machine-Checked Lean~4 Formalization, Universal Python Solver, and High-Precision Integrator Benchmarks}
-\end{flushleft}
+\date{December 2026. Version 1.0.1}
 
-\vspace{0.48cm}
-\noindent{\color{RuleGray}\rule{\linewidth}{0.8pt}}
-\vspace{0.38cm}
+\subjclass[2020]{Primary 70F05, 12H05; Secondary 33E99, 68V20, 70-08}
+\keywords{Two-body problem, Kepler equation, universal variables, Lambert $W$ function, Wright $\omega$ function, Liouvillian extensions, differential algebra, discrete valuation rings, Lean~4}
 
-\begin{flushleft}
-  {\Large\bfseries K\"ur\c{s}at Yenido\u{g}an}\\[4pt]
-  {\small\color{MonographSlate}
-  Independent Researcher \quad$\cdot$\quad \href{mailto:yenidogankursat@gmail.com}{\texttt{yenidogankursat@gmail.com}}\\[2pt]
-  Repository: \href{https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4}{\texttt{github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4}}\\[2pt]
-  December 2026 \quad$\cdot$\quad Release v1.0 (MIT License)}
-\end{flushleft}
+\begin{abstract}
+We study the Newtonian two-body problem $\ddot{\vr} = -\mu\vr/\norm{\vr}^3$ from two complementary directions. First, using entire universal functions $S_K, C_K, D_K$ that never divide by the energy constant $K = \norm{\vv_0}^2 - 2\mu/\norm{\vr_0}$, we give a single treatment of the universal-variable solution valid in every regime: existence, uniqueness and maximality of the collision-free solution, its real-analyticity (jointly in $K$ across $K=0$), the parabolic, circular and collision cases, and an integer-polynomial closure $\vr^{(n)} = A_n\vr + B_n\vv$ for all time derivatives. These results are classical in substance; the contribution is a uniform, division-free account and its complete formal verification. Second, with $H = e^{ks}$, $k^2 = K$, the Sundman clock equation becomes the two-pole kernel $y = aH + b/H + \log H$ with $ab = -e^2/4$. We prove that, in any differential field of characteristic zero, a solution of $Dx = x^2/(ax^2 + x - b)$ with nonzero constants $a, b$ is transcendental over every finite tower of algebraic extensions, primitives, exponentials of primitives, and Lambert-$W$ or Wright-$\omega$ extensions. The proof combines a commuting relative derivation, an elementary construction of local uniformization through discrete valuation rings, and a residue comparison in formal Laurent series. Consequently, whenever $K \neq 0$ and $e \neq 0$, including radial collision orbits, the distance $\norm{\vr(t)}$ lies in no such tower, and the three components of $\vr(t)$, $\vv(t)$ or $\ddot{\vr}(t)$ cannot all do so. Unless explicitly stated otherwise, every result is formalized in Lean~4 with \texttt{mathlib}; the development has 7{,}717 lines and depends only on the standard axioms. A Python implementation, validated against 80-digit references, accompanies the paper.
+\end{abstract}
 
-\vspace{0.55cm}
+\maketitle
 
-\begin{tcolorbox}[
-  colback=BoxBgBlue, colframe=MonographNavy,
-  boxrule=0.6pt, leftrule=3.0pt, arc=2pt,
-  top=7pt, bottom=7pt, left=10pt, right=10pt
-]
-\footnotesize
-\textbf{Artifact \& Verification Snapshot (Independent Publication --- Not Submitted to Any Conference)}\\[4pt]
-\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
-\textbf{Proof Assistant:} & Lean~4 \texttt{v4.33.0} &
-\textbf{Lean Size:} & 7,717 lines (16 files) \\
-\textbf{Mathlib Commit:} & \texttt{db584cd6d46c} &
-\textbf{Theorems:} & A, B, C, D + B11 + $C^\omega$ + A24 \\
-\textbf{Unproved Gaps:} & 0 \texttt{sorry}/\texttt{admit}/\texttt{axiom} &
-\textbf{Axiom Audit:} & 58/58 standard axioms only \\
-\textbf{Python Library:} & \texttt{twobody-exact} (89 tests) &
-\textbf{Oracle:} & 80-digit \texttt{mpmath} (7 figs.)
-\end{tabularx}
-\end{tcolorbox}
-
-\vspace{0.35cm}
-
-\begin{tcolorbox}[
-  colback=BoxBgGray, colframe=MonographSlate,
-  boxrule=0.5pt, leftrule=2.5pt, arc=2pt,
-  top=7pt, bottom=7pt, left=10pt, right=10pt
-]
-\footnotesize
-\textbf{Authorship \& AI Collaboration Transparency Note.}
-K\"ur\c{s}at Yenido\u{g}an is the sole author of this monograph and bears full responsibility for its scope, framing, scientific claims, and repository release. The mathematical proof architecture, algebraic debugging, Lean~4 formalization, Python implementation, numerical benchmark suite, and LaTeX exposition were developed through sustained interactive collaboration with \textbf{Gemini} and \textbf{GPT}. Crucially, trust in the mathematical theorems does \emph{not} rely on any language model or on human inspection alone: every theorem reported here is independently checked from first principles by the Lean~4.33 kernel using exclusively the three standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
-\end{tcolorbox}
-
-\vfill
-
-\begin{flushleft}
-{\footnotesize\color{MonographSlate}
-\textbf{MSC 2020:} 70F05 (Two-body problems), 12H05 (Differential algebra), 33E99 (Special functions), 68V20 (Formalization of mathematics), 65L06 (Runge--Kutta and multistep methods).\\[2pt]
-\textbf{Keywords:} Newtonian two-body problem; Kepler's equation; Sundman regularization; universal Stumpff functions; Lambert $W$ function; Wright $\omega$ function; Liouvillian extensions; discrete valuation rings; Lean~4; symplectic integrators.}
-\end{flushleft}
-\vspace{0.12cm}
-\noindent{\color{MonographNavy}\rule{\linewidth}{1.2pt}}
-\end{titlepage}
-
-% =============================================================================
-% FRONT MATTER: BILINGUAL ABSTRACT (EN + TR)
-% =============================================================================
-\pagenumbering{roman}
-\setcounter{page}{1}
-
-\section*{Abstract}
-\addcontentsline{toc}{section}{Abstract}
-
-This monograph presents a self-contained, fully machine-verified treatment of the classical Newtonian two-body problem combining two perspectives: its \emph{exact universal parametric solution} (including real-analyticity and all-order physical derivatives) and an \emph{unconditional differential-algebraic obstruction} proving that the physical trajectory cannot be expressed in finite closed form using elementary functions, integrals, exponentials, algebraic functions, standard Lambert~$W$, or Wright~$\omega$ nested to any finite depth.
-
-Concretely, we formalize and give complete step-by-step proofs for four main theorems inside Lean~4 (\texttt{v4.33.0}) plus \texttt{mathlib4}:
-\begin{enumerate}
-  \item \textbf{Main Theorem A (Universal Exact Solution, $C^\omega$ Analyticity, and Complete Classification of Exceptions; classical astrodynamics formalized).} Using the entire universal functions $S_K, C_K, D_K$ parametrized by the specific energy constant $K = \|\vv_0\|^2 - 2\mu/R$ without any division by $K$, we solve the relative Newtonian initial-value problem $\vr'' = -\mu \vr / \|\vr\|^3$ uniformly across elliptic ($K<0$), parabolic ($K=0$), hyperbolic ($K>0$), and radial collision ($h^2 = 0$) regimes via the strictly increasing Sundman clock $F(s) = R S_K(s) + p C_K(s) + \mu D_K(s) = t - t_0$. We prove existence, uniqueness, maximality via a Green-function formula, full $C^\omega$ real-analyticity via Stumpff-type entire series, the exact zero-energy Cardano cubic inverse ($K=0$, \textbf{A23}), the bivariate real-analytic implicit function theorem across $K=0$ (\textbf{A24}), the elementary circular orbit ($e^2=0$, \textbf{A25}), global collision-free bijectivity for $h^2>0$ (\textbf{A27}), the exact Sundman collision power law $\varrho(s)/|t - t_c|^{2/3} \to (9\mu/2)^{1/3}$ (\textbf{A28}), and recovery of absolute positions $\vr_1, \vr_2$ (\textbf{A29}).
-  \item \textbf{Main Theorem B (Unconditional Arbitrary Finite Lambert--Liouvillian Tower Obstruction; core mathematical theorem).} In any characteristic-zero differential field $(\Omega, D)$ with constants $C = \ker D$, let $a, b \in C \setminus \{0\}$ and let $x \in \Omega$ satisfy $x \neq 0$, $ax^2 + x - b \neq 0$, and the two-pole kernel differential equation $Dx = x^2/(ax^2 + x - b)$ (locally equivalent to inverting $y = ax + b/x + \log x$). Then $x$ is \emph{transcendental} over every subfield $F_N$ reachable from $C(y)$ by an arbitrary finite sequence of algebraic extensions ($\cstep{Alg}$), primitives ($\cstep{Prim}$), exponentials of integrals ($\cstep{ExpInt}$), and Lambert-$W$/Wright-$\omega$-like extensions ($\cstep{LambertLike}$, $Dg = c\,g/(1+g)$). The proof requires \emph{no} external algebraic-geometry oracle: local uniformization (\textbf{B11}) is built unconditionally via Dedekind integral closure, discrete valuation ring localization, and recursive formal power-series embeddings. A holomorphic Taylor-germ bridge transfers the theorem to an explicit inductive syntax tree (\leanid{LLWExpr}) of closed-form expressions, and sharp counterexamples show that relaxing either $a \neq 0$ or $b \neq 0$ collapses the obstruction to standard Lambert~$W$ or $\exp$, while coalesced critical points ($1 + 4ab = 0$) remain obstructed.
-  \item \textbf{Main Theorem C (All-Order Physical Derivative Closure; classical recurrence formalized).} On every collision-free open interval, $\vr^{(n)}(t) = A_n(\mu, K, u, P)\,\vr(t) + B_n(\mu, K, u, P)\,\vv(t)$ for all $n \ge 0$, where $u = \|\vr\|^{-1}$, $P = \ip{\vr}{\vv}$, and $A_n, B_n \in \Z[\mu, K, u, P]$ are explicitly verified up to $n=6$.
-  \item \textbf{Main Theorem D (Physical Non-Expressibility of $\varrho, \vr, \vv, \va$).} Whenever $K \neq 0$ and $e^2 = 1 + Kh^2/\mu^2 \neq 0$---including elliptic non-circular ($0<e^2<1$), hyperbolic ($e^2>1$), and nonzero-energy radial collision ($h^2=0, e^2=1$) orbits---the complex Sundman clock reduces to the two-pole kernel with $ab = -e^2/4 \neq 0$. Both abstractly and concretely via 3D formal Taylor series inside $(\Laurent{\C}{X}, \partial_X)$ around \emph{any} collision-free epoch $t_\ast$, $\varrho(t)$ is transcendental over every finite Lambert--Liouvillian tower, and the three components of $\vr(t)$, $\vv(t)$, or $\va(t)$ cannot simultaneously lie in finite towers (with careful note of the single-component caveat).
-\end{enumerate}
-
-The entire Lean~4 codebase (7,717 lines, 16 modules) compiles cleanly with zero errors, zero warnings, zero \texttt{sorry}/\texttt{admit}/custom axioms, and 58/58 audited theorems depending strictly on standard core axioms. Alongside the proof, we provide a clean, minimal-API Python package (\texttt{twobody-exact}, 89/89 passing tests) and a reproducible benchmark suite comparing the exact universal solver against \texttt{DOP853}, \texttt{Radau}, \texttt{RK45}, Yoshida-6, Yoshida-8, \texttt{RK4}, and a 70-digit Taylor integrator (built from the exact $A_n, B_n$ polynomials) against an 80-digit \texttt{mpmath} oracle. In line with strict scientific discipline, all numerical benchmarks serve exclusively as empirical accuracy and performance validation, never as substitutes for formal proof. We also explicitly record author reflections on the research process, proof pitfalls discovered along the way, and open directions.
-
-\vspace{0.4cm}
-\noindent{\color{RuleGray}\rule{\linewidth}{0.5pt}}
-\vspace{0.2cm}
-
-\section*{\"{O}zet (Turkish Summary)}
-\addcontentsline{toc}{section}{\"{O}zet (Turkish Summary)}
-
-Bu monografi, klasik Newton iki-cisim problemini hem \emph{tam evrensel parametrik \c{c}\"oz\"um\"u} hem de \emph{sonlu kapal\i-form imk\^ans\i zl\i \u{g}\i} a\c{c}\i s\i ndan b\"ut\"unc\"ul olarak ele almakta ve t\"um ispatlar\i\ Lean~4 (\texttt{v4.33.0}) + \texttt{mathlib4} ortam\i nda ko\c{s}ulsuz bi\c{c}imde makine-do\u{g}rulamal\i\ (kernel-verified) olarak sunmaktad\i r.
-
-Enerji sabiti $K = \|\vv_0\|^2 - 2\mu/R$'ye b\"olme yapmayan tam (entire) evrensel $S_K, C_K, D_K$ fonksiyonlar\i\ ve Sundman saat denklemi $F(s) = R S_K(s) + p C_K(s) + \mu D_K(s) = t - t_0$ ile eliptik ($K<0$), parabolik ($K=0$), hiperbolik ($K>0$) ve radyal \c{c}arp\i \c{s}ma ($h^2=0$) rejimleri tek \c{c}at\i\ alt\i nda \c{c}\"oz\"ul\"ur; $C^\omega$ reel-analitiklik, $K=0$ Cardano k\"ubik tersi (\textbf{A23}), $K=0$ etraf\i nda iki de\u{g}i\c{s}kenli analitik kapal\i\ fonksiyon teoremi (\textbf{A24}), dairesel y\"or\"unge (\textbf{A25}), $h^2>0$ k\"uresel \c{c}arp\i \c{s}mas\i zl\i k (\textbf{A27}) ve $\varrho(s)/|t-t_c|^{2/3} \to (9\mu/2)^{1/3}$ \c{c}arp\i \c{s}ma asimptoti\u{g}i (\textbf{A28}) ispatlan\i r (\textbf{Ana Teorem~A}). T\"um mertebeden fiziksel t\"urevler $\vr^{(n)}(t) = A_n \vr(t) + B_n \vv(t)$ bi\c{c}iminde $A_n, B_n \in \Z[\mu,K,u,P]$ polinomlar\i yla kapal\i\ olarak ifade edilir (\textbf{Ana Teorem~C}).
-
-\c{C}al\i \c{s}man\i n temel \"ozg\"un matematiksel sonucunu olu\c{s}turan \textbf{Ana Teorem~B}, s\i f\i r karakteristikli herhangi bir diferansiyel cisimde $a,b \in C \setminus \{0\}$ i\c{c}in $y = ax + b/x + \log x$ \c{c}ekirde\u{g}inin diferansiyel kar\c{s}\i l\i \u{g}\i\ olan $Dx = x^2/(ax^2+x-b)$ \c{c}\"oz\"um\"un\"un; cebirsel geni\c{s}lemeler, integraller ($\cstep{Prim}$), \"ustel-integraller ($\cstep{ExpInt}$) ve standart Lambert~$W$ / Wright~$\omega$ ad\i mlar\i yla ($\cstep{LambertLike}$) kurulan \emph{keyfi sonlu uzunluktaki} t\"um kuleler \"uzerinde a\c{s}k\i n (transcendental) oldu\u{g}unu ko\c{s}ulsuz DVR yerel d\"uzg\"unle\c{s}tirmesi (\textbf{B11}) ile ispatlar. \textbf{Ana Teorem~D}, bu engeli $K \neq 0$ ve $e^2 \neq 0$ olan t\"um fiziksel y\"or\"ungelere ($ab = -e^2/4 \neq 0$) aktararak $\varrho(t)$'nin ve e\c{s}zamanl\i\ olarak $\vr(t), \vv(t), \va(t)$ vekt\"orlerinin \"u\c{c} bile\c{s}eninin hi\c{c}bir sonlu Lambert--Liouvillian kulesinde yer alamayaca\u{g}\i n\i\ g\"osterir. \texttt{TwoBodyProof} (7.717 sat\i r, 0~\texttt{sorry}, 58/58 standart aksiyom) yan\i nda sade bir Python k\"ut\"uphanesi (\texttt{twobody-exact}, 89/89 test) ve 80 basamakl\i\ \texttt{mpmath} referans\i na kar\c{s}\i\ y\"uksek hassasiyetli n\"umerik integrat\"or k\i yaslamalar\i\ (\texttt{DOP853}, \texttt{Radau}, \texttt{RK45}, Yoshida-6/8, \texttt{RK4}, Taylor-$p$) sunulmaktad\i r.
-
-\clearpage
+\setcounter{tocdepth}{1}
 \tableofcontents
-\clearpage
-\listoffigures
-\listoftables
-\clearpage
 
-% =============================================================================
-% MAIN BODY
-% =============================================================================
-\pagenumbering{arabic}
-\setcounter{page}{1}
+\input{sections/01_introduction}
+\input{sections/02_towers}
+\input{sections/03_uniformization}
+\input{sections/04_obstruction}
+\input{sections/05_universal_solution}
+\input{sections/06_derivatives_nonexpressibility}
+\input{sections/07_formalization}
+\input{sections/08_numerics}
+\input{sections/09_discussion}
 
-\input{sections/sec01_02_intro_related}
-\input{sections/sec03_05_algebra_dvr}
-\input{sections/sec06_08_laurent_bridge}
-\input{sections/sec09_11_mechanics}
-\input{sections/sec12_lean_audit}
-\input{sections/sec13_python_benchmarks}
-\input{sections/sec14_reflections_appendices}
-
-% =============================================================================
-% BIBLIOGRAPHY
-% =============================================================================
-\clearpage
-\addcontentsline{toc}{section}{References}
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+\input{sections/appendices}
 
 \end{document}

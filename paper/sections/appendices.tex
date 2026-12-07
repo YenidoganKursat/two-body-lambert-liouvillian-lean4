@@ -1,0 +1,121 @@
+\section{Selected Lean sources}
+\label{app:lean}
+
+The listings below are copied verbatim from the Lean sources by a script in the repository (\texttt{paper/\allowbreak extract\_\allowbreak snippets.py}). Line numbers refer to the source files.
+
+\lstinputlisting[style=leanstyle, firstnumber=36, label={lst:tower-defs},
+  caption={Allowed steps and reachable subfields (\texttt{Algebra/Tower.lean}).}]{snippets/tower_defs.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=193,
+  caption={The Lambert $W$ differential relation, \cref{lem:B04} (\texttt{Algebra/Tower.lean}).}]{snippets/tower_lambert_ode.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=232,
+  caption={Induction over towers in the proof of \cref{thm:B} (\texttt{Algebra/Tower.lean}).}]{snippets/tower_main_B.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=413,
+  caption={The constant ratio $h \in C \setminus \{0\}$, step B09 of \cref{thm:B09} (\texttt{Algebra/RelativeDerivation.lean}).}]{snippets/reld_constant_ratio.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=410,
+  caption={Absence of simple poles, \cref{lem:B13}(d) (\texttt{Algebra/LaurentLocal.lean}).}]{snippets/laurent_no_simple_pole.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=194,
+  caption={The three cases of \cref{thm:B16}, including the place $z = g$ for $\mathsf{lambertLike}$ (\texttt{Algebra/PoleObstruction.lean}).}]{snippets/pole_cases.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=747,
+  caption={Local uniformization for finite extensions, \cref{thm:B11} (\texttt{Algebra/Uniformization.lean}).}]{snippets/unif_general.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=81,
+  caption={The expression language \texttt{LLWExpr} (\texttt{Analysis/ExpressionTower.lean}).}]{snippets/expr_syntax.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=477,
+  caption={The analytic inverse-function step of \cref{thm:A24} (\texttt{Mechanics/Exceptions.lean}).}]{snippets/exc_analytic_a24.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=258,
+  caption={\Cref{thm:C} (\texttt{Mechanics/DerivativeClosure.lean}).}]{snippets/deriv_main_C.lean}
+
+\lstinputlisting[style=leanstyle, firstnumber=165,
+  caption={The deduction $H \to \varrho \to \vr \to \vv \to \va$ in \cref{thm:D-abstract} (\texttt{Mechanics/NonExpressibility.lean}).}]{snippets/nonexp_main_D.lean}
+
+\section{Reproduction and axiom audit}
+\label{app:axioms}
+
+\begin{lstlisting}[style=plainlog]
+git clone https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4.git
+cd two-body-lambert-liouvillian-lean4
+lake exe cache get && lake build --wfail          # Lean 4.33.0 + mathlib
+lake env lean AxiomAudit.lean | tee axioms.log
+python3 scripts/check_axioms.py AxiomAudit.lean axioms.log
+pip install -e "./python[dev]" && pytest -q python/tests   # 97 tests
+python benchmarks/run_benchmarks.py && python benchmarks/generate_figures.py
+python paper/extract_snippets.py && (cd paper && latexmk -pdf main.tex)
+\end{lstlisting}
+
+Output of \texttt{lake env lean AxiomAudit.lean} (58 declarations; the prefix \texttt{TwoBodyProof.} is part of each name):
+
+\begin{lstlisting}[style=plainlog, basicstyle=\ttfamily\tiny]
+'TwoBodyProof.algebraic_derivation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.FieldDerivation.stable_of_isAlgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.extend_derivation_simple_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.mutual_algebraicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.exists_relative_derivation_constant_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.uniformization_at_zero_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.uniformization_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.laurentRes_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.laurent_logDeriv_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.targetLocal_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.targetLocal_no_simple_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.transfer_relative_to_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.one_step_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.lambert_w_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.target_transcendental_over_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.target_not_mem_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.target_transcendental_over_base_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.main_theorem_B_finite_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.main_theorem_B_mathlib_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.log_inverse_iff_target_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.expression_to_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.expression_not_eq_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.analytic_ode_solution_not_in_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.analytic_log_inverse_not_in_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.sharp_exception_b_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.sharp_exception_a_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.sharp_exception_both_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.coalesced_critical_points_still_obstructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.universal_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.univS_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.TwoBodyIVP.norm_candQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.TwoBodyIVP.hasDerivAt_invS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.TwoBodyIVP.hasDerivAt_physR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.TwoBodyIVP.hasDerivAt_physV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.TwoBodyIVP.unique_and_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.hyperfunction_clock_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.zero_energy_cardano_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.tendsto_univ_K_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.zero_energy_clock_implicit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.analyticAt_univS_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.analyticAt_invS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.analyticAt_physR_physV_physA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.zero_energy_clock_analytic_implicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.circular_orbit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.radial_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.global_collision_free_of_hSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.collision_local_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.absolute_two_body_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.main_theorem_C_iteratedDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.TwoBodyPoly.table_C04_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.physical_jerk_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.physical_snap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.canonical_ab_eq_neg_quarter_eccSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.lrl_eccentricity_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.eccSq_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.main_theorem_D_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.main_theorem_D_physical_3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBodyProof.single_parameter_hyperfunction_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{lstlisting}
+
+\section{T\"urk\c{c}e \"ozet}
+\label{app:ozet}
+
+Bu çalışma Newton iki-cisim problemini iki yönden ele almaktadır. Birinci olarak, enerji sabiti $K = \norm{\vv_0}^2 - 2\mu/\norm{\vr_0}$ ile hiçbir yerde bölme yapmayan tam (entire) evrensel fonksiyonlar $S_K, C_K, D_K$ yardımıyla, evrensel değişkenli çözüm bütün rejimler için tek bir biçimde verilmektedir. Çarpışmasız çözümün varlığı, tekliği ve maksimalliği, reel-analitikliği (ve $K = 0$ civarında $K$'ye göre ortak analitikliği), parabolik, dairesel ve çarpışma durumları ile bütün zaman türevleri için $\vr^{(n)} = A_n\vr + B_n\vv$ ($A_n, B_n \in \Z[\mu, K, u, P]$) kapanışı ispatlanmaktadır. Bu sonuçların özü klasiktir; katkı, bölmesiz ve birleşik sunum ile eksiksiz biçimsel doğrulamadır.
+
+İkinci olarak, $H = e^{ks}$, $k^2 = K$ dönüşümüyle Sundman saat denklemi $y = aH + b/H + \log H$ iki-kutuplu çekirdeğine indirgenir; burada $ab = -e^2/4$'tür. Sıfır karakteristikli her diferansiyel cisimde, $a, b$ sıfırdan farklı sabitler olmak üzere $Dx = x^2/(ax^2 + x - b)$ denkleminin her çözümünün, cebirsel genişlemeler, ilkeller, ilkellerin üstelleri ile Lambert $W$ ve Wright $\omega$ adımlarından oluşan her sonlu kule üzerinde aşkın olduğu gösterilmektedir. İspat, komütatif bir bağıl türev, ayrık değerleme halkaları üzerinden yerel düzgünleştirmenin elemanter bir inşası ve biçimsel Laurent serilerinde rezidü karşılaştırmasına dayanır. Sonuç olarak $K \neq 0$ ve $e \neq 0$ olduğunda (radyal çarpışma yörüngeleri dahil) $\norm{\vr(t)}$ uzaklığı böyle hiçbir kulede yer almaz; $\vr(t)$, $\vv(t)$ veya $\ddot\vr(t)$ vektörlerinin üç bileşeni de aynı anda bu tür kulelerde bulunamaz. Aksi açıkça belirtilmedikçe bütün sonuçlar Lean~4 ve \texttt{mathlib} ile biçimselleştirilmiştir; 7.717 satırlık geliştirme yalnızca standart aksiyomlara dayanır. Çalışmaya, 80 basamaklı referanslarla doğrulanmış bir Python gerçeklemesi eşlik etmektedir.
