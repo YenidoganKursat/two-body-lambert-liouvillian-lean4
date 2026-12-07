@@ -78,4 +78,4 @@
 | Remark 4.9 | Obstruction for general Laurent-polynomial kernels $y = P(x) + \log x$ | paper proof only |
 | Remark 5.6 | Second-order collision asymptotics $(9\mu/2)^{1/3}(1 + K\delta^2/20 + O(\delta^4))$ | paper proof; checked numerically (Experiment 5) |
 | §6.4 | Transcendence of the normal form $B_\kappa$ via change of variable $Z = a e^y$ | paper proof only (the algebraic identity D08 is formalized) |
-| Theorem 5.5(c) | Explicit value $\delta = \min\{1, h^2/(2(|K|+2\mu))\}$ | Lean proves existence of some $\delta > 0$ |
+| Theorem 5.5(c) | Explicit value $\delta = \min\{1, h^2/(2(\lvert K\rvert+2\mu))\}$ | Lean proves existence of some $\delta > 0$ |
