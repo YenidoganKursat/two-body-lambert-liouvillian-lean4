@@ -1,0 +1,107 @@
+\section{The Lean formalization}
+\label{sec:formalization}
+
+\subsection{Setting and trusted base}
+The development \lean{TwoBodyProof} uses Lean~4 (\lean{v4.33.0})~\cite{demoura2021} and \texttt{mathlib}~\cite{mathlib2020}, pinned at commit \lean{db584cd6d46c} (tag \lean{v4.33.0}). It consists of fourteen library modules, a root module and an audit file, 7{,}717 lines in total. No declaration uses \lean{sorry}, \lean{admit}, \lean{axiom}, \lean{opaque}, \lean{unsafe}, \lean{partial}, \lean{implemented\_by} or \lean{native\_decide}. The file \lean{AxiomAudit.lean} runs \lean{\#print axioms} on 58 key declarations, including all four main theorems. Each reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (\cref{app:axioms}). The continuous-integration pipeline rebuilds the development on every commit with warnings treated as errors, rejects the forbidden keywords with a comment-aware scan, and checks the axiom report mechanically.
+
+The definitions on which the statements depend are deliberately elementary. \lean{FieldDerivation} is an additive map satisfying the Leibniz rule; conversions to and from \texttt{mathlib}'s \lean{Derivation} are provided, and \cref{thm:B} is also stated for the latter. \lean{AllowedStep} and \lean{Reachable} transcribe \cref{def:towers} (\cref{lst:tower-defs}). The physical solution \lean{TwoBodyIVP.physR} is the function~\eqref{eq:r-exact}. Its correctness is not assumed: the theorems \lean{hasDerivAt\_physR}, \lean{hasDerivAt\_physV} and \lean{unique\_and\_maximal} prove that it solves~\eqref{eq:ivp} and is the unique maximal solution. Consequently \cref{thm:D} really refers to the Newtonian motion, not merely to a formula.
+
+\subsection{Structure}
+\Cref{fig:dag} shows the import graph and \cref{tab:theorem-map} maps the results of this paper to declarations; module paths are given in the repository's \texttt{PROOF\_STATUS.md}. The algebraic part (\lean{Algebra/}, 3{,}193 lines) and the mechanical part (\lean{Mechanics/}) are independent; they meet in \lean{NonExpressibility.lean}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.42cm and 0.5cm,
+    mod/.style={draw, rounded corners=1.5pt, font=\ttfamily\scriptsize, inner sep=3pt, minimum width=2.7cm, align=center},
+    arr/.style={-{Stealth[length=3.5pt]}, thin}
+  ]
+    \node[mod] (der) {Derivation};
+    \node[mod, below=of der] (alg) {AlgebraicExtension};
+    \node[mod, below left=of alg, xshift=1.0cm] (rel) {RelativeDerivation};
+    \node[mod, below right=of alg, xshift=-1.0cm] (uni) {Uniformization};
+    \node[mod, below=of rel] (lau) {LaurentLocal};
+    \node[mod, below=of lau, xshift=1.55cm] (pol) {PoleObstruction};
+    \node[mod, below=of pol] (tow) {Tower};
+    \node[mod, below=of tow] (exp) {ExpressionTower};
+    \node[mod, right=2.4cm of der] (ide) {Identities};
+    \node[mod, right=0.4cm of ide] (ufn) {UniversalFunctions};
+    \node[mod, below=1.3cm of ide, xshift=1.6cm] (exa) {ExactSolution};
+    \node[mod, below left=of exa, xshift=0.6cm, yshift=-0.9cm] (dcl) {DerivativeClosure};
+    \node[mod, below right=of exa, xshift=-0.6cm] (exc) {Exceptions};
+    \node[mod, below=2.6cm of exa] (non) {NonExpressibility};
+    \draw[arr] (der) -- (alg);
+    \draw[arr] (alg) -- (rel);
+    \draw[arr] (alg) -- (uni);
+    \draw[arr] (rel) -- (lau);
+    \draw[arr] (der.west) .. controls +(-2.0,0) and +(-1.0,0) .. (lau.west);
+    \draw[arr] (lau) -- (pol);
+    \draw[arr] (uni) -- (pol);
+    \draw[arr] (pol) -- (tow);
+    \draw[arr] (tow) -- (exp);
+    \draw[arr] (ide) -- (exa);
+    \draw[arr] (ufn) -- (exa);
+    \draw[arr] (ide.south west) to[bend right=15] (dcl.north);
+    \draw[arr] (exa) -- (exc);
+    \draw[arr] (exa) -- (non);
+    \draw[arr] (exp.east) -- (non.west);
+  \end{tikzpicture}
+  \caption{Import graph of the library modules (arrows point from a module to modules importing it). The root module \lean{TwoBodyProof} imports all fourteen.}
+  \label{fig:dag}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Correspondence between the results of the paper and Lean declarations.}
+  \label{tab:theorem-map}
+  \scriptsize
+  \renewcommand{\lean}[1]{\texttt{#1}}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Label & Result & Declaration(s) \\
+    \midrule
+    B01 & \Cref{lem:B01} & \lean{algebraic\_derivation\_unique} \\
+    B02 & \Cref{lem:B02} & \lean{FieldDerivation.stable\_of\_isAlgebraic} \\
+    B03 & \Cref{lem:B03} & \lean{extend\_derivation\_simple\_algebraic} \\
+    B04 & \Cref{lem:B04} & \lean{lambert\_w\_ode}, \lean{allowedStep\_wright\_omega} \\
+    B05 & \Cref{lem:B05} & \lean{mutual\_algebraicity} \\
+    B06--09 & \Cref{thm:B09} & \lean{exists\_relative\_derivation\_constant\_ratio} \\
+    B11 & \Cref{thm:B11} & \lean{uniformization\_at\_zero\_simple}, \lean{uniformization\_at\_zero} \\
+    B12 & \Cref{lem:B12} & \lean{laurentRes\_deriv\_zero}, \lean{laurent\_logDeriv\_decomp}, \lean{laurentRes\_logDeriv} \\
+    B13 & \Cref{lem:B13} & \lean{targetLocal\_at\_zero}, \lean{targetLocal\_at\_pole}, \lean{targetLocal\_no\_simple\_pole} \\
+    B14 & \Cref{lem:B14} & \lean{transfer\_relative\_to\_local} \\
+    B15--16 & \Cref{thm:B16} & \lean{one\_step\_obstruction} \\
+    B17--19 & \Cref{thm:B} & \lean{target\_transcendental\_over\_reachable}, \lean{main\_theorem\_B\_finite\_tower}, \lean{main\_theorem\_B\_mathlib\_derivation} \\
+    B20 & \Cref{prop:B20} & \lean{log\_inverse\_iff\_target\_ode} \\
+    B21--22 & \Cref{thm:B21} & \lean{expression\_to\_tower}, \lean{expression\_not\_eq\_target}, \lean{analytic\_log\_inverse\_not\_in\_tower} \\
+    B23 & \Cref{prop:B23} & \lean{sharp\_exception\_\{b,a,both\}\_zero}, \lean{coalesced\_critical\_points\_still\_obstructed} \\
+    A01--14 & \Cref{lem:norm} & \lean{universal\_norm\_identity}, \lean{univS\_sq\_eq}, \lean{TwoBodyIVP.norm\_candQ\_eq} \\
+    A15--19 & \Cref{thm:A} & \lean{hasDerivAt\_\{invS,physR,physV\}}, \lean{unique\_and\_maximal} \\
+    A20--22 & \Cref{sec:H-form} & \lean{candRho\_complex\_H\_form}, \lean{hyperfunction\_clock\_equation} \\
+    A23 & \Cref{thm:A23} & \lean{zero\_energy\_cardano\_solution} \\
+    A24 & \Cref{thm:A24} & \lean{zero\_energy\_clock\_analytic\_implicit}, \lean{analyticAt\_physR\_physV\_physA} \\
+    A25--28 & \Cref{thm:exceptions} & \lean{circular\_orbit\_exact}, \lean{radial\_invariant}, \lean{global\_collision\_free\_of\_hSq\_pos}, \lean{collision\_local\_asymptotic} \\
+    A29 & \Cref{sec:universal} & \lean{absolute\_two\_body\_positions} \\
+    C01--04 & \Cref{thm:C}, \cref{tab:C04} & \lean{main\_theorem\_C\_iteratedDeriv}, \lean{TwoBodyPoly.table\_C04\_0}--\lean{6}, \lean{physical\_jerk\_formula}, \lean{physical\_snap\_formula} \\
+    D01--03 & \Cref{lem:D01} & \lean{canonical\_kernel\_ode}, \lean{canonical\_ab\_eq\_neg\_quarter\_eccSq}, \lean{lrl\_eccentricity\_norm\_sq} \\
+    D04--07 & \Cref{thm:D-abstract}, \cref{thm:D} & \lean{main\_theorem\_D\_abstract}, \lean{absolute\_positions\_not\_both\_in\_tower}, \lean{main\_theorem\_D\_physical\_3D} \\
+    D08 & \eqref{eq:B-kappa} & \lean{single\_parameter\_hyperfunction\_reduction} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Design decisions}
+Several points that informal proofs pass over silently had to be made explicit.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Total division.} Since $u/0 = 0$ in Lean, the hypotheses $x \neq 0$, $ax^2 + x - b \neq 0$ and $1 + g \neq 0$ appear explicitly. Without them the statements would be false (for $x = 0$) or vacuous.
+  \item \emph{Degenerate generators.} A generator step may adjoin an element already algebraic over the previous field; the induction handles this branch separately.
+  \item \emph{Choice of place.} The $\cstep{lambertLike}$ case requires a second embedding centred at $g$ (\cref{tab:places}).
+  \item \emph{Division-free transfer.} \Cref{lem:B14} never divides by $\partial_X(\iota g)$, which may vanish.
+  \item \emph{Residue field and universes.} The constants are first replaced by their relative algebraic closure inside $\overline{L}$, so that the residue field of the valuation ring equals $k$. The construction stays in the universe of $L$.
+  \item \emph{Real components.} The identity $\varrho^2 = \sum r_i^2$ is transported to $\Laurent{\C}{X}$ through real-valued components, avoiding complex conjugation.
+\end{enumerate}
+
+\subsection{What is not formalized}
+\label{sec:not-formalized}
+The following statements in this paper are proved on paper only: the extension to Laurent-polynomial kernels (\cref{rem:laurent-kernels}), the second-order collision asymptotics (\cref{rem:next-order}), the transfer of \cref{thm:B} to the normal form $B_\kappa$ (\cref{sec:B-kappa}), and the explicit value of $\delta$ in \cref{thm:exceptions}(c) (Lean proves the existence of some $\delta > 0$). Numerical results (\cref{sec:numerics}) are, of course, not proofs.
