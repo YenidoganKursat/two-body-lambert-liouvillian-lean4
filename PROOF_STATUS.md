@@ -38,7 +38,7 @@
 | **A25** | Circular orbit elementary exception ($e^2 = 0$) | `Mechanics/Exceptions.lean` | `circular_orbit_exact` | **VERIFIED** |
 | **A26** | Radial invariant $(\varrho')^2 + h^2 = K\varrho^2 + 2\mu\varrho$ | `Mechanics/Exceptions.lean` | `radial_invariant` | **VERIFIED** |
 | **A27** | Uniform lower bound $\varrho \ge \delta > 0$ & global bijection ($h^2 > 0$) | `Mechanics/Exceptions.lean` | `global_collision_free_of_hSq_pos` | **VERIFIED** |
-| **A28** | Radial collision asymptotic $\varrho / |t - t_c|^{2/3} \to (9\mu/2)^{1/3}$ | `Mechanics/Exceptions.lean` | `collision_local_asymptotic` | **VERIFIED** |
+| **A28** | Radial collision asymptotic $\varrho / \lvert t - t_c\rvert^{2/3} \to (9\mu/2)^{1/3}$ | `Mechanics/Exceptions.lean` | `collision_local_asymptotic` | **VERIFIED** |
 | **A29** | Recovery of absolute positions $\mathbf{r}_1(t), \mathbf{r}_2(t)$ | `Mechanics/Exceptions.lean` | `absolute_two_body_positions` | **VERIFIED** |
 | **C01–C04** | **Main Theorem C** ($\mathbf{r}^{(n)} = A_n \mathbf{r} + B_n \mathbf{v}$, $n=0\dots 6$, jerk, snap) | `Mechanics/DerivativeClosure.lean` | `main_theorem_C_iteratedDeriv`, `table_C04_0..6`, `physical_{jerk,snap}_formula` | **VERIFIED** |
 | **D01–D03** | Canonical two-pole kernel & $ab = -e^2/4$ + LRL identity | `Mechanics/NonExpressibility.lean`, `Identities.lean` | `canonical_kernel_ode`, `canonical_ab_eq_neg_quarter_eccSq`, `lrl_eccentricity_norm_sq` | **VERIFIED** |
