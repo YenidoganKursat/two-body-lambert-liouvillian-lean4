@@ -379,3 +379,12 @@ def test_nonconverged_clock_inversion_raises_and_residual_is_current():
     s_tot, s_eval, res, _ = orb._invert_clock_single(3.7)
     assert res == orb.clock(s_eval) - 3.7
     assert abs(res) < 1e-13
+
+
+def test_at_mp_converges_when_root_sits_on_bracket_endpoint():
+    # Circular orbit: F(s) = s exactly, so the root coincides with a bracket endpoint up to rounding.
+    orb = TwoBodyOrbit([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], mu=1.0)
+    for k in range(1, 61, 7):
+        out = orb.at_mp(10 * 2 * math.pi * k / 60, dps=80)
+        assert out["iterations"] <= 3
+        assert abs(out["residual"]) < mp.mpf("1e-85")

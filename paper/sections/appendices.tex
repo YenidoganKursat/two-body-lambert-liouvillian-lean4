@@ -45,7 +45,7 @@ cd two-body-lambert-liouvillian-lean4
 lake exe cache get && lake build --wfail          # Lean 4.33.0 + mathlib
 lake env lean AxiomAudit.lean | tee axioms.log
 python3 scripts/check_axioms.py AxiomAudit.lean axioms.log
-pip install -e "./python[dev]" && pytest -q python/tests   # 97 tests
+pip install -e "./python[dev]" && pytest -q python/tests   # 98 tests
 python benchmarks/run_benchmarks.py && python benchmarks/generate_figures.py
 python paper/extract_snippets.py && (cd paper && latexmk -pdf main.tex)
 \end{lstlisting}

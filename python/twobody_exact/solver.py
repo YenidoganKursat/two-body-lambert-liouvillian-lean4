@@ -649,7 +649,7 @@ class TwoBodyOrbit:
                 s = (lo + hi) / 2
                 try:
                     s_init = mp.mpf(self._invert_clock_single(float(dt))[0])
-                    if lo < s_init < hi:
+                    if lo <= s_init <= hi:
                         s = s_init
                 except (CollisionError, ConvergenceError, OverflowError, ValueError):
                     pass  # float64 cannot resolve this time; keep the mp bracket midpoint
@@ -669,7 +669,9 @@ class TwoBodyOrbit:
                         hi = s
                     denom = 2 * fp * fp - f * fpp
                     s_new = s - (2 * f * fp) / denom if (fp > 0 and denom > 0) else (lo + hi) / 2
-                    if not (lo < s_new < hi):
+                    # The root lies in the closed bracket [lo, hi] (it may sit on an endpoint up to
+                    # rounding, e.g. F(s) = s for circular orbits), so accept steps landing there.
+                    if not (lo <= s_new <= hi):
                         s_new = (lo + hi) / 2  # safeguarded Halley: fall back to bisection
                     s = s_new
                     if hi - lo <= width_tol:

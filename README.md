@@ -6,7 +6,7 @@
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.0-12355B.svg)](https://lean-lang.org/)
 [![sorry](https://img.shields.io/badge/sorry%20%2F%20axiom-0-0E6B5E.svg)](PROOF_STATUS.md)
 [![Axioms](https://img.shields.io/badge/axioms-standard_only-0E6B5E.svg)](AxiomAudit.lean)
-[![Tests](https://img.shields.io/badge/pytest-97_passing-12355B.svg)](python/tests/test_twobody_exact.py)
+[![Tests](https://img.shields.io/badge/pytest-98_passing-12355B.svg)](python/tests/test_twobody_exact.py)
 [![Paper](https://img.shields.io/badge/paper-PDF-7A1F2B.svg)](paper/two-body-lambert-liouvillian.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8C4A00.svg)](LICENSE)
 
@@ -146,7 +146,7 @@ Guarantees: queries outside the maximal collision-free interval raise `Collision
 lake exe cache get && lake build --wfail
 lake env lean AxiomAudit.lean | tee axioms.log && python3 scripts/check_axioms.py AxiomAudit.lean axioms.log
 
-# Python package (97 tests) and examples
+# Python package (98 tests) and examples
 pip install -e "./python[dev]" && pytest -q python/tests && python examples/quickstart.py
 
 # Benchmarks, figures, paper

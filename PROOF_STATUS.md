@@ -6,7 +6,7 @@
 - **Build command (CI):** `lake exe cache get && lake build --wfail` (warnings are errors)
 - **Forbidden-token scan (CI):** `python3 scripts/check_forbidden.py` strips comments and strings, then rejects `sorry`, `sorryAx`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `implemented_by`, `@[extern]`, `native_decide`, `ofReduceBool`, `debug.skipKernelTC`. Current result: **0** occurrences.
 - **Axiom audit (CI):** `lake env lean AxiomAudit.lean | tee axioms.log && python3 scripts/check_axioms.py AxiomAudit.lean axioms.log` — **58 / 58** declarations depend only on `[propext, Classical.choice, Quot.sound]`.
-- **Python verification:** `pytest -q python/tests/test_twobody_exact.py` → **97 / 97 passing** under `-W error`; **4 / 4** examples pass under `python -W error`.
+- **Python verification:** `pytest -q python/tests/test_twobody_exact.py` → **98 / 98 passing** under `-W error`; **4 / 4** examples pass under `python -W error`.
 - **Status summary:** every statement listed in the matrix below is formalized without gaps. The paper additionally contains three remarks that are proved on paper only (listed at the end of this file).
 
 ---

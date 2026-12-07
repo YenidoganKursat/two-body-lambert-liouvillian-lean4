@@ -14,7 +14,7 @@
 ### Changed
 - Paper rewritten in AMS article format (`paper/two-body-lambert-liouvillian.pdf`, 32 pages); unformalized remarks marked explicitly.
 - README rewritten around the signature equations for r(t), v(t), a(t), j(t); new hero figure (`docs/make_hero.py`).
-- Test suite: 89 → 97 tests.
+- Test suite: 89 → 98 tests.
 
 ## v1.0 — December 2026
 - Initial release.
