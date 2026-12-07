@@ -1,0 +1,31 @@
+# Lean 4 / Lake build cache (fetched via `lake exe cache get`)
+.lake/
+build/
+
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+
+# LaTeX intermediate files (keep compiled paper PDF!)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.lof
+paper/*.lot
+paper/*.synctex.gz
+paper/_pages/
+paper/main.pdf
+
+# OS files
+.DS_Store
+Thumbs.db

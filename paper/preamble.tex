@@ -1,0 +1,305 @@
+% =============================================================================
+% Monograph Preamble — Exact Universal Solution & Lambert-Liouvillian
+% Non-Expressibility of the Newtonian Two-Body Problem (Lean 4)
+% Engine: Tectonic / XeLaTeX
+% =============================================================================
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  % Tectonic automatically loads Latin Modern OpenType fonts via fontspec;
+  % use macOS/system monospace scaling only through \lstdefinestyle.
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[a4paper, margin=2.35cm, top=2.55cm, bottom=2.55cm, headheight=22pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm, mathtools, bm}
+\usepackage{stmaryrd}
+\usepackage{mathrsfs}
+\usepackage{booktabs, tabularx, longtable, array, multirow, colortbl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{listings}
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=MonographNavy,
+  citecolor=MonographTeal,
+  urlcolor=MonographNavy,
+  bookmarksopen=true,
+  pdfauthor={Kursat Yenidogan},
+  pdftitle={Exact Universal Solution, All-Order Derivative Closure, and Non-Expressibility of the Newtonian Two-Body Problem Over Finite Lambert-Liouvillian Towers},
+  pdfsubject={Celestial Mechanics, Differential Algebra, Formal Verification in Lean 4},
+  pdfkeywords={two-body problem, Kepler equation, Sundman regularization, Lambert W function, Wright omega, Liouvillian tower, differential algebra, discrete valuation ring, Lean 4}
+]{hyperref}
+\usepackage[nameinlink, noabbrev]{cleveref}
+
+% -----------------------------------------------------------------------------
+% Color Palette (restrained, print-friendly academic monograph style)
+% -----------------------------------------------------------------------------
+\definecolor{MonographNavy}{HTML}{12355B}
+\definecolor{MonographSlate}{HTML}{2F4858}
+\definecolor{MonographTeal}{HTML}{0E6B5E}
+\definecolor{MonographAmber}{HTML}{8C4A00}
+\definecolor{MonographCrimson}{HTML}{7A1F2B}
+\definecolor{BoxBgBlue}{HTML}{F2F6FA}
+\definecolor{BoxBgTeal}{HTML}{F0F8F6}
+\definecolor{BoxBgAmber}{HTML}{FDF7EE}
+\definecolor{BoxBgGray}{HTML}{F6F7F9}
+\definecolor{RuleGray}{HTML}{C9D1D9}
+\definecolor{CodeBg}{HTML}{F7F8FA}
+\definecolor{CodeKw}{HTML}{0B4F6C}
+\definecolor{CodeStr}{HTML}{7A2E0E}
+\definecolor{CodeCom}{HTML}{5C6B73}
+\definecolor{CodeType}{HTML}{1B6B5C}
+\definecolor{RowAlt}{HTML}{F4F7FA}
+
+% -----------------------------------------------------------------------------
+% Section Styling & Running Headers
+% -----------------------------------------------------------------------------
+\titleformat{\section}
+  {\Large\bfseries\color{MonographNavy}}
+  {\thesection}{0.75em}{}[\vspace{2pt}{\color{RuleGray}\titlerule[0.7pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{MonographSlate}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{MonographSlate}}
+  {\thesubsubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MonographSlate}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{MonographSlate}K.\ Yenido\u{g}an \quad$\cdot$\quad Two-Body Monograph}
+\fancyfoot[C]{\small\color{MonographSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{MonographSlate}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf, color=MonographNavy},
+  justification=raggedright,
+  singlelinecheck=true,
+  margin=0.35cm
+}
+
+\setlist[itemize]{itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{itemsep=2pt, topsep=4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\emergencystretch=2.2em
+
+% -----------------------------------------------------------------------------
+% Theorem Environments
+% -----------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{caveat}[theorem]{Caveat}
+
+% Highlighted callout boxes
+\newtcolorbox{maintheorembox}[2][]{
+  enhanced, breakable,
+  colback=BoxBgBlue, colframe=MonographNavy,
+  boxrule=0.7pt, leftrule=3.2pt, arc=2pt,
+  top=7pt, bottom=7pt, left=10pt, right=10pt,
+  fonttitle=\bfseries\color{MonographNavy},
+  title={#2},
+  attach boxed title to top left={yshift=-2pt, xshift=8pt},
+  boxed title style={colback=white, colframe=MonographNavy, boxrule=0.5pt, arc=1.5pt},
+  before skip=10pt, after skip=10pt,
+  #1
+}
+
+\newtcolorbox{honestybox}[2][]{
+  enhanced, breakable,
+  colback=BoxBgAmber, colframe=MonographAmber,
+  colbacktitle=MonographAmber,
+  boxrule=0.6pt, leftrule=3.0pt, arc=2pt,
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  fonttitle=\bfseries\color{white},
+  title={#2},
+  before skip=9pt, after skip=9pt,
+  #1
+}
+
+\newtcolorbox{verificationbox}[2][]{
+  enhanced, breakable,
+  colback=BoxBgTeal, colframe=MonographTeal,
+  colbacktitle=MonographTeal,
+  boxrule=0.6pt, leftrule=3.0pt, arc=2pt,
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  fonttitle=\bfseries\color{white},
+  title={#2},
+  before skip=9pt, after skip=9pt,
+  #1
+}
+
+\newtcolorbox{reflectionbox}[2][]{
+  enhanced, breakable,
+  colback=BoxBgGray, colframe=MonographSlate,
+  colbacktitle=MonographSlate,
+  boxrule=0.5pt, leftrule=2.6pt, arc=2pt,
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  fonttitle=\bfseries\color{white},
+  title={#2},
+  before skip=8pt, after skip=8pt,
+  #1
+}
+
+% -----------------------------------------------------------------------------
+% Mathematical Macros
+% -----------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\vr}{\mathbf{r}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\va}{\mathbf{a}}
+\newcommand{\vh}{\mathbf{h}}
+\newcommand{\ve}{\mathbf{e}}
+\newcommand{\vR}{\mathbf{R}}
+\newcommand{\vV}{\mathbf{V}}
+\newcommand{\vq}{\mathbf{q}}
+\newcommand{\Ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\kerD}{\ker D}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\Rstar}{R_{\ast}}
+\newcommand{\Sstar}{S_{\ast}}
+\newcommand{\Laurent}[2]{#1(\!(#2)\!)}
+\newcommand{\PSeries}[2]{#1[\![#2]\!]}
+\newcommand{\leanid}[1]{\texttt{\footnotesize #1}}
+\newcommand{\pyid}[1]{\texttt{\footnotesize #1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\cstep}[1]{\mathsf{#1}}
+\newcommand{\cbrt}{\operatorname{cbrt}}
+
+% -----------------------------------------------------------------------------
+% Listings Configuration (Lean 4 with full Unicode math rendering + Python)
+% -----------------------------------------------------------------------------
+\lstdefinelanguage{Lean4}{
+  morekeywords={
+    import, namespace, end, section, variable, open, scoped, universe,
+    def, noncomputable, theorem, lemma, corollary, structure, inductive,
+    class, instance, abbrev, example, axiom, opaque, where, deriving,
+    by, intro, rintro, intros, exact, apply, refine, rw, rwa, simp, dsimp,
+    simpa, ring, ring_nf, linarith, nlinarith, omega, field_simp, linear_combination,
+    norm_num, decide, push_cast, exact_mod_cast, cases, rcases, induction,
+    obtain, have, let, show, change, calc, fun, match, with, if, then, else,
+    split_ifs, by_cases, by_contra, constructor, ext, congr, convert, using,
+    module, abel, fun_prop, filter_upwards, conv_lhs, arg, lift, unfold,
+    omit, in, return, do, for, forall, exists, set_option
+  },
+  morekeywords=[2]{
+    Prop, Type, Sort, Nat, Int, Real, Complex, Subfield, Field, CharZero,
+    IsAlgClosed, RingHom, Polynomial, PowerSeries, LaurentSeries, HahnSeries,
+    Fin, Set, Filter, EuclideanSpace, InnerProductSpace, NormedAddCommGroup,
+    IsAlgebraic, FiniteDimensional, AnalyticAt, ContDiffAt, ContDiff, HasDerivAt,
+    Tendsto, StrictMono, FieldDerivation, RelDerivation, StepKind, AllowedStep,
+    Reachable, FiniteTower, LLWExpr, ValidEval, TwoBodyIVP, TwoBodyPoly
+  },
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+
+\lstdefinestyle{leanstyle}{
+  language=Lean4,
+  backgroundcolor=\color{CodeBg},
+  basicstyle=\ttfamily\fontsize{7.25}{8.9}\selectfont,
+  keywordstyle=\bfseries\color{CodeKw},
+  keywordstyle=[2]\color{CodeType},
+  commentstyle=\itshape\color{CodeCom},
+  stringstyle=\color{CodeStr},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  framerule=0.5pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+  numbers=left,
+  numberstyle=\tiny\color{CodeCom},
+  numbersep=6pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=flexible,
+  escapeinside={(*@}{@*)},
+  captionpos=t
+}
+
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  backgroundcolor=\color{CodeBg},
+  basicstyle=\ttfamily\fontsize{7.7}{9.4}\selectfont,
+  keywordstyle=\bfseries\color{CodeKw},
+  commentstyle=\itshape\color{CodeCom},
+  stringstyle=\color{CodeStr},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  framerule=0.5pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+  numbers=left,
+  numberstyle=\tiny\color{CodeCom},
+  numbersep=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=flexible,
+  escapeinside={(*@}{@*)},
+  captionpos=t
+}
+
+\lstdefinestyle{plainlog}{
+  backgroundcolor=\color{CodeBg},
+  basicstyle=\ttfamily\fontsize{6.9}{8.4}\selectfont,
+  frame=single,
+  rulecolor=\color{RuleGray},
+  framerule=0.4pt,
+  breaklines=true,
+  columns=flexible,
+  showstringspaces=false,
+  keepspaces=true
+}

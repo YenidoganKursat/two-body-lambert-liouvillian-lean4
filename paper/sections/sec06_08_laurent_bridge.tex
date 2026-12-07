@@ -1,0 +1,290 @@
+% =============================================================================
+% Section 6: Formal Laurent Calculus & Pole-Order Obstructions (B12-B16)
+% Section 7: Arbitrary Finite Towers — Proof of Main Theorem B (B17-B19)
+% Section 8: Analytic Bridge, Closed-Form Expressions & Sharpness (B20-B23)
+% =============================================================================
+
+\section{Formal Laurent Calculus and Two-Pole Obstructions}
+\label{sec:laurent-obstruction}
+
+Let $k$ be a field of characteristic zero, and consider the formal Laurent series field $\Laurent{k}{X}$ (implemented in \texttt{mathlib4} as \leanid{HahnSeries $\Z$ k}). For any nonzero $f = \sum_{j \ge m} c_j X^j \in \Laurent{k}{X}$ with $c_m \neq 0$, write:
+\begin{itemize}
+  \item $\Ord(f) \coloneqq m \in \Z$ for its valuation order;
+  \item $[f]_j \coloneqq c_j \in k$ for its $j$-th coefficient;
+  \item $\Res(f) \coloneqq [f]_{-1} \in k$ for its formal residue;
+  \item $\partial_X f \coloneqq \sum_{j \ge m} j\,c_j X^{j-1}$ for its formal derivative (\leanid{laurentDeriv k}).
+\end{itemize}
+Clearly $\partial_X$ is a $k$-linear field derivation on $\Laurent{k}{X}$ with $\partial_X(\mathrm{C}(\alpha)) = 0$ for all $\alpha \in k$.
+
+\subsection{Residue and Logarithmic-Derivative Identities (B12)}
+
+\begin{lemma}[B12: Formal derivative residue and logarithmic-derivative decomposition; \leanid{LaurentLocal.lean}]
+\label{lem:B12}
+Let $k$ be any field (in part~\ref{item:b12-res} no characteristic restriction is even needed) and $f \in \Laurent{k}{X}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \label{item:b12-res} \emph{Exact derivatives have zero residue:} $\Res(\partial_X f) = 0$ (\leanid{laurentRes\_deriv\_zero}).
+  \item \label{item:b12-log} \emph{Logarithmic-derivative decomposition:} If $f \neq 0$ with $m = \Ord(f) \in \Z$, then $f = X^m u$ for a unit $u \in \PSeries{k}{X}^\times$ ($[u]_0 \neq 0$), and
+  \begin{equation}
+    \label{eq:logderiv-decomp}
+    \frac{\partial_X f}{f} = m\,X^{-1} + \frac{\partial_X u}{u}, \qquad \frac{\partial_X u}{u} \in \PSeries{k}{X}.
+  \end{equation}
+  In particular, $\Res(\partial_X f / f) = (m : k)$, and $[\partial_X f / f]_j = 0$ for every integer $j \le -2$ (\leanid{laurent\_\allowbreak logDeriv\_\allowbreak decomp}, \leanid{coeff\_\allowbreak logDeriv\_\allowbreak eq\_\allowbreak zero\_\allowbreak of\_\allowbreak le\_\allowbreak neg\_\allowbreak two}).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~\ref{item:b12-res}, $[\partial_X f]_{-1} = (-1 + 1)\,[f]_0 = 0\cdot [f]_0 = 0$.
+For~\ref{item:b12-log}, write $f = X^m u$ where $u = \sum_{n=0}^{\infty} [f]_{m+n} X^n \in \PSeries{k}{X}$ satisfies $[u]_0 = [f]_m \neq 0$, so $u$ is invertible in the formal power series ring $\PSeries{k}{X}$. By the Leibniz rule,
+\[
+  \partial_X f = m X^{m-1} u + X^m \partial_X u.
+\]
+Dividing by $f = X^m u$ yields~\eqref{eq:logderiv-decomp}. Since $\partial_X u \in \PSeries{k}{X}$ and $u^{-1} \in \PSeries{k}{X}$, the product $(\partial_X u)\,u^{-1}$ has zero coefficient at every negative index $j \le -1$. Extracting $j = -1$ gives $\Res(\partial_X f / f) = m$, and extracting $j \le -2$ gives $0$.
+\end{proof}
+
+\subsection{The Local Two-Pole Differential Operator $T_{a,b}(f)$ (B13)}
+
+For scalars $a, b \in k$ and a nonzero Laurent series $f \in \Laurent{k}{X} \setminus \{0\}$, define the local target operator (\leanid{targetLocal}):
+\begin{equation}
+  \label{eq:targetLocal}
+  T_{a,b}(f) \coloneqq \Sstar(a,b;f)\,\partial_X f
+  = \Bigl(a + \frac{1}{f} - \frac{b}{f^2}\Bigr)\partial_X f
+  = a\,\partial_X f + b\,\partial_X(f^{-1}) + \frac{\partial_X f}{f},
+\end{equation}
+since $\partial_X(f^{-1}) = -\partial_X f / f^2$! This additive decomposition is the algebraic engine of the entire paper.
+
+\begin{lemma}[B13: Complete trichotomy for $T_{a,b}(f)$ and absence of simple poles; \leanid{LaurentLocal.lean}]
+\label{lem:B13}
+Let $\operatorname{char} k = 0$, $a, b \in k$, and $f \in \Laurent{k}{X} \setminus \{0\}$ with $m = \Ord(f) \in \Z$.
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Zero case ($m > 0$, $b \neq 0$):} $\Res(T_{a,b}(f)) = m \neq 0$, and $[T_{a,b}(f)]_{-m-1} \neq 0$ with $-m - 1 \le -2$ (\leanid{targetLocal\_at\_zero}).
+  \item \textbf{Pole case ($m < 0$, $a \neq 0$):} $[T_{a,b}(f)]_{m-1} \neq 0$ with $m - 1 \le -2$ (\leanid{targetLocal\_at\_pole}).
+  \item \textbf{Unit case ($m = 0$):} $\Res(T_{a,b}(f)) = 0$ (\leanid{targetLocal\_at\_unit}).
+  \item \textbf{No-simple-pole corollary ($a \neq 0$ and $b \neq 0$):} It is \textbf{impossible} for $T_{a,b}(f)$ to have a simple pole, i.e., one can \textbf{never} have both $\Res(T_{a,b}(f)) \neq 0$ and $[T_{a,b}(f)]_j = 0$ for all $j \le -2$ (\leanid{targetLocal\_no\_simple\_pole}).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:B12}\ref{item:b12-res}--\ref{item:b12-log} and~\eqref{eq:targetLocal}, in \emph{all} three cases
+\[
+  \Res(T_{a,b}(f)) = a\cdot 0 + b\cdot 0 + \Res(\partial_X f / f) = (m : k).
+\]
+This immediately proves~(c) when $m = 0$, and the first half of~(a) when $m > 0$ (using $\operatorname{char} k = 0$).
+
+Write $f = X^m u$ with $u \in \PSeries{k}{X}^\times$, $[u]_0 \neq 0$, and $f^{-1} = X^{-m} w$ with $w = u^{-1} \in \PSeries{k}{X}^\times$, $[w]_0 = [u]_0^{-1} \neq 0$. Note the leading derivative coefficient identity for any $r \in \Z$ and $p \in \PSeries{k}{X}$:
+\[
+  \bigl[\partial_X(X^r p)\bigr]_{r-1} = \bigl[r X^{r-1} p + X^r \partial_X p\bigr]_{r-1} = r\,[p]_0.
+\]
+\begin{itemize}
+  \item For~(a) ($m \ge 1$, $b \neq 0$): set $j = -m - 1 \le -2$. Then $f \in \PSeries{k}{X}$ implies $\partial_X f \in \PSeries{k}{X}$, so $[a\,\partial_X f]_j = 0$. By Lemma~\ref{lem:B12}\ref{item:b12-log}, $[\partial_X f / f]_j = 0$. Meanwhile $[b\,\partial_X(f^{-1})]_{-m-1} = b\,(-m)\,[w]_0 \neq 0$ because $b \neq 0$, $-m \neq 0$ in $\operatorname{char} 0$, and $[w]_0 \neq 0$.
+  \item For~(b) ($m \le -1$, $a \neq 0$): set $j = m - 1 \le -2$. Here $-m \ge 1$, so $f^{-1} \in \PSeries{k}{X}$ and $[b\,\partial_X(f^{-1})]_j = 0$; also $[\partial_X f / f]_j = 0$. Meanwhile $[a\,\partial_X f]_{m-1} = a\,m\,[u]_0 \neq 0$ because $a \neq 0$, $m \neq 0$ in $\operatorname{char} 0$, and $[u]_0 \neq 0$.
+\end{itemize}
+Finally, (d) follows immediately by trichotomy on $m = \Ord(f) \in \Z$: $m < 0$ violates $[T]_{m-1} = 0$, $m = 0$ violates $\Res(T) \neq 0$, and $m > 0$ violates $[T]_{-m-1} = 0$.
+\end{proof}
+
+Notice precisely where \emph{both} hypotheses $a \neq 0$ and $b \neq 0$ enter: $b \neq 0$ kills the case $m > 0$ (producing a pole of order $m+1 \ge 2$ at $f = 0$), while $a \neq 0$ kills the case $m < 0$ (producing a pole of order $|m|+1 \ge 2$ at $f = \infty$)! Compare this with the Lambert~$W$ differential form $(1 + g^{-1})\,\partial_X g = \partial_X g + \partial_X g / g$: when $\Ord(g) = r > 0$, it has $\Res = r \neq 0$ and \textbf{zero} polar terms for $j \le -2$---a genuine \emph{simple pole}! (See Figure~\ref{fig:kernel-landscape}(a) in \S\ref{sec:benchmarks}.)
+
+\subsection{K\"ahler-Free Derivative Transfer (B14) and One-Step Obstruction (B15--B16)}
+
+\begin{lemma}[B14: Transfer of constant ratio to local Laurent derivative; \leanid{transfer\_relative\_to\_local}]
+\label{lem:B14}
+Let $L$ be a field of characteristic zero, $F \subseteq L$ a subfield, $\delta : L \to L$ a field derivation vanishing on $F$, and $\mathrm{kind} \in \cstep{StepKind}$. Suppose $a, b, h \in F$ and $x, g \in L$ satisfy $x \neq 0$, $ax^2 + x - b \neq 0$, $Q_{\mathrm{kind}}(g) \neq 0$ (with $1+g \neq 0$ if $\mathrm{kind} = \cstep{lambertLike}$),
+\[
+  \delta g = Q_{\mathrm{kind}}(g), \qquad \delta x = h\,\Rstar(a,b;x),
+\]
+and $x$ is algebraic over $F(g)$. Then for \textbf{every} field $k$, field homomorphism $\varphi : F \to k$, and embedding $\iota : L \hookrightarrow \Laurent{k}{X}$ satisfying $\iota(z) = \mathrm{C}(\varphi(z))$ for all $z \in F$, we have
+\begin{equation}
+  \label{eq:local-transfer}
+  T_{\varphi(a),\varphi(b)}\bigl(\iota x\bigr)
+  = \mathrm{C}(\varphi(h))\,\frac{\partial_X(\iota g)}{Q_{\mathrm{kind}}(\iota g)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Observe that $\iota(Q_{\mathrm{kind}}(g)) = Q_{\mathrm{kind}}(\iota g) \neq 0$ because $\iota$ is a field homomorphism. Set
+\[
+  \lambda \coloneqq \frac{\partial_X(\iota g)}{\iota(Q_{\mathrm{kind}}(g))} \in \Laurent{k}{X}.
+\]
+(Notice we \emph{never} divide by $\partial_X(\iota g)$---we even allow $\partial_X(\iota g) = 0$ cleanly!) Define two relative derivations $d_1, d_2 : L \to \Laurent{k}{X}$ along $\iota$:
+\[
+  d_1(u) \coloneqq \partial_X(\iota u), \qquad d_2(u) \coloneqq \lambda\,\iota(\delta u).
+\]
+For every $z \in F$: $d_1(z) = \partial_X(\mathrm{C}(\varphi(z))) = 0$, and $d_2(z) = \lambda\,\iota(0) = 0$. At $g$:
+\[
+  d_2(g) = \frac{\partial_X(\iota g)}{\iota(Q_{\mathrm{kind}}(g))}\,\iota(Q_{\mathrm{kind}}(g)) = \partial_X(\iota g) = d_1(g).
+\]
+Hence $d_1$ and $d_2$ agree on the entire subfield $F(g)$. Since $x$ is algebraic over $F(g)$ and $\operatorname{char} L = 0$, Lemma~\ref{lem:B01} yields $d_1(x) = d_2(x)$, i.e.,
+\[
+  \partial_X(\iota x) = \lambda\,\iota(\delta x) = \lambda\,\mathrm{C}(\varphi(h))\,\iota(\Rstar(a,b;x)).
+\]
+Multiplying both sides by $\iota(\Sstar(a,b;x)) = \Sstar(\mathrm{C}(\varphi(a)),\mathrm{C}(\varphi(b));\iota x)$ and using $\iota(\Sstar)\,\iota(\Rstar) = \iota(1) = 1$ gives~\eqref{eq:local-transfer} immediately.
+\end{proof}
+
+\begin{theorem}[B15--B16: One-step obstruction theorem; \leanid{one\_step\_obstruction}]
+\label{thm:B16}
+Let $(\Omega, D)$ be a characteristic-zero differential field, $F \subseteq \Omega$ a subfield with $\mathrm{BaseOK}(D, F)$, $a, b \in C \setminus \{0\}$, $c \in F$, and $\mathrm{kind} \in \cstep{StepKind}$. Suppose $x, g \in \Omega$ are \textbf{both transcendental} over $F$ and satisfy
+\[
+  Dx = \Rstar(a,b;x), \qquad Dg = c\,Q_{\mathrm{kind}}(g).
+\]
+Then $x$ is \textbf{transcendental} over $F(g)$.
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $x$ is algebraic over $F(g)$, and set $L \coloneqq F(g, x)$. By Theorem~\ref{thm:B09}, there exist a field derivation $\delta : L \to L$ and a nonzero constant $h \in C \setminus \{0\} \subseteq F$ satisfying $\delta|_F = 0$, $\delta g = Q_{\mathrm{kind}}(g)$, and $\delta x = h\,\Rstar(a,b;x)$. We now split into the three generator kinds, invoking Theorem~\ref{thm:B11} at the \textbf{appropriate distinct local place} summarized in Table~\ref{tab:place-selection}:
+
+\begin{enumerate}[label=\textbf{Case \arabic*:}, leftmargin=2.2cm]
+  \item \textbf{$\cstep{prim}$ ($Q(g) = 1$).} By Lemma~\ref{lem:B05}, $g$ is algebraic over $F(x)$, so $L = F(x)(g)$. Apply Theorem~\ref{thm:B11} at $z = x$ to obtain $\iota : L \hookrightarrow \Laurent{k}{X}$ with $\Ord(\iota x) > 0$. By Lemma~\ref{lem:B14},
+  \[
+    T_{\varphi(a),\varphi(b)}(\iota x) = \mathrm{C}(\varphi(h))\,\partial_X(\iota g).
+  \]
+  Since $\varphi(b) \neq 0$, Lemma~\ref{lem:B13}(a) gives $\Res(\mathrm{LHS}) = \Ord(\iota x) \neq 0$. Yet Lemma~\ref{lem:B12}\ref{item:b12-res} gives $\Res(\mathrm{RHS}) = \varphi(h)\,\Res(\partial_X(\iota g)) = 0$. \emph{Contradiction.}
+
+  \item \textbf{$\cstep{expInt}$ ($Q(g) = g$).} Again apply Theorem~\ref{thm:B11} at $z = x$ ($\Ord(\iota x) = m > 0$). By Lemma~\ref{lem:B14},
+  \[
+    T_{\varphi(a),\varphi(b)}(\iota x) = \mathrm{C}(\varphi(h))\,\frac{\partial_X(\iota g)}{\iota g}.
+  \]
+  By Lemma~\ref{lem:B13}(a) (using $\varphi(b) \neq 0$), $[\mathrm{LHS}]_{-m-1} \neq 0$ with $-m - 1 \le -2$. Yet since $\iota g \neq 0$, Lemma~\ref{lem:B12}\ref{item:b12-log} forces $[\mathrm{RHS}]_{-m-1} = 0$. \emph{Contradiction.}
+
+  \item \textbf{$\cstep{lambertLike}$ ($Q(g) = g/(1+g)$).} Here we \textbf{switch to the distinct place $z = g$}! Because $x$ is algebraic over $F(g)$, $L = F(g)(x)$. Apply Theorem~\ref{thm:B11} at $z = g$ to obtain $\iota : L \hookrightarrow \Laurent{k}{X}$ with $r \coloneqq \Ord(\iota g) > 0$. By Lemma~\ref{lem:B14}, using $1/Q_{\cstep{lambertLike}}(\iota g) = (1 + \iota g)/\iota g = 1 + (\iota g)^{-1}$,
+  \[
+    T_{\varphi(a),\varphi(b)}(\iota x)
+    = \mathrm{C}(\varphi(h))\Bigl(\partial_X(\iota g) + \frac{\partial_X(\iota g)}{\iota g}\Bigr).
+  \]
+  Because $r = \Ord(\iota g) > 0$, we have $\iota g \in \PSeries{k}{X}$ and therefore $\partial_X(\iota g) \in \PSeries{k}{X}$, so $[\partial_X(\iota g)]_j = 0$ for all $j \le -1$. Meanwhile Lemma~\ref{lem:B12}\ref{item:b12-log} yields $\Res(\partial_X(\iota g)/\iota g) = (r : k) \neq 0$ and $[\partial_X(\iota g)/\iota g]_j = 0$ for all $j \le -2$. Since $\varphi(h) \neq 0$, the RHS has a \textbf{simple pole}:
+  \[
+    \Res(\mathrm{RHS}) = \varphi(h)\cdot r \neq 0, \qquad [\mathrm{RHS}]_j = 0 \quad (\forall j \le -2).
+  \]
+  Since $\varphi(a) \neq 0$ and $\varphi(b) \neq 0$ (both $\varphi$ and $\iota$ are field embeddings, hence injective!), this directly contradicts Lemma~\ref{lem:B13}(d) (\leanid{targetLocal\_no\_simple\_pole})!
+\end{enumerate}
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \caption[Local place selection in Theorem~\ref{thm:B16}]{Distinct local place selection in the one-step obstruction Theorem~\ref{thm:B16} (Audit trap \textbf{T6}). Attempting to test $\cstep{lambertLike}$ at $z = x$ fails because $\iota g$ could have a pole over $x = 0$; switching to $z = g$ forces a simple pole on the RHS while $T_{a,b}(\iota x)$ has \emph{no} simple pole anywhere!}
+  \label{tab:place-selection}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\linewidth}{@{}llll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Generator} & $Q_{\mathrm{kind}}(g)$ & \textbf{RHS of~\eqref{eq:local-transfer}} & \textbf{B11 Place} & \textbf{LHS Property} & \textbf{RHS Property} \\
+    \midrule
+    $\cstep{prim}$ & $1$ & $h\,\partial_X G$ & $z = x$ ($\Ord X > 0$) & $\Res = \Ord X \neq 0$ & $\Res = 0$ \\
+    \rowcolor{RowAlt}
+    $\cstep{expInt}$ & $g$ & $h\,\partial_X G / G$ & $z = x$ ($\Ord X > 0$) & $[T]_{-m-1} \neq 0$ ($b \neq 0$) & $[\cdot]_j = 0$ ($\forall j \le -2$) \\
+    $\cstep{lambertLike}$ & $\dfrac{g}{1+g}$ & $h(\partial_X G + \partial_X G / G)$ & $z = g$ ($\Ord G > 0$) & No simple pole ($a, b \neq 0$) & Simple pole ($\Res = h\Ord G \neq 0$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section[Proof of Main Theorem B (B17--B19)]{Arbitrary Finite Towers: Proof of Main Theorem B (B17--B19)}
+\label{sec:tower-proof}
+
+We now assemble Theorem~\ref{thm:B16} into the global obstruction for arbitrary finite towers.
+
+\begin{lemma}[Tower merging and constant rescaling; \leanid{reachable\_sup}, \leanid{reachable\_rescale}]
+\label{lem:tower-ops}
+Let $(\Omega, D)$ be a characteristic-zero differential field.
+\begin{enumerate}[label=(\alph*)]
+  \item If $F$ and $E$ are both reachable subfields of $(\Omega, D)$, then their compositum $F \sqcup E$ (smallest subfield containing $F \cup E$) is also reachable.
+  \item If $\alpha \in C \setminus \{0\}$ and $F$ is reachable for $D$, then $F$ is also reachable for the rescaled derivation $\alpha D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a)~Induct on the reachability of $E$. For $E = C$, $C \subseteq F$ (Corollary~\ref{cor:baseOK}), so $F \sqcup C = F$. For an $\cstep{Alg}$ step $E_0 \to_D E_1$, every element of $E_1$ satisfies a nonzero polynomial over $E_0 \subseteq F \sqcup E_0$, so the subfield of elements algebraic over $F \sqcup E_0$ contains both $F$ and $E_1$, hence all of $F \sqcup E_1$; thus $F \sqcup E_0 \to_D F \sqcup E_1$ is an $\cstep{Alg}$ step. For a $\cstep{Gen}$ step $E_1 = E_0(g)$ with $Dg = c\,Q(g)$ and $c \in E_0$, we have $F \sqcup E_0(g) = (F \sqcup E_0)(g)$ and $c \in F \sqcup E_0$, giving a $\cstep{Gen}$ step.
+
+(b)~Induct on reachability of $F$ for $D$. We have $\ker(\alpha D) = \ker D = C$. Every $\cstep{Alg}$ step is unchanged, and every $\cstep{Gen}$ step $Dg = c\,Q(g)$ with $c \in F_1$ transforms into $(\alpha D)g = (\alpha c)\,Q(g)$ with $\alpha c \in F_1$ (since $\alpha \in C \subseteq F_1$ by Corollary~\ref{cor:baseOK}).
+\end{proof}
+
+\begin{theorem}[Main Theorem B, B17--B19]
+\label{thm:main-B}
+Let $(\Omega, D)$ be a characteristic-zero differential field with constant subfield $C = \ker D$, $a, b \in C \setminus \{0\}$, and $x \in \Omega$ with $x \neq 0$, $ax^2 + x - b \neq 0$, and $Dx = \Rstar(a,b;x)$.
+\begin{enumerate}[label=(\alph*)]
+  \item For \textbf{every} reachable subfield $F \subseteq \Omega$, $x$ is transcendental over $F$ (and hence $x \notin F$).
+  \item In particular, for any $y \in \Omega$ with $Dy = 1$, any $N \in \N$, and any finite allowed tower $C(y) = F_0 \subseteq F_1 \subseteq \cdots \subseteq F_N \subseteq \Omega$, $x$ is transcendental over every $F_i$ ($0 \le i \le N$) and $x \notin F_N$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a)~Induct on the derivation of $\cstep{Reachable}(D, F)$:
+\begin{itemize}
+  \item \textbf{Base case $F = C$:} Since $x \neq 0$ and $ax^2 + x - b \neq 0$, we have $Dx = \Rstar(a,b;x) \neq 0$. By Lemma~\ref{lem:B02}, every element algebraic over $C$ has derivative $0$; thus $x$ is transcendental over $C$.
+  \item \textbf{Algebraic step $F_1 \to_D G_1$:} If $x$ were algebraic over $G_1$, then since $G_1$ is algebraic over $F_1$, transitivity of algebraicity would make $x$ algebraic over $F_1$, contradicting the inductive hypothesis.
+  \item \textbf{Generator step $G_1 = F_1(g)$ with $Dg = c\,Q_{\mathrm{kind}}(g)$, $c \in F_1$:} Split on whether $g$ is algebraic over $F_1$ (Audit trap \textbf{T4}---never silently assume a newly added generator is transcendental!):
+  \begin{itemize}
+    \item If $g$ is algebraic over $F_1$, then $F_1(g)$ is algebraic over $F_1$, so transitivity of algebraicity reduces immediately to the inductive hypothesis.
+    \item If $g$ is transcendental over $F_1$, then both $x$ (by inductive hypothesis) and $g$ are transcendental over $F_1$, and $\mathrm{BaseOK}(D, F_1)$ holds by Corollary~\ref{cor:baseOK}. Theorem~\ref{thm:B16} directly concludes that $x$ is transcendental over $F_1(g)$.
+  \end{itemize}
+\end{itemize}
+(b)~Since $Dy = 1 \in C$, $F_0 = C(y)$ is reachable from $C$ in one $\cstep{Prim}$ step; induction on $i \le N$ shows every $F_i$ is reachable, so~(a) applies. (A compatibility wrapper \leanid{main\_theorem\_B\_mathlib\_derivation} also exposes the exact same result for \texttt{mathlib4}'s built-in \leanid{Derivation $\Q$ $\Omega$ $\Omega$}.)
+\end{proof}
+
+% =============================================================================
+\section[Analytic Bridge and Sharpness (B20--B23)]{Analytic Bridge, Closed-Form Expressions, and Sharpness (B20--B23)}
+\label{sec:bridge}
+
+\subsection{Logarithmic Kernel Equivalence (B20)}
+
+\begin{proposition}[B20; \leanid{log\_inverse\_iff\_target\_ode}]
+\label{prop:B20}
+In any differential field $(\Omega, D)$, let $a, b \in C$, $x, y, L \in \Omega$ with $x \neq 0$, $ax^2 + x - b \neq 0$, $Dy = 1$, and $DL = Dx / x$ (so $L$ models $\log x$). Then
+\[
+  \Bigl(ax + \frac{b}{x} + L - y\Bigr) \in C \quad\Longleftrightarrow\quad Dx = \Rstar(a,b;x) = \frac{x^2}{ax^2 + x - b}.
+\]
+\end{proposition}
+\begin{proof}
+Differentiating directly gives
+\[
+  D\Bigl(ax + \frac{b}{x} + L - y\Bigr)
+  = a\,Dx - \frac{b}{x^2}\,Dx + \frac{Dx}{x} - 1
+  = \frac{ax^2 + x - b}{x^2}\,Dx - 1,
+\]
+which vanishes if and only if $(ax^2 + x - b)\,Dx = x^2$, i.e.\ $Dx = x^2/(ax^2 + x - b)$.
+\end{proof}
+
+\subsection{Inductive Closed-Form Expression Language \leanid{LLWExpr} (B21--B22)}
+
+A skeptic might ask: ``Does a differential tower truly capture \emph{every} nested formula a physicist could write with $+, -, \times, /, \sqrt[n]{\cdot}$, implicit algebraic roots, $\int$, $\exp$, $\log$, standard Lambert~$W$, and Wright~$\omega$?'' To close that gap formally inside Lean~4 (\leanid{ExpressionTower.lean}), we define an explicit inductive syntax tree \leanid{LLWExpr C}:
+\begin{itemize}
+  \item \leanid{const c} ($c \in C$), \leanid{var} (independent variable $y$ with $Dy=1$);
+  \item field operations \leanid{add}, \leanid{sub}, \leanid{neg}, \leanid{mul}, \leanid{div};
+  \item general algebraic root \leanid{algRoot (n : $\N$) (coeffs : Fin (n+1) $\to$ LLWExpr C)} (choosing any root $z$ of $\sum_{i=0}^n c_i z^i = 0$ with not all $c_i = 0$);
+  \item \leanid{prim e} ($Dz = v$), \leanid{exp e} ($Dz = z\,Dv$), \leanid{expInt e} ($Dz = z\,v$), \leanid{log e} ($v \neq 0$, $Dz = Dv/v$);
+  \item \leanid{lambertW e} (either degenerate constant $v = 0, z = 0$, or regular branch $v \neq 0, 1+z \neq 0, z\cdot e = v, De = e\,Dz$);
+  \item \leanid{wrightOmega e} (regular branch $1+z \neq 0, Dz = Dv \cdot z/(1+z)$).
+\end{itemize}
+The semantics predicate \leanid{ValidEval D y expr val} asserts that \leanid{expr} evaluates validly to \leanid{val} $\in \Omega$ along some regular branch at every internal node. Structural induction combined with Lemma~\ref{lem:tower-ops}(a) (merging child towers via $F_1 \sqcup F_2$, or over $\mathrm{Fin}(n+1)$ for \leanid{algRoot}) and Lemma~\ref{lem:B04} yields:
+
+\begin{theorem}[B21: Expression-to-tower bridge; \leanid{expression\_to\_tower}, \leanid{expression\_not\_eq\_target}]
+\label{thm:B21}
+If $\mathrm{ValidEval}(D, y, E, v)$ holds in a characteristic-zero differential field $(\Omega, D)$ with $Dy = 1$, then there exists a reachable subfield $F \subseteq \Omega$ with $v \in F$. Consequently, no validly evaluated expression $E \in \leanid{LLWExpr}\;C$ can equal a solution $x$ of $Dx = \Rstar(a,b;x)$ when $a, b \in C \setminus \{0\}$.
+\end{theorem}
+
+\subsection{Complex Holomorphic Taylor-Germ Embedding (B22)}
+
+To instantiate Theorem~\ref{thm:main-B} on genuine holomorphic functions $x : \C \to \C$ analytic near a point $y_0 \in \C$, define the formal Taylor map
+\begin{equation}
+  \label{eq:holoTaylor}
+  \mathrm{holoTaylor}_{y_0}(f) \coloneqq \sum_{n=0}^{\infty} \frac{f^{(n)}(y_0)}{n!}\,X^n \in \PSeries{\C}{X} \hookrightarrow \Laurent{\C}{X}.
+\end{equation}
+For functions analytic at $y_0$ (\leanid{AnalyticAt $\C$ f y$_0$}), $\mathrm{holoTaylor}_{y_0}$ preserves $+, \times, 1, \C$-constants, division (when $f(y_0) \neq 0$), and satisfies $\partial_X(\mathrm{holoTaylor}_{y_0}(f)) = \mathrm{holoTaylor}_{y_0}(f')$. Moreover, by identity theorem / power-series uniqueness, $\mathrm{holoTaylor}_{y_0}$ is injective on holomorphic germs at $y_0$. Thus any holomorphic function $x$ on a neighborhood of $y_0 \in \C$ satisfying $x(y_0) \in \C \setminus \R_{\le 0}$ (\leanid{Complex.slitPlane}) and $a x(y) + b/x(y) + \operatorname{Log} x(y) = y$ near $y_0$ automatically fulfills $x(y_0) \neq 0$ and $a x(y_0)^2 + x(y_0) - b \neq 0$ (by differentiating the local identity to get $(ax^2+x-b)x'/x^2 = 1$), and maps to a series $\hat{x} = \mathrm{holoTaylor}_{y_0}(x) \in \Laurent{\C}{X}$ that is \textbf{transcendental} over every finite Lambert--Liouvillian tower in $(\Laurent{\C}{X}, \partial_X)$ and unequal to any validly evaluated expression in \leanid{LLWExpr} (\leanid{analytic\_log\_inverse\_not\_in\_tower}). More generally, any holomorphic solution of $x' = \Rstar(a,b;x)$ near $y_0$ with $x(y_0) \neq 0$ and $a x(y_0)^2 + x(y_0) - b \neq 0$ enjoys the same conclusion without needing the slit-plane hypothesis (\leanid{analytic\_ode\_solution\_not\_in\_tower}).
+
+\subsection{Sharpness Counterexamples and Coalesced Critical Points (B23)}
+
+Every nonvanishing hypothesis in Main Theorem~B is strictly necessary---yet no extra discriminant hypothesis is needed!
+
+\begin{proposition}[B23: Sharpness of $a \neq 0$ and $b \neq 0$; \leanid{ExpressionTower.lean}]
+\label{prop:B23}
+Let $(\Omega, D)$ be a differential field with constants $C$.
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{$b = 0, a \neq 0$ (\leanid{sharp\_exception\_b\_zero}):} If $Dg = g/(1+g)$ with $g \neq 0, 1+g \neq 0$ (i.e.\ $g = W(ae^y) = \omega(y + \log a)$), then $x = g/a$ solves $Dx = \Rstar(a, 0; x) = x/(ax+1)$ and lies in the reachable 1-step tower $C(g)$.
+  \item \textbf{$a = 0, b \neq 0$ (\leanid{sharp\_exception\_a\_zero}):} If $Dg = -g/(1+g)$ with $g \neq 0, 1+g \neq 0$ (i.e.\ $g = W(-be^{-y})$), then $x = -b/g$ solves $Dx = \Rstar(0, b; x) = x^2/(x-b)$ and lies in the reachable 1-step tower $C(g)$.
+  \item \textbf{$a = b = 0$ (\leanid{sharp\_exception\_both\_zero}):} If $Dg = g \neq 0$ (i.e.\ $g = e^y$), then $x = g$ solves $Dx = \Rstar(0, 0; x) = x$ and lies in the reachable 1-step $\cstep{ExpInt}$ tower $C(g)$.
+  \item \textbf{Coalesced critical points $1 + 4ab = 0$ (\leanid{coalesced\_critical\_points\_still\_obstructed}):} If $\operatorname{char}\Omega = 0$ and $1 + 4ab = 0$ (where the denominator $ax^2 + x - b$ has a double root, corresponding physically to radial $e^2 = 1, K \neq 0$ orbits!), then $a \neq 0$ and $b \neq 0$ follow automatically from $1 \neq 0$, so Main Theorem~B \textbf{still holds unconditionally}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Each of~(a)--(c) is a direct quotient-rule verification:
+for~(a), $a x^2 + x = g(1+g)/a$ and $Dx = (Dg)/a = g/(a(1+g)) = (g/a)^2 / (g(1+g)/a) = \Rstar(a,0;x)$;
+for~(b), $x - b = -b(1+g)/g$ and $Dx = b\,Dg/g^2 = -b/(g(1+g)) = (-b/g)^2 / (-b(1+g)/g) = \Rstar(0,b;x)$;
+for~(c), $\Rstar(0,0;g) = g^2/g = g = Dg$.
+For~(d), if $a=0$ or $b=0$ then $1 + 4ab = 1 = 0$, impossible.
+\end{proof}
+
+\begin{remark}[General Laurent-polynomial kernels]
+By the exact same residue and leading-polar-coefficient argument in Lemma~\ref{lem:B13}, replacing $ax + b/x$ in $y = ax + b/x + \log x$ by \emph{any} Laurent polynomial $P(x) = \sum_{j=-q}^{p} c_j x^j \in C[x, x^{-1}]$ with $p \ge 1, q \ge 1$ and $c_p \neq 0, c_{-q} \neq 0$ gives $T_P(f) = \partial_X(P(f)) + \partial_X f / f$, which has pole order $qm + 1 \ge 2$ at $\Ord f = m > 0$, pole order $p|m| + 1 \ge 2$ at $\Ord f = m < 0$, and zero residue at $\Ord f = 0$---hence again \emph{no} simple pole anywhere! We deliberately kept our Lean formalization focused on the exact $(p, q) = (1, 1)$ two-body kernel $ax + b/x + \log x$.
+\end{remark}
