@@ -1,4 +1,4 @@
-/-- **Main Theorem C (`all_order_derivative_closure`, (*@\S{}@*)I.3 & (*@\S{}@*)III.2):**
+/-- **Main Theorem C (all-order derivative closure, (*@\S{}@*)I.3 & (*@\S{}@*)III.2):**
 On any open collision-free set `J (*@$\subseteq$@*) (*@$\mathbb{R}$@*)`, if `r, v : (*@$\mathbb{R}$@*) (*@$\to$@*) E` solve the Newtonian two-body ODE
 `r' = v`, `v' = (-(*@$\mu$@*) / (*@$\|$@*)r(*@$\|$@*)(*@$^3$@*)) (*@$\cdot$@*) r` with energy constant `K = (*@$\|$@*)v t(*@$\|$@*)(*@$^2$@*) - 2(*@$\mu$@*) / (*@$\|$@*)r t(*@$\|$@*)`, then for
 **every** `n : (*@$\mathbb{N}$@*)` and every `t (*@$\in$@*) J`, the standard physical `n`-th derivative `iteratedDeriv n r t`

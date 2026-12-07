@@ -13,23 +13,23 @@ hyperbolic, AND nonzero-energy radial collision `h² = 0, e² = 1` trajectories!
   Exact equivalence between the physical Sundman derivative `H' = k H / ρ` (w.r.t. `t`)
   and `∂_y H = Rtarget a b H` under the nonzero constant rescaling `∂_y = -(μ / k³) ∂_t`.
 - **D02–D03:** `a * b = -e² / 4 ≠ 0` (via `canonical_ab_ne_zero_of_eccSq_ne_zero`).
-- **D04 (`H_algebraic_over_rho` & `rho_not_in_tower`):**
+- **D04 (`H_isAlgebraic_of_rho_mem`; parts 1–3 of `main_theorem_D_abstract`):**
   The quadratic `(R K + μ + k p) H² - 2 (μ + K ρ) H + (R K + μ - k p) = 0` has nonzero
   leading coefficient (`a ≠ 0`), so `H` is algebraic over any subfield containing `ρ` and
   constants. Therefore `ρ` is **NOT** in any finite Lambert–Liouvillian tower (and in fact
   `ρ` is transcendental over every reachable tower `F`, since otherwise `H` would be algebraic
   over `F` by transitivity!).
-- **D05 (`position_not_in_tower`):** All three components `(r₁, r₂, r₃)` cannot simultaneously
+- **D05 (part 4 of `main_theorem_D_abstract`):** All three components `(r₁, r₂, r₃)` cannot simultaneously
   lie in finite Lambert–Liouvillian towers (merge towers via `reachable_sup`, adjoin `ρ` by
   one `Alg` step from `ρ² = r₁² + r₂² + r₃²`, contradict D04!).
-- **D06 (`velocity_not_in_tower`):** All three components `(v₁, v₂, v₃)` cannot simultaneously
+- **D06 (part 5 of `main_theorem_D_abstract`):** All three components `(v₁, v₂, v₃)` cannot simultaneously
   lie in finite towers (adjoin `r₁, r₂, r₃` via 3 `Prim` steps from `∂_t r_i = v_i`).
-- **D07 (`acceleration_not_in_tower`):** All three components `(a₁, a₂, a₃)` cannot
+- **D07 (part 6 of `main_theorem_D_abstract`):** All three components `(a₁, a₂, a₃)` cannot
   simultaneously lie in finite towers (adjoin `v_i` via 3 `Prim` steps, then apply D06).
-- **Absolute two-body corollary (`absolute_positions_not_in_tower`):** For positive masses
-  `m₁, m₂ > 0`, `r₁(t)` and `r₂(t)` cannot simultaneously be expressed in finite towers
-  (and `r₁` alone cannot if `R_c(t)` is elementary linear in `t`!).
-- **Concrete formal-Taylor instantiation (`physical_trajectory_non_expressible_in_laurent`):**
+- **Absolute two-body corollary (`absolute_positions_not_both_in_tower`):** if `r = r₂ - r₁`,
+  then `r₁(t)` and `r₂(t)` cannot both have all three components in finite towers (a
+  single-body version for uniform centre-of-mass motion is not formalized here).
+- **Concrete formal-Taylor instantiation (`main_theorem_D_physical_3D`):**
   Instantiates D04–D07 directly inside `(ℂ⸨X⸩, laurentDeriv ℂ)` for the genuine physical
   `ivp : TwoBodyIVP (EuclideanSpace ℝ (Fin 3))` trajectory `(physR, physV, physA)` expanded
   around **ANY** collision-free point `t_* ∈ ivp.physDomain`!
