@@ -303,3 +303,79 @@ def test_radial_near_collision_and_past_collision():
     with pytest.raises(CollisionError):
         orb.at(tc + 1e-6)
 
+
+
+# ---------------------------------------------------------------------------
+# Regression tests for the v1.0.1 review fixes
+# ---------------------------------------------------------------------------
+
+from twobody_exact import ConvergenceError
+
+
+@pytest.mark.parametrize(
+    "r0, v0, t_past",
+    [
+        ([2.0, 0.0, 0.0], [-1.0, 0.0, 0.0], 1.5),   # radial parabolic, t_c = 4/3
+        ([1.0, 0.0, 0.0], [0.5, 0.0, 0.0], 3.0),    # radial elliptic (outbound, then falls in)
+        ([1.0, 0.0, 0.0], [-2.0, 0.0, 0.0], 1.0),   # radial hyperbolic, inbound
+    ],
+)
+def test_at_mp_never_returns_post_collision_continuation(r0, v0, t_past):
+    orb = TwoBodyOrbit(r0, v0, mu=1.0)
+    with pytest.raises(CollisionError):
+        orb.at(t_past)
+    with pytest.raises(CollisionError):
+        orb.at_mp(t_past, dps=40)
+
+
+def test_at_mp_collision_boundary_matches_A28_asymptotic():
+    orb = TwoBodyOrbit(["2", "0", "0"], ["-1", "0", "0"], mu="1")
+    with mp.workdps(60):
+        tc = mp.mpf(4) / 3
+        delta = mp.mpf("1e-30")
+        out = orb.at_mp(str(tc - delta), dps=50)
+        predicted = (mp.mpf(9) / 2 * delta**2) ** (mp.mpf(1) / 3)
+        assert abs(out["rho"] / predicted - 1) < mp.mpf("1e-10")
+        with pytest.raises(CollisionError):
+            orb.at_mp(str(tc + delta), dps=50)
+
+
+def test_tiny_nonzero_angular_momentum_is_global_A27():
+    # h = 1e-16 > 0 is far above float64 round-off of r0 x v0: the orbit is collision-free.
+    orb = TwoBodyOrbit([1.0, 0.0, 0.0], [0.0, 1e-16, 0.0], mu=1.0)
+    assert orb.regime == "elliptic"
+    assert orb.t_bounds == (-math.inf, math.inf)
+    for t in (0.5, 1.5, 2.0):
+        st = orb.at(t)
+        ref = orb.at_mp(t, dps=50)
+        assert np.linalg.norm(st.r - np.array([float(x) for x in ref["r"]])) < 1e-13
+
+
+def test_roundoff_level_angular_momentum_is_radial():
+    # Exactly parallel up to float64 representation: classified radial.
+    r0 = np.array([0.1, 0.3, 0.2])
+    orb = TwoBodyOrbit(r0, 0.7 * r0, mu=1.0)
+    assert orb.regime.startswith("radial")
+
+
+def test_at_mp_keeps_all_digits_of_exact_inputs():
+    a = TwoBodyOrbit(["1.00000000000000000001", "0", "0"], ["0", "1", "0"], mu="1").at_mp("0.75", dps=40)
+    b = TwoBodyOrbit(["1", "0", "0"], ["0", "1", "0"], mu="1").at_mp("0.75", dps=40)
+    with mp.workdps(40):
+        diff = abs(a["r"][0] - b["r"][0])
+        assert mp.mpf("1e-22") < diff < mp.mpf("1e-18")
+    # Fractions and Decimals are accepted exactly as well
+    from fractions import Fraction
+    from decimal import Decimal
+    c = TwoBodyOrbit([Fraction(1), 0, 0], [0, Decimal("1"), 0], mu=1).at_mp("0.75", dps=40)
+    with mp.workdps(40):
+        assert abs(c["r"][0] - b["r"][0]) < mp.mpf("1e-38")
+
+
+def test_nonconverged_clock_inversion_raises_and_residual_is_current():
+    orb = TwoBodyOrbit([1.0, 0.2, 0.0], [0.1, 1.25, 0.0], mu=1.0)
+    with pytest.raises(ConvergenceError):
+        orb._invert_clock_single(3.7, max_iter=1)
+    s_tot, s_eval, res, _ = orb._invert_clock_single(3.7)
+    assert res == orb.clock(s_eval) - 3.7
+    assert abs(res) < 1e-13
