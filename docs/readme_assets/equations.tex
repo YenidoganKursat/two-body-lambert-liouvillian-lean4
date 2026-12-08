@@ -1,0 +1,55 @@
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, bm}
+\usepackage{xcolor}
+\input{theme}
+\newcommand{\vr}{\mathbf r}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\va}{\mathbf a}
+\newcommand{\vj}{\mathbf j}
+\newcommand{\lbl}[1]{\text{\textcolor{muted}{\sffamily\footnotesize\MakeUppercase{#1}}}}
+\begin{document}
+\begin{tikzpicture}
+  \node[
+    fill=panel, draw=rule, line width=0.6pt, rounded corners=7pt,
+    inner xsep=20pt, inner ysep=16pt, text=fg, text width=15.4cm, align=left
+  ] (card) {%
+    \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{9pt}%
+    {\sffamily\bfseries\small\textcolor{accent}{THE UNIVERSAL SOLUTION}}\hfill
+    {\sffamily\footnotesize\textcolor{muted}{circular\,$\cdot$\,elliptic\,$\cdot$\,parabolic\,$\cdot$\,hyperbolic\,$\cdot$\,radial \;---\; one formula, no division by $K$}}\par
+    \vspace{9pt}
+    {\color{rule}\hrule height 0.5pt}\vspace{7pt}
+    \lbl{Invariants and universal functions}\par\vspace{-3pt}
+    \[
+      \begin{gathered}
+      R=\|\vr_0\|,\qquad p=\langle\vr_0,\vv_0\rangle,\qquad K=\|\vv_0\|^2-\frac{2\mu}{R},\\[4pt]
+      S_K(s)=\sum_{n\ge 0}\frac{K^n s^{2n+1}}{(2n+1)!},\qquad
+      C_K(s)=\sum_{n\ge 0}\frac{K^n s^{2n+2}}{(2n+2)!},\qquad
+      D_K(s)=\sum_{n\ge 0}\frac{K^n s^{2n+3}}{(2n+3)!}
+      \end{gathered}
+    \]
+    \lbl{Clock equation (defines $s = s(t)$) and distance}\par\vspace{-3pt}
+    \[
+      t-t_0 \;=\; R\,S_K(s)+p\,C_K(s)+\mu\,D_K(s),
+      \qquad\qquad
+      \|\vr(t)\| \;=\; \varrho(s) \;=\; R+p\,S_K(s)+(RK+\mu)\,C_K(s)
+    \]
+    {\color{rule}\hrule height 0.5pt}\vspace{2pt}
+    \[
+      \renewcommand{\arraystretch}{2.6}\large
+      \begin{array}{@{}l@{\qquad}l@{}}
+        \lbl{position} & \textcolor{accent}{\vr(t)}=\Bigl(1-\dfrac{\mu}{R}\,C_K(s)\Bigr)\,\vr_0+\bigl(R\,S_K(s)+p\,C_K(s)\bigr)\,\vv_0\\
+        \lbl{velocity} & \textcolor{accent}{\vv(t)}=\vv_0-\dfrac{\mu}{\varrho(s)}\Bigl(\dfrac{S_K(s)}{R}\,\vr_0+C_K(s)\,\vv_0\Bigr)\\
+        \lbl{acceleration} & \textcolor{accent}{\va(t)}=-\dfrac{\mu}{\varrho(s)^3}\,\vr(t)\\
+        \lbl{jerk} & \textcolor{accent}{\vj(t)}=-\dfrac{\mu}{\varrho(s)^3}\Bigl(\vv(t)-\dfrac{3\,\langle\vr(t),\vv(t)\rangle}{\varrho(s)^2}\,\vr(t)\Bigr)
+      \end{array}
+    \]
+    \vspace{1pt}
+    {\color{rule}\hrule height 0.5pt}\vspace{7pt}
+    {\small\textcolor{muted}{\sffamily All orders:}\;
+     $\vr^{(n)}(t)=A_n\,\vr(t)+B_n\,\vv(t)$, \ $A_n,B_n\in\mathbb Z[\mu,K,u,P]$, \ $u=\|\vr\|^{-1}$, $P=\langle\vr,\vv\rangle$.
+     \hfill\textcolor{muted}{\sffamily\footnotesize verified in Lean~4}}
+  };
+\end{tikzpicture}
+\end{document}

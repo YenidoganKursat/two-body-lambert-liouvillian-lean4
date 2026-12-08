@@ -1,0 +1,25 @@
+% Shared colours for README assets. Compile with \def\isdark{1} for the dark variant.
+% Palette follows GitHub's Primer colours so the images look native in both themes.
+\ifdefined\isdark
+  \definecolor{fg}{HTML}{E6EDF3}
+  \definecolor{muted}{HTML}{9198A1}
+  \definecolor{panel}{HTML}{161B22}
+  \definecolor{rule}{HTML}{30363D}
+  \definecolor{accent}{HTML}{4493F8}
+  \definecolor{ell}{HTML}{6CA4F8}
+  \definecolor{par}{HTML}{3FB950}
+  \definecolor{hyp}{HTML}{F47067}
+  \definecolor{rad}{HTML}{D4A72C}
+  \definecolor{boxfill}{HTML}{0D1117}
+\else
+  \definecolor{fg}{HTML}{1F2328}
+  \definecolor{muted}{HTML}{59636E}
+  \definecolor{panel}{HTML}{F6F8FA}
+  \definecolor{rule}{HTML}{D1D9E0}
+  \definecolor{accent}{HTML}{0969DA}
+  \definecolor{ell}{HTML}{2F6FDE}
+  \definecolor{par}{HTML}{1A7F37}
+  \definecolor{hyp}{HTML}{CF222E}
+  \definecolor{rad}{HTML}{9A6700}
+  \definecolor{boxfill}{HTML}{FFFFFF}
+\fi
