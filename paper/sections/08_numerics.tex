@@ -1,0 +1,202 @@
+\section{Numerical validation}
+\label{sec:numerics}
+
+The experiments in this section test the implementation, not the theorems. They play no role in the proofs.
+
+\subsection{Software}
+The package \texttt{twobody-exact} (Python, MIT licence) implements \cref{thm:A,thm:C}. It evaluates $S_K, C_K, D_K$ by the series $\sigma_m(Ks^2)$ for $\lvert Ks^2\rvert \leq 1/4$ and by~\eqref{eq:closed-forms} otherwise, so it never divides by a small $K$. The clock equation is inverted in the following way:
+\begin{itemize}
+  \item exactly in the circular and parabolic cases (\cref{thm:exceptions}(a), \cref{thm:A23});
+  \item otherwise by a bracketed Halley iteration, with period folding for bound orbits and a convergence certificate.
+\end{itemize}
+An arbitrary-precision variant (\texttt{mpmath}~\cite{mpmath2023}) uses the initial data exactly as given. Both variants raise an error at or beyond a collision instead of returning a regularized continuation, and both classify an orbit as radial only when $h = 0$ up to round-off. The test suite has 98 tests. The benchmarks were produced with version~1.0.0. The changes in version~1.0.1 add domain and convergence checks but do not change any computed value reported here.
+
+All errors below are measured against 80-digit references computed by the arbitrary-precision solver (90 and 120 digits in Experiments~5 and~6). The reference itself is cross-checked to $9.3 \times 10^{-46}$ against an independent Taylor integrator. The machine was an \texttt{arm64} laptop (macOS~26.6.2, Python~3.14.10, NumPy~2.5.5, SciPy~1.18.1~\cite{virtanen2020}). Raw data are in the repository under \texttt{benchmarks/results/}. The comparison methods are \texttt{DOP853}~\cite{hairer1993}, \texttt{RK45} and \texttt{Radau} from SciPy, the symplectic Yoshida compositions of orders~6 and~8~\cite{yoshida1990}, and classical \texttt{RK4}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_orbits_and_regimes.pdf}
+  \caption{(a) Orbits through $\vr_0 = (1, 0)$ in all regimes. (b) The clock $F(s)$ is strictly increasing across $K = 0$. (c) Lower bound $\varrho \geq \delta$ for $h^2 > 0$ (A27) and double zeros of $\varrho$ for radial free fall ($h^2 = 0$, $K = -2$; A28).}
+  \label{fig:regimes}
+\end{figure}
+
+\subsection{Experiment 1: all regimes}
+\Cref{tab:regimes} compares the methods on seven trajectories, with 61 output times each. In maximum position error, the universal solver is more accurate than \texttt{DOP853} at $\mathrm{rtol} = 10^{-13}$ by factors between $119$ and $2{,}985$, and faster by factors between $5.8$ and $222$. It needs on average $0$ to $6.7$ Halley iterations per output time. The fixed-step Yoshida-8 scheme performs well on smooth orbits but degrades near a sharp periapsis ($e = 0.95$) and near collision. In the near-parabolic row, $\lvert\Delta K/K\rvert$ is large for every method only because a round-off error of order $10^{-16}$ in $\norm{\vv}^2 - 2\mu/\varrho$ is divided by $\lvert K\rvert = 10^{-9}$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Experiment 1. Errors against an 80-digit reference, function evaluations (for the universal solver: total Halley iterations) and wall-clock time over 61 output times.}
+  \label{tab:regimes}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Regime & Method & $\max\norm{\Delta\vr}$ & $\max\norm{\Delta\vv}$ & $\max\lvert\Delta K/K\rvert$ & nfev & ms \\
+    \midrule
+    Circular, $10T$ & Universal (f64) & 2.51e-15 & 2.51e-15 & 5.08e-16 & 0 & 0.55 \\
+     & DOP853 & 1.20e-12 & 1.19e-12 & 2.24e-13 & 7{,}901 & 70.4 \\
+     & Radau & 1.21e-12 & 1.21e-12 & 8.30e-13 & 121{,}982 & 3{,}296 \\
+     & RK45 & 1.09e-09 & 1.09e-09 & 2.35e-11 & 27{,}416 & 216 \\
+     & Yoshida8 & 5.68e-13 & 5.43e-13 & 1.99e-14 & 94{,}500 & 25.1 \\
+    \midrule
+    $e = 0.5$, $10T$ & Universal (f64) & 2.66e-14 & 6.14e-14 & 5.63e-16 & 211 & 0.90 \\
+     & DOP853 & 7.94e-11 & 1.84e-10 & 1.67e-12 & 11{,}501 & 83.6 \\
+     & Radau & 4.84e-12 & 1.12e-11 & 1.11e-12 & 243{,}141 & 6{,}568 \\
+     & RK45 & 1.77e-09 & 4.07e-09 & 2.03e-11 & 32{,}726 & 347 \\
+     & Yoshida8 & 2.52e-11 & 5.81e-11 & 1.92e-13 & 189{,}000 & 61.5 \\
+    \midrule
+    $e = 0.95$, $5T$ & Universal (f64) & 1.04e-12 & 6.66e-11 & 3.93e-15 & 252 & 0.89 \\
+     & DOP853 & 1.24e-10 & 7.92e-09 & 7.27e-12 & 12{,}965 & 198 \\
+     & Radau & 1.76e-11 & 1.12e-09 & 1.16e-11 & 256{,}715 & 9{,}949 \\
+     & RK45 & 1.20e-08 & 7.67e-07 & 7.15e-11 & 30{,}146 & 334 \\
+     & Yoshida8 & 5.44e-05 & 3.49e-03 & 1.85e-07 & 943{,}200 & 498 \\
+    \midrule
+    Parabolic, $t \leq 20$ & Universal (f64) & 2.48e-15 & 2.94e-16 & 2.92e-16 & 60 & 1.03 \\
+     & DOP853 & 2.00e-12 & 1.33e-13 & 5.18e-13 & 947 & 9.42 \\
+     & Radau & 2.06e-13 & 1.64e-13 & 1.64e-13 & 17{,}077 & 559 \\
+     & RK45 & 1.14e-11 & 2.19e-12 & 4.58e-12 & 1{,}874 & 17.5 \\
+     & Yoshida8 & 2.67e-13 & 5.40e-15 & 1.33e-14 & 60{,}300 & 17.0 \\
+    \midrule
+    $K = -10^{-9}$, $t \leq 20$ & Universal (f64) & 3.82e-15 & 3.50e-16 & 2.88e-07 & 406 & 2.34 \\
+     & DOP853 & 1.24e-12 & 1.39e-13 & 1.38e-04 & 884 & 13.5 \\
+     & Radau & 1.98e-13 & 1.56e-13 & 3.54e-04 & 15{,}117 & 482 \\
+     & RK45 & 7.50e-12 & 1.53e-12 & 2.86e-03 & 1{,}736 & 23.7 \\
+     & Yoshida8 & 2.09e-13 & 8.87e-15 & 1.16e-05 & 60{,}300 & 23.5 \\
+    \midrule
+    $e = 1.6$, $t \leq 15$ & Universal (f64) & 6.49e-15 & 3.43e-16 & 8.69e-16 & 399 & 1.25 \\
+     & DOP853 & 7.88e-13 & 7.23e-14 & 3.09e-13 & 803 & 11.3 \\
+     & Radau & 4.64e-13 & 2.07e-13 & 8.79e-13 & 12{,}160 & 461 \\
+     & RK45 & 1.04e-11 & 3.02e-12 & 8.19e-12 & 1{,}472 & 14.7 \\
+     & Yoshida8 & 9.16e-14 & 8.70e-15 & 2.41e-14 & 45{,}000 & 13.8 \\
+    \midrule
+    Radial, $t \leq 0.999\,t_c$ & Universal (f64) & 6.52e-16 & 2.06e-13 & 8.04e-14 & 292 & 1.44 \\
+     & DOP853 & 1.02e-13 & 2.99e-11 & 1.31e-11 & 1{,}151 & 10.9 \\
+     & Radau & 5.34e-14 & 1.47e-12 & 4.86e-12 & 16{,}513 & 422 \\
+     & RK45 & 2.35e-12 & 7.09e-10 & 7.91e-11 & 2{,}240 & 20.6 \\
+     & Yoshida8 & 2.91e-02 & 2.73e+01 & 6.95e+02 & 33{,}300 & 10.7 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\raggedright\scriptsize
+  Tolerances: DOP853 $10^{-13}$, Radau and RK45 $10^{-12}$; Yoshida8 step $0.01$, $0.005$, $0.0005$, $0.005$, $0.005$, $0.005$, $0.0005$ (rows in order).
+\end{table}
+
+\subsection{Experiment 2: long-term drift}
+Over $100.17$ periods of an orbit with $e = 0.75$ (\cref{fig:drift}, \cref{tab:drift}), the universal solver keeps $K$ and $\vh$ at the level of $2 \times 10^{-16}$. Its position error grows linearly, with slope $1.01$. This growth comes from representing the period in double precision ($\delta T/T \approx 10^{-16}$), not from drift off the Kepler ellipse. Non-symplectic methods show linear drift of $K$ and hence quadratic phase error (slopes $1.97$--$2.51$). After 100 orbits, \texttt{DOP853} at $\mathrm{rtol} = 10^{-13}$ is about $6.6 \times 10^4$ times less accurate. The symplectic methods have bounded energy error and linear phase error.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_long_term_drift.pdf}
+  \caption{Experiment 2: error growth over 100 orbits ($e = 0.75$).}
+  \label{fig:drift}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Experiment 2: errors at $t = 100.17\,T$ and fitted log--log growth slopes of the position error for $t/T \in [2.17, 100.17]$.}
+  \label{tab:drift}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Method & $\norm{\Delta\vr}$ & $\lvert\Delta K/K\rvert$ & $\norm{\Delta\vh}/\norm{\vh}$ & slope & nfev & ms \\
+    \midrule
+    Universal (f64) & 1.46e-13 & 2.13e-16 & 2.54e-16 & 1.01 & -- & -- \\
+    DOP853, $10^{-13}$ & 9.57e-09 & 2.46e-11 & 2.57e-12 & 2.24 & 157{,}913 & 1{,}356 \\
+    DOP853, $10^{-10}$ & 1.49e-05 & 3.83e-08 & 2.73e-09 & 2.51 & 88{,}877 & 1{,}129 \\
+    RK45, $10^{-12}$ & 1.18e-07 & 2.97e-10 & 5.69e-11 & 1.97 & 426{,}056 & 4{,}513 \\
+    Yoshida6, $\Delta t = 0.01$ & 4.02e-06 & 4.00e-09 & 6.37e-15 & 1.01 & 440{,}636 & 182 \\
+    Yoshida8, $\Delta t = 0.015$ & 2.20e-02 & 2.75e-05 & 4.09e-14 & 1.02 & 629{,}475 & 188 \\
+    RK4, $\Delta t = 0.004$ & 5.90e-04 & 1.43e-06 & 8.19e-08 & 1.64 & 629{,}400 & 459 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Experiments 3 and 4: work--precision and near-parabolic stability}
+On orbits with $e = 0.5$ (20 periods) and $e = 0.95$ (10 periods), sampled at 41 output times, the universal solver lies on the work--precision frontier of all methods tested (\cref{fig:pareto}). The float64 version reaches $5.3 \times 10^{-14}$ in $0.81$\,ms ($e = 0.5$) and $2.1 \times 10^{-12}$ in $1.15$\,ms ($e = 0.95$). The 50-digit version reaches about $10^{-51}$ in $38$--$43$\,ms, less time than \texttt{DOP853} at $\mathrm{rtol} = 10^{-8}$ needs. Across $\lvert K\rvert \in [10^{-15}, 1]$ (\cref{fig:near-parabolic}), formulas~\eqref{eq:closed-forms} evaluated naively lose up to 14 digits. The series evaluation keeps the relative errors of $C_K$ and $D_K$ below $1.6 \times 10^{-15}$, and the position error at $t = 5$ below $1.2 \times 10^{-15}$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_work_precision_pareto.pdf}
+  \caption{Experiment 3: maximum position error against run time (lower left is better).}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_near_parabolic_stability.pdf}
+  \caption{Experiment 4: relative errors near $K = 0$. Dashed: naive closed forms~\eqref{eq:closed-forms}; solid: series evaluation and the full position error at $t = 5$.}
+  \label{fig:near-parabolic}
+\end{figure}
+
+\subsection{Experiment 5: collision asymptotics}
+\label{sec:exp-collision}
+For radial free fall ($\mu = 1$, $\vr_0 = (1,0,0)$, $\vv_0 = \mathbf{0}$, $K = -2$, $t_c = \pi/(2\sqrt2)$), we evaluated~\eqref{eq:collision-exact} with 90 digits down to $\delta = 10^{-10}$, where $t_c - t \approx 1.7 \times 10^{-31}$. The relative deviation from $(9\mu/2)^{1/3}\lvert t - t_c\rvert^{2/3}$ agrees with the prediction $\lvert K\rvert\delta^2/20 = 0.1\,\delta^2$ of \cref{rem:next-order} to the displayed digits, from $10^{-2}$ down to $10^{-21}$ (\cref{fig:collision}). In float64, approaching $t_c$ from $\Delta t = 10^{-1}$ to $10^{-8}$, the universal solver is $52$ to $97$ times more accurate than \texttt{DOP853}, using 7--21 Halley iterations (\cref{tab:collision}). Below $\Delta t \approx 10^{-8}$ both are limited by the rounding of $t_c - \Delta t$ itself.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig5_collision_asymptotic.pdf}
+  \caption{Experiment 5: (a) $\varrho$ against $(9\mu/2)^{1/3}\lvert t_c - t\rvert^{2/3}$; (b) relative deviation and the prediction $\lvert K\rvert\delta^2/20$.}
+  \label{fig:collision}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Experiment 5: relative error of $\varrho$ near the collision time, float64.}
+  \label{tab:collision}
+  \footnotesize
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    $t_c - t$ & Universal & Halley iterations & DOP853 & DOP853 nfev \\
+    \midrule
+    $10^{-1}$ & $0$ & 7 & 7.68e-14 & 413 \\
+    $10^{-2}$ & 1.18e-14 & 9 & 6.68e-13 & 749 \\
+    $10^{-3}$ & 1.17e-13 & 11 & 6.45e-12 & 1{,}073 \\
+    $10^{-4}$ & 1.24e-12 & 13 & 6.43e-11 & 1{,}397 \\
+    $10^{-5}$ & 1.22e-11 & 15 & 6.42e-10 & 1{,}721 \\
+    $10^{-6}$ & 8.17e-11 & 17 & 6.43e-09 & 2{,}045 \\
+    $10^{-7}$ & 7.54e-10 & 21 & 6.43e-08 & 2{,}369 \\
+    $10^{-8}$ & 6.61e-09 & 21 & 6.43e-07 & 2{,}693 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Experiment 6: higher derivatives}
+On a generic three-dimensional orbit, evaluating $A_n\vr + B_n\vv$ in float64 gives relative errors between $2.6 \times 10^{-17}$ ($n = 0$) and $4.2 \times 10^{-13}$ ($n = 10$, where $\norm{\vr^{(10)}} \approx 1192$). Float64 central finite differences reach about $10\%$ error at $n = 10$ (\cref{tab:derivatives}, \cref{fig:derivatives}). A 70-digit Taylor integrator built from the same polynomials converges with observed orders $4.96$, $8.93$, $12.95$ and $16.97$ for truncation orders $p = 6, 10, 14, 18$. This matches the expected order $p - 1$, since the velocity is expanded to one order less than the position. At $p = 18$ and $160$ steps it agrees with the 80-digit reference to $9.3 \times 10^{-46}$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Experiment 6: monomial counts and relative errors of $\vr^{(n)}(1.2)$.}
+  \label{tab:derivatives}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrr@{}}
+    \toprule
+    $n$ & $\#A_n$ & $\#B_n$ & $\norm{\vr^{(n)}}$ & closure, f64 & FD, 120 digits & FD, f64 \\
+    \midrule
+    1 & 0 & 1 & 1.216 & 1.59e-16 & 5.46e-14 & 5.46e-06 \\
+    2 & 1 & 0 & 1.334 & 1.17e-16 & 1.39e-13 & 1.39e-05 \\
+    3 & 1 & 1 & 1.594 & 2.87e-16 & 3.05e-13 & 3.05e-05 \\
+    4 & 3 & 1 & 2.221 & 1.27e-15 & 6.50e-13 & 6.50e-05 \\
+    5 & 3 & 3 & 3.891 & 1.84e-15 & 1.27e-12 & 3.16e-03 \\
+    6 & 6 & 3 & 8.657 & 4.27e-15 & 2.20e-12 & 5.49e-03 \\
+    7 & 6 & 6 & 23.696 & 7.82e-15 & 3.49e-12 & 8.67e-03 \\
+    8 & 10 & 6 & 76.331 & 6.49e-15 & 5.21e-12 & 5.05e-02 \\
+    9 & 10 & 10 & 283.377 & 9.17e-14 & 7.40e-12 & 7.09e-02 \\
+    10 & 15 & 10 & 1192.242 & 4.15e-13 & 1.02e-11 & 9.60e-02 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\raggedright\scriptsize
+  The 120-digit finite differences use $h = 10^{-6}$; their error is the truncation error $O(h^2)$.
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_derivatives_and_taylor.pdf}
+  \caption{Experiment 6: (a) errors of $\vr^{(n)}$; (b) convergence of the Taylor integrator built from $A_n, B_n$.}
+  \label{fig:derivatives}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig7_kernel_pole_landscape.pdf}
+  \caption{(a) Size of the differential coefficient $\lvert a + x^{-1} - bx^{-2}\rvert$ of the kernel ($a = 0.5$, $b = -0.5$) compared with the Lambert coefficient $\lvert 1 + w^{-1}\rvert$: poles of order two at both $0$ and $\infty$, against a simple pole at $0$ (\cref{lem:B13}). (b) The $(K, e^2)$ plane. Grey regions are unphysical ($h^2 < 0$). Every physical orbit off the circular half-line $e^2 = 0$ and the parabolic point $K = 0$ is obstructed (\cref{thm:D}), including the radial line $e^2 = 1$, $K \neq 0$.}
+  \label{fig:landscape}
+\end{figure}

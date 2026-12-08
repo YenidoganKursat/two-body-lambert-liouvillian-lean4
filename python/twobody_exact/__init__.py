@@ -13,6 +13,7 @@ Quick start::
 
 from .solver import (
     CollisionError,
+    ConvergenceError,
     TwoBodyOrbit,
     TwoBodyState,
     solve_absolute_two_body,
@@ -27,11 +28,12 @@ from .derivatives import (
     nth_derivative_mp,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __author__ = "Kürşat Yenidoğan"
 
 __all__ = [
     "CollisionError",
+    "ConvergenceError",
     "TwoBodyOrbit",
     "TwoBodyState",
     "solve_two_body",

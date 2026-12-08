@@ -1,0 +1,27 @@
+\section{Local uniformization through discrete valuation rings}
+\label{sec:uniformization}
+
+To turn~\eqref{eq:constant-ratio} into a contradiction we embed $L = F(g, x)$ into a field of formal Laurent series in which $F$ becomes constant and a chosen transcendental element acquires positive order. Classically one picks a point of the smooth projective model of $L/F$ above $z = 0$ and a local parameter there. To keep the formalization free of unproved geometric input, we give a direct commutative-algebra construction (cf.~\cite[Tags 0EXQ, 032L, 00PD]{stacksproject}).
+
+\begin{theorem}[B11]
+\label{thm:B11}
+Let $L$ be a field of characteristic zero, $F \subseteq L$ a subfield and $z \in L$ transcendental over $F$ with $[L : F(z)] < \infty$. There exist an algebraically closed field $k$ of characteristic zero, an embedding $\varphi \colon F \to k$ and an embedding $\iota \colon L \to \Laurent{k}{X}$ such that $\iota(u)$ is the constant series $\varphi(u)$ for $u \in F$ and $\Ord_X(\iota z) > 0$.
+\end{theorem}
+
+\begin{proof}
+By the primitive element theorem it suffices to treat $L = F(z)(w)$ with $w$ algebraic over $F(z)$.
+
+\emph{Step 1: constants.} Let $\overline{L}$ be an algebraic closure of $L$, $j \colon L \to \overline{L}$ the embedding, and $k \subseteq \overline{L}$ the relative algebraic closure of $j(F)$. Then $k$ is a field. It is algebraically closed, since a root of a polynomial over $k$ is algebraic over $k$ and hence over $j(F)$. Put $\varphi = j|_F$.
+
+\emph{Step 2: a Dedekind domain.} The element $z' = j(z)$ is transcendental over $k$, so $T \mapsto z'$ embeds $k[T]$ into $\overline{L}$. Let $M = k(z', j(w))$. Then $M/k(z')$ is finite and separable, and the integral closure $S$ of the principal ideal domain $k[T]$ in $M$ is a Dedekind domain with fraction field $M$~\cite[Tag 032L]{stacksproject}.
+
+\emph{Step 3: a discrete valuation ring.} By lying over, there is a prime $\mathfrak{P} \subset S$ with $\mathfrak{P} \cap k[T] = (T)$. It is nonzero, hence maximal, and $R = S_{\mathfrak{P}}$ is a discrete valuation ring~\cite[Tag 00PD]{stacksproject} with uniformizer $\varpi$ and $\Frac(R) = M$.
+
+\emph{Step 4: residue field.} The residue field $S/\mathfrak{P}$ is algebraic over $k[T]/(T) \cong k$. Since $k$ is algebraically closed, the map $k \to R/\varpi R$ is an isomorphism. Thus for every $r \in R$ there is a unique $\rho(r) \in k$ with $r - \rho(r) \in \varpi R$, and $\rho$ is a ring homomorphism.
+
+\emph{Step 5: power-series expansion.} Define $\tau(r) \in R$ by $r = \rho(r) + \varpi\,\tau(r)$, and $\psi(r) = \sum_{n \geq 0} \rho(\tau^n(r))\,X^n \in \PSeries{k}{X}$. Induction on $n$ shows that $\psi$ is additive, maps constants to constants, and is multiplicative. For multiplicativity, use $\tau(rs) = \rho(r)\tau(s) + \tau(r)s$ and the Cauchy product. If $\psi(r) = 0$ then $\varpi^n \mid r$ for all $n$, so $r = 0$ by Krull's intersection theorem; hence $\psi$ is injective.
+
+\emph{Step 6: conclusion.} Composing $S \to R \to \PSeries{k}{X} \to \Laurent{k}{X}$ and extending to $\Frac(S) = M$ gives an embedding $\iota_M$; let $\iota = \iota_M \circ j$. Elements of $F$ go to constants. Since $T \in \mathfrak{P}$, the image of $z$ lies in $\varpi R$, so $\psi$ of it has zero constant term; as $\iota z \neq 0$, $\Ord_X(\iota z) \geq 1$.
+\end{proof}
+
+In the formalization, $k$ is constructed inside the algebraic closure of $L$, so it lives in the same universe as $L$. This is what allows \cref{thm:B11} to be applied uniformly in the induction over towers.

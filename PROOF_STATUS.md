@@ -1,13 +1,13 @@
 # Proof Verification Status (`PROOF_STATUS.md`)
 
 - **Toolchain:** `leanprover/lean4:v4.33.0`
-- **mathlib4 commit:** `db584cd6d46c92f209a44c0f1c829460d327499d`
+- **mathlib4 commit:** `db584cd6d46c92f209a44c0f1c829460d327499d` (tag `v4.33.0`)
 - **Total Lean 4 LOC:** **7,717 lines** across **16 `.lean` files**
-- **Build command:** `lake build` → **`Build completed successfully (3224 jobs)`**, exit code `0`, **0 errors, 0 warnings**
-- **Forbidden token scan:** **0** code occurrences of `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `native_decide`, or `implemented_by` *(only explanatory docstrings in `Uniformization.lean:14` and `AxiomAudit.lean:6–8`)*
-- **Axiom audit:** `lake env lean AxiomAudit.lean` → **58 / 58 theorems** strictly `[propext, Classical.choice, Quot.sound]`
-- **Python verification:** `pytest -q python/tests/test_twobody_exact.py` → **89 / 89 passing**, **0 warnings**; **4 / 4** examples passing under `python -W error`
-- **Status summary:** **100% VERIFIED — 0 partial items, 0 gaps, 0 custom axioms.**
+- **Build command (CI):** `lake exe cache get && lake build --wfail` (warnings are errors)
+- **Forbidden-token scan (CI):** `python3 scripts/check_forbidden.py` strips comments and strings, then rejects `sorry`, `sorryAx`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `implemented_by`, `@[extern]`, `native_decide`, `ofReduceBool`, `debug.skipKernelTC`. Current result: **0** occurrences.
+- **Axiom audit (CI):** `lake env lean AxiomAudit.lean | tee axioms.log && python3 scripts/check_axioms.py AxiomAudit.lean axioms.log` — **58 / 58** declarations depend only on `[propext, Classical.choice, Quot.sound]`.
+- **Python verification:** `pytest -q python/tests/test_twobody_exact.py` → **98 / 98 passing** under `-W error`; **4 / 4** examples pass under `python -W error`.
+- **Status summary:** every statement listed in the matrix below is formalized without gaps. The paper additionally contains three remarks that are proved on paper only (listed at the end of this file).
 
 ---
 
@@ -38,7 +38,7 @@
 | **A25** | Circular orbit elementary exception ($e^2 = 0$) | `Mechanics/Exceptions.lean` | `circular_orbit_exact` | **VERIFIED** |
 | **A26** | Radial invariant $(\varrho')^2 + h^2 = K\varrho^2 + 2\mu\varrho$ | `Mechanics/Exceptions.lean` | `radial_invariant` | **VERIFIED** |
 | **A27** | Uniform lower bound $\varrho \ge \delta > 0$ & global bijection ($h^2 > 0$) | `Mechanics/Exceptions.lean` | `global_collision_free_of_hSq_pos` | **VERIFIED** |
-| **A28** | Radial collision asymptotic $\varrho / |t - t_c|^{2/3} \to (9\mu/2)^{1/3}$ | `Mechanics/Exceptions.lean` | `collision_local_asymptotic` | **VERIFIED** |
+| **A28** | Radial collision asymptotic $\varrho / \lvert t - t_c\rvert^{2/3} \to (9\mu/2)^{1/3}$ | `Mechanics/Exceptions.lean` | `collision_local_asymptotic` | **VERIFIED** |
 | **A29** | Recovery of absolute positions $\mathbf{r}_1(t), \mathbf{r}_2(t)$ | `Mechanics/Exceptions.lean` | `absolute_two_body_positions` | **VERIFIED** |
 | **C01–C04** | **Main Theorem C** ($\mathbf{r}^{(n)} = A_n \mathbf{r} + B_n \mathbf{v}$, $n=0\dots 6$, jerk, snap) | `Mechanics/DerivativeClosure.lean` | `main_theorem_C_iteratedDeriv`, `table_C04_0..6`, `physical_{jerk,snap}_formula` | **VERIFIED** |
 | **D01–D03** | Canonical two-pole kernel & $ab = -e^2/4$ + LRL identity | `Mechanics/NonExpressibility.lean`, `Identities.lean` | `canonical_kernel_ode`, `canonical_ab_eq_neg_quarter_eccSq`, `lrl_eccentricity_norm_sq` | **VERIFIED** |
@@ -68,3 +68,14 @@
 | `TwoBodyProof.lean` | 14 |
 | `AxiomAudit.lean` | 79 |
 | **Total** | **7,717** |
+
+---
+
+## Statements in the paper that are *not* formalized
+
+| Paper reference | Statement | Status |
+|---|---|---|
+| Remark 4.9 | Obstruction for general Laurent-polynomial kernels $y = P(x) + \log x$ | paper proof only |
+| Remark 5.6 | Second-order collision asymptotics $(9\mu/2)^{1/3}(1 + K\delta^2/20 + O(\delta^4))$ | paper proof; checked numerically (Experiment 5) |
+| §6.4 | Transcendence of the normal form $B_\kappa$ via change of variable $Z = a e^y$ | paper proof only (the algebraic identity D08 is formalized) |
+| Theorem 5.5(c) | Explicit value $\delta = \min\{1, h^2/(2(\lvert K\rvert+2\mu))\}$ | Lean proves existence of some $\delta > 0$ |

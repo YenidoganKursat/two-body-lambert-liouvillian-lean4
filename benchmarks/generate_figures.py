@@ -355,10 +355,10 @@ def make_fig7_kernel_pole_landscape() -> None:
               label="Kepler kernel: $|a + x^{-1} - b x^{-2}|$ ($a=0.5, b=-0.5$)")
     ax.loglog(r_vals, 0.5 / (r_vals ** 2), color=COLORS["dop853"], linestyle=":", linewidth=1.2,
               label="Double pole $|b| x^{-2}$ as $x \\to 0$ (no simple pole!)")
-    ax.annotate("Double pole at $x=0$\n$(\\mathrm{ord}\\,T(X) = -n-1 \\leq -2)$",
+    ax.annotate("Pole of order $\\geq 2$ at $x=0$\n(zero of order $m$: $\\mathrm{ord}\\,T = -m-1 \\leq -2$)",
                 xy=(0.03, 0.5 / 0.03 ** 2), xytext=(0.06, 600), fontsize=7.3, color=COLORS["dop853"],
                 arrowprops=dict(arrowstyle="->", color=COLORS["dop853"], lw=0.9))
-    ax.annotate("Double pole at $x=\\infty$\n(via $a\\,dX$, $\\mathrm{ord}\\,T(X)=m-1\\leq -2$)",
+    ax.annotate("Pole of order $\\geq 2$ at $x=\\infty$\n(pole of order $|m|$: $\\mathrm{ord}\\,T = m-1 \\leq -2$)",
                 xy=(40.0, 0.52), xytext=(2.8, 0.08), fontsize=7.3, color=COLORS["exact"],
                 arrowprops=dict(arrowstyle="->", color=COLORS["exact"], lw=0.9))
     ax.set_xlabel("Radial coordinate $|x|$ (or $|w|$)")
@@ -377,16 +377,16 @@ def make_fig7_kernel_pole_landscape() -> None:
     ax.fill_between([-2.2, 2.2], [-0.15, -0.15], [0.0, 0.0], color="#E8E8E8", hatch="///", edgecolor="#BBBBBB", linewidth=0.0, zorder=3)
 
     # Radial e^2 = 1 line (STILL obstructed for K != 0!)
-    ax.plot([-2.15, -0.04], [1.0, 1.0], color="#882255", linewidth=2.6, zorder=5, label="Radial $h=0, e^2=1, K\\neq 0$ (OBSTRUCTED, T21)")
+    ax.plot([-2.15, -0.04], [1.0, 1.0], color="#882255", linewidth=2.6, zorder=5, label="Radial $h=0,\\ e^2=1,\\ K\\neq 0$ (obstructed)")
     ax.plot([0.04, 2.15], [1.0, 1.0], color="#882255", linewidth=2.6, zorder=5)
 
     # Exact closed-form exceptions!
-    ax.plot([-2.15, -0.04], [0.0, 0.0], color="#009E73", linewidth=3.4, zorder=6, label="Circular $e^2=0$ ($a=b=0$, elem. $\\cos/\\sin$, A25)")
+    ax.plot([-2.15, -0.04], [0.0, 0.0], color="#009E73", linewidth=3.4, zorder=6, label="Circular $e^2=0$ ($a=b=0$; elementary, A25)")
     ax.scatter([0.0], [1.0], color="#E69F00", edgecolor="black", s=130, zorder=7, label="Parabolic $K=0, e^2=1$ (Cardano cubic, A23)")
 
-    ax.text(-1.12, 0.48, "Elliptic ($K<0, 0<e^2<1$)\nOBSTRUCTED\n$ab = -e^2/4 \\neq 0$\n(Theorem D)",
+    ax.text(-1.12, 0.48, "Elliptic ($K<0,\\ 0<e^2<1$)\nobstructed (Theorem D)\n$ab = -e^2/4 \\neq 0$",
             ha="center", va="center", fontsize=8.0, color="#004C78", fontweight="bold")
-    ax.text(1.12, 1.68, "Hyperbolic ($K>0, e^2>1$)\nOBSTRUCTED\n$ab = -e^2/4 \\neq 0$\n(Theorem D)",
+    ax.text(1.12, 1.68, "Hyperbolic ($K>0,\\ e^2>1$)\nobstructed (Theorem D)\n$ab = -e^2/4 \\neq 0$",
             ha="center", va="center", fontsize=8.0, color="#8C3800", fontweight="bold")
     ax.text(-1.12, 1.72, "Unphysical ($h^2 < 0$)", ha="center", va="center", fontsize=7.6, color="#666666", style="italic")
     ax.text(1.12, 0.45, "Unphysical ($h^2 < 0$)", ha="center", va="center", fontsize=7.6, color="#666666", style="italic")

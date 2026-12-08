@@ -7,11 +7,11 @@ Given a characteristic-zero differential field `(Ω, D)`, a subfield `F` with `B
 constants `a, b ∈ constants D`, `x, g ∈ Ω` both transcendental over `F` with `x` algebraic
 over `F(g)`, `D x = Rtarget a b x`, and `D g = c * Q kind g` (`c ∈ F`):
 
-- **B06** (`exists_relative_derivation`): constructs a `FieldDerivation` `δ` on `L = F(x, g)`
+- **B06** (all of B06–B09 are proved inside `exists_relative_derivation_constant_ratio`): constructs a `FieldDerivation` `δ` on `L = F(x, g)`
   such that `δ|_F = 0` and `δ g = Q kind g`.
-- **B07** (`commuting_relative_derivation`): proves `D_L ∘ δ = δ ∘ D_L` on `L`.
-- **B08** (`relative_deriv_target_ne_zero`): proves `δ x ≠ 0`.
-- **B09** (`constant_ratio`): proves `∃ h ∈ D.constants, h ≠ 0 ∧ δ x = h * Rtarget a b x`.
+- **B07**: proves `D_L ∘ δ = δ ∘ D_L` on `L`.
+- **B08**: proves `δ x ≠ 0`.
+- **B09**: proves `∃ h ∈ D.constants, h ≠ 0 ∧ δ x = h * Rtarget a b x`.
 -/
 
 namespace TwoBodyProof

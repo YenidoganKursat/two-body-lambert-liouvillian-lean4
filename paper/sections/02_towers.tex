@@ -1,0 +1,124 @@
+\section{Differential fields, towers, and the constant-ratio theorem}
+\label{sec:towers}
+
+All fields are commutative; characteristic zero is assumed where stated. Labels such as B01 refer to the corresponding entries of \cref{tab:theorem-map}.
+
+\subsection{Derivations}
+
+\begin{definition}
+A \emph{derivation} of a field $\Omega$ is an additive map $D \colon \Omega \to \Omega$ with $D(uv) = u\,Dv + v\,Du$. Its \emph{constant field} is $C = \ker D$. A subfield $F \subseteq \Omega$ is \emph{$D$-stable} if $D(F) \subseteq F$; we write $\BaseOK(D, F)$ if moreover $C \subseteq F$. For a ring homomorphism $\iota \colon L \to M$ of fields, a \emph{derivation along $\iota$} is an additive map $d \colon L \to M$ with $d(uv) = \iota(u)\,dv + \iota(v)\,du$.
+\end{definition}
+
+The usual rules follow: $D1 = 0$, $D(u^{-1}) = -Du/u^2$, $D(u^n) = nu^{n-1}Du$; hence $C$ is a subfield, and $\Q \subseteq C$ in characteristic zero. For $\alpha \in C \setminus \{0\}$, the rescaled derivation $\alpha D$ has the same constants. For $P = \sum_j c_j T^j \in F[T]$ write $P'$ for the formal derivative and, if $F$ is $D$-stable, $P^D = \sum_j (Dc_j)T^j$. Then
+\begin{equation}
+  \label{eq:chain-rules}
+  d(P(z)) = (P')^{\iota}(\iota z)\,dz \quad \text{if } d|_F = 0, \qquad
+  D(P(z)) = P^D(z) + P'(z)\,Dz.
+\end{equation}
+
+\begin{lemma}[B01]
+\label{lem:B01}
+Let $L$ have characteristic zero, let $\iota \colon L \to M$ be an embedding into a field, and let $d_1, d_2$ be derivations along $\iota$ that agree on a subfield $F \subseteq L$. Then $d_1(z) = d_2(z)$ for every $z \in L$ algebraic over $F$.
+\end{lemma}
+
+\begin{proof}
+Put $d = d_1 - d_2$ and let $P$ be the minimal polynomial of $z$ over $F$. In characteristic zero $P' \neq 0$ has smaller degree, so $P'(z) \neq 0$. Applying~\eqref{eq:chain-rules} to $P(z) = 0$ gives $\iota(P'(z))\,d(z) = 0$, hence $d(z) = 0$.
+\end{proof}
+
+\begin{lemma}[B02]
+\label{lem:B02}
+Let $(\Omega, D)$ have characteristic zero and let $F \subseteq G$ be subfields with $F$ $D$-stable and $G$ algebraic over $F$. Then $G$ is $D$-stable. In particular, elements algebraic over $C$ are constants.
+\end{lemma}
+
+\begin{proof}
+For $z \in G$ with minimal polynomial $P$ over $F$, \eqref{eq:chain-rules} gives $Dz = -P^D(z)/P'(z) \in F(z) \subseteq G$. If $F = C$ then $P^D = 0$.
+\end{proof}
+
+\begin{lemma}[B03]
+\label{lem:B03}
+Let $K \subseteq L = K(\alpha)$ be fields of characteristic zero with $\alpha$ algebraic over $K$. Every derivation of $K$ extends to $L$, uniquely by \cref{lem:B01}.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the minimal polynomial of $\alpha$ and $w \coloneqq -P^d(\alpha)/P'(\alpha)$. The map $\Delta(q) = q^d(\alpha) + q'(\alpha)\,w$ on $K[T]$ is additive, satisfies $\Delta(qr) = q(\alpha)\Delta(r) + r(\alpha)\Delta(q)$, and vanishes on $(P)$ by the choice of $w$. It therefore descends to a derivation of $K[T]/(P) \cong L$.
+\end{proof}
+
+\begin{lemma}[B05]
+\label{lem:B05}
+Let $x, g$ be transcendental over a field $F$. If $x$ is algebraic over $F(g)$, then $g$ is algebraic over $F(x)$.
+\end{lemma}
+
+\begin{proof}
+Clearing denominators gives a nonzero $P \in F[U, V]$ with $P(g, x) = 0$. Viewed in $F(x)[U]$, some coefficient is $r(x)$ for a nonzero $r \in F[V]$, and $r(x) \neq 0$ because $x$ is transcendental over $F$. So $P(U, x)$ is a nonzero polynomial vanishing at $g$.
+\end{proof}
+
+\subsection{Lambert--Liouvillian towers}
+
+\begin{definition}
+\label{def:towers}
+For a \emph{step kind} $\kappa \in \{\cstep{prim}, \cstep{expInt}, \cstep{lambertLike}\}$ put
+\begin{equation}
+  \label{eq:stepQ}
+  Q_{\cstep{prim}}(g) = 1, \qquad Q_{\cstep{expInt}}(g) = g, \qquad Q_{\cstep{lambertLike}}(g) = \frac{g}{1+g}.
+\end{equation}
+An \emph{allowed step} $F \to G$ between subfields of $(\Omega, D)$ is either an \emph{algebraic step} ($F \subseteq G$ and $G$ is algebraic over $F$), or a \emph{generator step}: $G = F(g)$ with $Dg = c\,Q_\kappa(g)$ for some $c \in F$, where $1 + g \neq 0$ is required if $\kappa = \cstep{lambertLike}$. A subfield is \emph{reachable}, or a \emph{Lambert--Liouvillian tower}, if it is obtained from $C$ by finitely many allowed steps.
+\end{definition}
+
+The condition $1 + g \neq 0$ matters in the formalization, where division is total ($u/0 = 0$). Without it, $g = -1$ with $Dg = 0$ would count as a $\cstep{lambertLike}$ step for every $c$. Adjoining $y$ with $Dy = 1$ is a $\cstep{prim}$ step, so towers starting at $C(y)$ are reachable.
+
+\begin{lemma}[B04]
+\label{lem:B04}
+Let $g, \epsilon, h \in \Omega$ satisfy $g\epsilon = h$, $D\epsilon = \epsilon\,Dg$, $h \neq 0$ and $1 + g \neq 0$, that is, $g = W(h)$ and $\epsilon = e^{g}$ on a regular branch. Then
+\[
+  Dg = \frac{Dh}{h}\cdot\frac{g}{1 + g}.
+\]
+Hence, if $h$ lies in a $D$-stable field $F$, then $F \to F(g)$ is a $\cstep{lambertLike}$ step with $c = Dh/h$. Likewise, a regular Wright $\omega$ value, $Dg = Dh \cdot g/(1+g)$ with $h \in F$, is a $\cstep{lambertLike}$ step with $c = Dh$.
+\end{lemma}
+
+\begin{proof}
+From $Dh = \epsilon(1+g)\,Dg$ and $g\epsilon = h$ we get $g\,Dh = h(1+g)\,Dg$, and we divide by $h(1+g) \neq 0$. No division by $g$ is needed.
+\end{proof}
+
+\begin{corollary}
+\label{cor:baseOK}
+Every reachable subfield $F$ satisfies $\BaseOK(D, F)$.
+\end{corollary}
+
+\begin{proof}
+By induction. Algebraic steps preserve stability by \cref{lem:B02}. For a generator step, $Dg = c\,Q_\kappa(g) \in F(g)$ and $D(F) \subseteq F$, so the stable subfield $\{u \in F(g) : Du \in F(g)\}$ contains generators of $F(g)$.
+\end{proof}
+
+\subsection{The constant-ratio theorem}
+
+Put
+\begin{equation}
+  \label{eq:Rstar-Sstar}
+  \Rstar(a,b;x) = \frac{x^2}{ax^2 + x - b}, \qquad \Sstar(a,b;x) = a + \frac{1}{x} - \frac{b}{x^2},
+\end{equation}
+so that $\Sstar\Rstar = 1$ whenever $x \neq 0$ and $ax^2 + x - b \neq 0$, and $\partial(\Sstar(a,b;x)) = \Sstar'(a,b;x)\,\partial x$ for any derivation $\partial$ killing $a$ and $b$.
+
+\begin{theorem}[B06--B09]
+\label{thm:B09}
+Let $(\Omega, D)$ have characteristic zero, let $F \subseteq \Omega$ satisfy $\BaseOK(D, F)$, let $a, b \in C$, $c \in F$, and let $\kappa$ be a step kind. Suppose $x, g \in \Omega$ are transcendental over $F$, $x$ is algebraic over $F(g)$, $Dx = \Rstar(a,b;x)$ and $Dg = c\,Q_\kappa(g)$. Then on $L = F(g, x)$ there are a derivation $\delta$ and a constant $h \in C \setminus \{0\}$ with
+\begin{equation}
+  \label{eq:constant-ratio}
+  \delta|_F = 0, \qquad \delta g = Q_\kappa(g), \qquad \delta x = h\,\Rstar(a,b;x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Existence of $\delta$ (B06).} Since $g$ is transcendental over $F$, $Q_\kappa(g)$ is defined and nonzero, and $\delta_0(p(g)/q(g)) = Q_\kappa(g)\,(q p' - p q')(g)/q(g)^2$ is a well-defined derivation of $F(g)$ vanishing on $F$ with $\delta_0 g = Q_\kappa(g)$. By \cref{lem:B03} it extends to $L = F(g)(x)$.
+
+\emph{Commutation (B07).} $F(g)$ is $D$-stable, hence so is $L$ by \cref{lem:B02}; write $D_L = D|_L$. The commutator $[D_L, \delta]$ is a derivation of $L$. It vanishes on $F$, since $\delta$ kills $F$ and $D(F) \subseteq F$. It also vanishes at $g$: $D_L(\delta g) = Q_\kappa'(g)\,c\,Q_\kappa(g) = \delta(c\,Q_\kappa(g)) = \delta(D_L g)$, using $\delta c = 0$. By \cref{lem:B01} it vanishes at $x$, so $D_L \delta x = \delta D_L x$.
+
+\emph{Nonvanishing (B08).} If $\delta x = 0$, then $\delta$ kills $F(x)$. By \cref{lem:B05}, $g$ is algebraic over $F(x)$, so \cref{lem:B01} gives $\delta g = 0$, contradicting $Q_\kappa(g) \neq 0$.
+
+\emph{Constant ratio (B09).} Transcendence of $x$ over $F \supseteq C$ gives $x \neq 0$ and $ax^2 + x - b \neq 0$, the latter because the polynomial has linear coefficient $1$. Let $S = \Sstar(a,b;x)$ and $h = S\,\delta x$, which is nonzero. Then $\delta x = h\,\Rstar(a,b;x)$. Applying $\delta$ to $S\,D_Lx = 1$ gives $S\,\delta(D_L x) = -(\delta S)\,D_L x$, and therefore
+\[
+  D_L h = (D_L S)\,\delta x + S\,D_L\delta x
+        = \Sstar'(a,b;x)\,(D_L x)\,\delta x - \Sstar'(a,b;x)\,(\delta x)\,D_L x = 0.
+\]
+Hence $h \in C$.
+\end{proof}
+
+The argument uses only that the target equation is autonomous ($a, b \in C$) and that the generator equation has the separated form $Dg = c\,Q_\kappa(g)$ with $c \in F$; the value of $c$ plays no role. (If $c = 0$ then $g \in C \subseteq F$, which is excluded by transcendence.)

@@ -1,0 +1,156 @@
+\section{The Laurent-series obstruction and the proof of Theorem~\ref{thm:B}}
+\label{sec:obstruction}
+
+\subsection{Residues and logarithmic derivatives}
+
+Let $k$ be a field of characteristic zero. For $0 \neq f = \sum_{j \geq m} c_j X^j \in \Laurent{k}{X}$ with $c_m \neq 0$, write $\Ord f = m$, $[f]_j = c_j$, $\Res f = [f]_{-1}$, and $\partial_X f = \sum_j j c_j X^{j-1}$. Then $\partial_X$ is a derivation whose constants are exactly the constant series.
+
+\begin{lemma}[B12]
+\label{lem:B12}
+\begin{enumerate}[label=(\alph*)]
+  \item $\Res(\partial_X f) = 0$ for every $f$.
+  \item If $f \neq 0$ and $m = \Ord f$, then $\partial_X f/f = m X^{-1} + \partial_X u/u$ with $u = X^{-m}f \in \PSeries{k}{X}^\times$. Hence $\Res(\partial_X f/f) = m$ and $[\partial_X f/f]_j = 0$ for $j \leq -2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $[\partial_X f]_{-1} = 0 \cdot [f]_0$. (b) Leibniz rule applied to $f = X^m u$, where $\partial_X u / u$ is a power series.
+\end{proof}
+
+For $a, b \in k$ and $f \neq 0$ define
+\begin{equation}
+  \label{eq:targetLocal}
+  T_{a,b}(f) \coloneqq \Sstar(a,b;f)\,\partial_X f = a\,\partial_X f + b\,\partial_X(f^{-1}) + \frac{\partial_X f}{f}.
+\end{equation}
+
+\begin{lemma}[B13]
+\label{lem:B13}
+Let $f \neq 0$ with $m = \Ord f$.
+\begin{enumerate}[label=(\alph*)]
+  \item In all cases $\Res T_{a,b}(f) = m$.
+  \item If $m > 0$ and $b \neq 0$, then $[T_{a,b}(f)]_{-m-1} \neq 0$, and $-m-1 \leq -2$.
+  \item If $m < 0$ and $a \neq 0$, then $[T_{a,b}(f)]_{m-1} \neq 0$, and $m - 1 \leq -2$.
+  \item If $a \neq 0$ and $b \neq 0$, then $T_{a,b}(f)$ never has a simple pole, that is, it is never the case that $\Res T_{a,b}(f) \neq 0$ and $[T_{a,b}(f)]_j = 0$ for all $j \leq -2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) follows from \cref{lem:B12} and~\eqref{eq:targetLocal}. For $r \in \Z$ and $p \in \PSeries{k}{X}$ one has $[\partial_X(X^r p)]_{r-1} = r[p]_0$. In case (b), $f^{-1} = X^{-m}w$ with $[w]_0 \neq 0$. Here $\partial_X f$ is a power series and $[\partial_X f/f]_{-m-1} = 0$, while $[b\,\partial_X f^{-1}]_{-m-1} = -bm[w]_0 \neq 0$. Case (c) is symmetric, with the term $a\,\partial_X f$ contributing $am[u]_0 \neq 0$. For (d), split on the sign of $m$: $m > 0$ is excluded by (b), $m < 0$ by (c), and $m = 0$ by (a).
+\end{proof}
+
+The hypothesis $b \neq 0$ excludes the zeros of $f$, and $a \neq 0$ excludes its poles. By contrast, the Lambert differential $(1 + g^{-1})\,\partial_X g$ at a zero of order $r > 0$ of $g$ has residue $r$ and no further polar terms, which is a simple pole.
+
+\subsection{Transfer to the local field and the one-step theorem}
+
+\begin{lemma}[B14]
+\label{lem:B14}
+Let $L$ have characteristic zero, $F \subseteq L$, and let $\delta$ be a derivation of $L$ vanishing on $F$. Suppose $a, b, h \in F$ and $x, g \in L$ satisfy $x \neq 0$, $ax^2 + x - b \neq 0$, $Q_\kappa(g) \neq 0$, $\delta g = Q_\kappa(g)$, $\delta x = h\Rstar(a,b;x)$, and that $x$ is algebraic over $F(g)$. Then for every embedding $\iota \colon L \to \Laurent{k}{X}$ mapping $F$ to constants via $\varphi \colon F \to k$,
+\begin{equation}
+  \label{eq:local-transfer}
+  T_{\varphi(a),\varphi(b)}(\iota x) = \varphi(h)\,\frac{\partial_X(\iota g)}{Q_\kappa(\iota g)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\lambda = \partial_X(\iota g)/Q_\kappa(\iota g)$. The maps $d_1(u) = \partial_X(\iota u)$ and $d_2(u) = \lambda\,\iota(\delta u)$ are derivations along $\iota$. Both vanish on $F$, and they agree at $g$. By \cref{lem:B01} they agree at $x$, which gives $\partial_X(\iota x) = \lambda\,\varphi(h)\,\iota\Rstar(a,b;x)$; now multiply by $\iota\Sstar(a,b;x)$. Note that $\partial_X(\iota g)$ is never inverted.
+\end{proof}
+
+\begin{theorem}[B15--B16]
+\label{thm:B16}
+Let $(\Omega, D)$ have characteristic zero, $\BaseOK(D, F)$, $a, b \in C \setminus\{0\}$, $c \in F$, and let $x, g \in \Omega$ be transcendental over $F$ with $Dx = \Rstar(a,b;x)$ and $Dg = c\,Q_\kappa(g)$. Then $x$ is transcendental over $F(g)$.
+\end{theorem}
+
+\begin{proof}
+Suppose $x$ is algebraic over $F(g)$, and take $\delta, h$ from \cref{thm:B09}. Since $\varphi$ is injective, $\varphi(a)$, $\varphi(b)$ and $\varphi(h)$ are nonzero. The choice of local place depends on the step kind (\cref{tab:places}).
+
+\emph{$\kappa = \cstep{prim}$.} By \cref{lem:B05}, $L = F(x)(g)$ is finite over $F(x)$. Apply \cref{thm:B11} with $z = x$, so $m = \Ord \iota x > 0$. By~\eqref{eq:local-transfer}, $T(\iota x) = \varphi(h)\,\partial_X(\iota g)$. The left side has residue $m \neq 0$ by \cref{lem:B13}(a); the right side has residue $0$ by \cref{lem:B12}(a).
+
+\emph{$\kappa = \cstep{expInt}$.} Again use $z = x$. Now $T(\iota x) = \varphi(h)\,\partial_X(\iota g)/\iota g$. The left side has a nonzero coefficient at $-m-1 \leq -2$ by \cref{lem:B13}(b); the right side has none by \cref{lem:B12}(b).
+
+\emph{$\kappa = \cstep{lambertLike}$.} Use instead $z = g$, with $L = F(g)(x)$, so that $r = \Ord \iota g > 0$. Since $1/Q(\iota g) = 1 + (\iota g)^{-1}$,
+\[
+  T(\iota x) = \varphi(h)\Bigl(\partial_X(\iota g) + \frac{\partial_X(\iota g)}{\iota g}\Bigr).
+\]
+The right side has residue $\varphi(h)\,r \neq 0$ and vanishing coefficients at $j \leq -2$, which is a simple pole. This contradicts \cref{lem:B13}(d).
+\end{proof}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Choice of local place in the proof of \cref{thm:B16}. At $z = x$ the $\cstep{lambertLike}$ case fails, because $\iota g$ may have a pole above $x = 0$.}
+  \label{tab:places}
+  \small
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Kind & $Q_\kappa(g)$ & Place & Right side of \eqref{eq:local-transfer} & Left side & Right side \\
+    \midrule
+    $\cstep{prim}$ & $1$ & $z = x$ & $h\,\partial_X G$ & $\Res = \Ord \iota x \neq 0$ & $\Res = 0$ \\
+    $\cstep{expInt}$ & $g$ & $z = x$ & $h\,\partial_X G/G$ & $[\,\cdot\,]_{-m-1} \neq 0$ & $[\,\cdot\,]_{j} = 0$, $j \leq -2$ \\
+    $\cstep{lambertLike}$ & $g/(1+g)$ & $z = g$ & $h(\partial_X G + \partial_X G/G)$ & no simple pole & simple pole \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+
+\begin{lemma}
+\label{lem:tower-ops}
+Let $(\Omega, D)$ have characteristic zero.
+\begin{enumerate}[label=(\alph*)]
+  \item The compositum $F \vee E$ of two reachable subfields is reachable.
+  \item If $\alpha \in C \setminus \{0\}$, every $D$-reachable subfield is $\alpha D$-reachable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Induct on $E$. The base case uses $C \subseteq F$ (\cref{cor:baseOK}). An algebraic step $E_0 \to E_1$ gives an algebraic step $F \vee E_0 \to F \vee E_1$. A generator step $E_1 = E_0(g)$ gives $F \vee E_1 = (F \vee E_0)(g)$ with the same $c$. (b) Generator steps transform as $(\alpha D)g = (\alpha c)\,Q_\kappa(g)$, and $\alpha \in C \subseteq F$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:B}]
+Induct over the reachable subfield $F$. For $F = C$: $Dx = \Rstar(a,b;x) \neq 0$, so $x$ is not algebraic over $C$ by \cref{lem:B02}. An algebraic step preserves transcendence of $x$ by transitivity of algebraicity. For a generator step $F_1 \to F_1(g)$, either $g$ is algebraic over $F_1$, which reduces to the previous case, or $g$ is transcendental over $F_1$, and then \cref{thm:B16} applies with $\BaseOK(D, F_1)$ from \cref{cor:baseOK}. A tower starting at $C(y)$ with $Dy = 1$ is reachable, since $C \to C(y)$ is a $\cstep{prim}$ step. The sharpness statements are \cref{prop:B23} below.
+\end{proof}
+
+The case distinction on whether $g$ is algebraic over $F_1$ cannot be skipped: a generator step may adjoin an element that is already algebraic. The formal proof treats this branch explicitly.
+
+\subsection{Closed-form expressions}
+
+\begin{proposition}[B20]
+\label{prop:B20}
+Let $a, b \in C$, $x \neq 0$, $ax^2 + x - b \neq 0$, $Dy = 1$, and $D\ell = Dx/x$. Then $ax + b/x + \ell - y \in C$ if and only if $Dx = \Rstar(a,b;x)$.
+\end{proposition}
+
+\begin{proof}
+$D(ax + b/x + \ell - y) = x^{-2}(ax^2 + x - b)\,Dx - 1$.
+\end{proof}
+
+The formalization contains an inductive type \lean{LLWExpr} of expressions in one variable $y$ built from constants, $y$, the field operations, roots of polynomials with expression coefficients (not all zero), primitives, $\exp$, exponentials of primitives, $\log$, $W$ and $\omega$. A relation \lean{ValidEval} assigns values along any branch that is consistent with the defining differential relations. For example, $W$ applied to $v$ produces $z$ with $z\epsilon = v$, $D\epsilon = \epsilon\,Dz$, and $z = 0$ if $v = 0$; $\omega$ applied to $v$ produces $z = -1$ or $z$ with $1 + z \neq 0$ and $Dz = Dv\,z/(1+z)$.
+
+\begin{theorem}[B21--B22]
+\label{thm:B21}
+Every validly evaluated expression lies in a reachable subfield. Consequently no such expression equals a solution of~\eqref{eq:target-ode} with $a, b \in C \setminus \{0\}$. In particular, if $x$ is holomorphic near $y_0 \in \C$, with $x(y_0)$ in the slit plane $\C \setminus \R_{\leq 0}$ and $ax + b/x + \operatorname{Log} x = y$ near $y_0$, then its Taylor expansion at $y_0$ is transcendental over every Lambert--Liouvillian tower in $(\Laurent{\C}{X}, \partial_X)$.
+\end{theorem}
+
+\begin{proof}
+Structural induction, merging the towers of subexpressions with \cref{lem:tower-ops}(a) and using \cref{lem:B04} for $W$ and $\omega$; degenerate branches produce constants. For the analytic statement, the Taylor map at $y_0$ is an injective homomorphism of differential rings on germs. Differentiating the identity gives $(ax^2 + x - b)\,x' = x^2$, hence the nondegeneracy conditions at $y_0$.
+\end{proof}
+
+\subsection{Sharpness}
+
+\begin{proposition}[B23]
+\label{prop:B23}
+Let $(\Omega, D)$ be a differential field.
+\begin{enumerate}[label=(\alph*)]
+  \item If $a \in C\setminus\{0\}$, $Dg = g/(1+g)$, $g \neq 0$, $1 + g \neq 0$ (e.g.\ $g = W(ae^{y})$), then $x = g/a$ solves $Dx = \Rstar(a, 0; x)$ and lies in the one-step tower $C(g)$.
+  \item If $b \in C\setminus\{0\}$, $Dg = -g/(1+g)$, $g \neq 0$, $1 + g \neq 0$ (e.g.\ $g = W(-be^{-y})$), then $x = -b/g$ solves $Dx = \Rstar(0, b; x)$ and lies in $C(g)$.
+  \item If $Dg = g \neq 0$, then $x = g$ solves $Dx = \Rstar(0,0;x)$ and lies in $C(g)$.
+  \item In characteristic zero, $1 + 4ab = 0$ forces $a \neq 0$ and $b \neq 0$, so \cref{thm:B} applies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $ax^2 + x = g(1+g)/a$ and $Dx = g/(a(1+g)) = x^2/(ax^2 + x)$. (b) $x - b = -b(1+g)/g$ and $Dx = b\,Dg/g^2 = x^2/(x - b)$. (c) $\Rstar(0,0;g) = g$. (d) If $ab = 0$ then $1 + 4ab = 1$.
+\end{proof}
+
+\begin{remark}[Not formalized]
+\label{rem:laurent-kernels}
+The argument of \cref{lem:B13} extends to $y = P(x) + \log x$ for any Laurent polynomial $P = \sum_{j=-q}^{p} c_j x^j$ with constant coefficients, $p, q \geq 1$ and $c_p c_{-q} \neq 0$. At a zero of order $m$ the leading polar term of $\partial_X P(f)$ has order $-qm-1$, at a pole of order $|m|$ it has order $-p|m|-1$, and at a unit the residue vanishes. Hence there is again no simple pole, and the proofs of \cref{thm:B09,thm:B16} go through unchanged. This generalization is not part of the formal development.
+\end{remark}

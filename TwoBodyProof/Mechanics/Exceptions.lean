@@ -10,7 +10,7 @@ import TwoBodyProof.Mechanics.ExactSolution
 # Exceptional Cases, Global Collision-Free Regime, and Collisions (A23–A29)
 
 Contains:
-- **A23 (`zero_energy_cardano_solution` & `zero_energy_clock_strictMono`):**
+- **A23 (`zero_energy_cardano_solution`, existence and uniqueness conjuncts):**
   For `K = 0`, `F(s) = R s + p s² / 2 + μ s³ / 6` reduces via `z = s + p / μ` to the
   depressed cubic `z³ + A z + B = 0` with `A = 3 h² / μ² ≥ 0`, `Δ = (B/2)² + (A/3)³ ≥ 0`,
   and the explicit real cube-root Cardano formula solves `F(s) = Δt` **identically** and

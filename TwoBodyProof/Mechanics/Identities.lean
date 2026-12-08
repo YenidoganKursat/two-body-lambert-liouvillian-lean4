@@ -22,10 +22,10 @@ Contains:
   and `‖q‖ = ϱ` **specifically under `0 < ϱ`** (no sign assumption dropped!).
 - Physical conservation laws (**A01–A04**) along any classical collision-free solution
   `r'' = -μ • r / ‖r‖³`:
-  - `hasDerivAt_norm_twoBody` (`ρ' = P / ρ`, **A01**)
+  - `hasDerivAt_norm_of_ne_zero` (`ρ' = P / ρ`, **A01**)
   - `hasDerivAt_energy_twoBody` (`(‖v‖² - 2μ/ρ)' = 0`, **A02**)
   - `hasDerivAt_radialMomentum_twoBody` (`P' = K + μ/ρ`, **A03**)
-  - `hasDerivAt_angMom_twoBody` (`(r ×₃ v)' = 0`, **A04**)
+  - `hasDerivAt_angMom_fin3` (`(r ×₃ v)' = 0`, **A04**)
 - 3D Lagrange identity `‖r₀ ×₃ v₀‖² = R² ‖v₀‖² - p² = R² K + 2μ R - p²` (**A04**),
   Laplace–Runge–Lenz eccentricity vector `‖e‖² = 1 + K h² / μ²` (**D02**),
   nonnegativity `e² ≥ 0`, and circular equivalence `e² = 0 ↔ p = 0 ∧ R * K + μ = 0` (**D03**).
