@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme/hero_dark.png">
-  <img src="docs/figures/readme/hero_light.png" width="540" alt="Elliptic, circular, parabolic, hyperbolic and radial orbits through one initial point, all produced by the same universal formula">
+  <img src="docs/figures/readme/hero_light.png" width="600" alt="Elliptic, circular, parabolic, hyperbolic and radial orbits through one initial point, all produced by the same universal formula">
 </picture>
 
 # The Two-Body Problem over Lambert–Liouvillian Towers

@@ -121,22 +121,22 @@ def hero(theme: str) -> None:
     ax.scatter([0], [0], s=170, color=c["fg"], zorder=6)
     ax.scatter([0], [0], s=900, color=c["fg"], alpha=0.10, zorder=5, linewidths=0)
     ax.scatter([1.0], [0.0], s=60, marker="D", color=c["bg"], edgecolors=c["fg"], linewidths=1.6, zorder=7)
-    ax.annotate(r"$\mathbf{r}_0$", (1.0, 0.0), xytext=(1.10, 0.12), color=c["fg"], fontsize=17)
+    ax.annotate(r"$\mathbf{r}_0$", (1.0, 0.0), xytext=(1.10, 0.12), color=c["fg"], fontsize=20)
 
-    kw = dict(fontsize=15, fontweight="bold")
-    sub = dict(color=c["muted"], fontsize=14, va="top")
-    ax.text(-2.15, -1.40, "elliptic", color=c["ell"], **kw)
-    ax.text(-2.15, -1.50, r"$K<0$", **sub)
-    ax.annotate("circular", xy=(-0.94, 0.34), xytext=(-2.15, 0.62), color=c["accent"], fontsize=15,
+    kw = dict(fontsize=18, fontweight="bold")
+    sub = dict(color=c["muted"], fontsize=16, va="top")
+    ax.text(-2.2, -1.36, "elliptic", color=c["ell"], **kw)
+    ax.text(-2.2, -1.49, r"$K<0$", **sub)
+    ax.annotate("circular", xy=(-0.94, 0.34), xytext=(-2.2, 0.66), color=c["accent"], fontsize=18,
                 fontweight="bold", arrowprops=dict(arrowstyle="-", color=c["accent"], lw=1.2, shrinkA=2, shrinkB=1))
-    ax.text(-2.15, 0.52, r"$e=0$", **sub)
+    ax.text(-2.2, 0.53, r"$e=0$", **sub)
     ax.text(-0.10, 1.60, "parabolic", color=c["par"], ha="right", **kw)
-    ax.text(-0.10, 1.50, r"$K=0$", ha="right", **sub)
+    ax.text(-0.10, 1.47, r"$K=0$", ha="right", **sub)
     ax.text(1.02, 1.60, "hyperbolic", color=c["hyp"], **kw)
-    ax.text(1.02, 1.50, r"$K>0$", **sub)
-    ax.annotate("radial", xy=(0.62, 0.0), xytext=(1.30, -0.55), color=c["rad"], fontsize=15,
+    ax.text(1.02, 1.47, r"$K>0$", **sub)
+    ax.annotate("radial", xy=(0.62, 0.0), xytext=(1.25, -0.55), color=c["rad"], fontsize=18,
                 fontweight="bold", arrowprops=dict(arrowstyle="-", color=c["rad"], lw=1.2, shrinkA=2, shrinkB=2))
-    ax.text(1.30, -0.65, r"$h=0$", **sub)
+    ax.text(1.25, -0.68, r"$h=0$", **sub)
     fig.savefig(OUT / f"hero_{theme}.png", transparent=True)
     plt.close(fig)
     print("wrote", OUT / f"hero_{theme}.png")
