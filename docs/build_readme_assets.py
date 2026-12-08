@@ -95,7 +95,7 @@ def _faded(ax, xy, color, lw, fade=0.35):
 
 def hero(theme: str) -> None:
     c = THEMES[theme]
-    fig = plt.figure(figsize=(9.1, 7.2), dpi=220)
+    fig = plt.figure(figsize=(7.0, 5.54), dpi=286)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(*XLIM)
     ax.set_ylim(*YLIM)
@@ -147,7 +147,7 @@ def hero(theme: str) -> None:
 # ---------------------------------------------------------------------------
 def phase(theme: str) -> None:
     c = THEMES[theme]
-    fig, ax = plt.subplots(figsize=(10.5, 5.6), dpi=220)
+    fig, ax = plt.subplots(figsize=(8.4, 4.6), dpi=275)
     fig.patch.set_alpha(0.0)
     ax.set_facecolor("none")
     kmin, kmax, emax = -2.0, 2.0, 2.0
@@ -215,7 +215,7 @@ def accuracy(theme: str) -> None:
     c = THEMES[theme]
     data = json.loads((ROOT / "benchmarks" / "results" / "benchmark_results.json").read_text())
     rows = {(r["regime"], r["method"]): r for r in data["regime_summary"]}
-    fig, ax = plt.subplots(figsize=(10.5, 6.2), dpi=220)
+    fig, ax = plt.subplots(figsize=(8.6, 5.4), dpi=270)
     fig.patch.set_alpha(0.0)
     ax.set_facecolor("none")
     h = 0.19
@@ -227,12 +227,12 @@ def accuracy(theme: str) -> None:
     for yi, (reg, _) in zip(y, REGIMES):
         u = rows[(reg, METHODS[0][0])]
         d = rows[(reg, METHODS[1][0])]
-        ax.text(2.2e-8, yi + 0.05, f"{d['max_pos_err'] / u['max_pos_err']:,.0f}× more accurate",
+        ax.text(4e-8, yi + 0.07, f"{d['max_pos_err'] / u['max_pos_err']:,.0f}× more accurate",
                 color=c["fg"], fontsize=11.5, va="center", fontweight="bold")
-        ax.text(2.2e-8, yi - 0.25, f"{d['elapsed_ms'] / u['elapsed_ms']:,.0f}× faster than DOP853",
+        ax.text(4e-8, yi - 0.27, f"{d['elapsed_ms'] / u['elapsed_ms']:,.0f}× faster than DOP853",
                 color=c["muted"], fontsize=10.5, va="center")
     ax.set_xscale("log")
-    ax.set_xlim(1e-17, 1e-3)
+    ax.set_xlim(1e-17, 1e-1)
     ax.set_yticks(y)
     ax.set_yticklabels([lab for _, lab in REGIMES], color=c["fg"], fontsize=12.5)
     ax.set_xlabel("maximum position error against an 80-digit reference  (lower is better)", color=c["fg"], fontsize=12.5)
@@ -241,6 +241,7 @@ def accuracy(theme: str) -> None:
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(c["rule"])
+    ax.spines["bottom"].set_bounds(1e-17, 1e-8)
     ax.grid(axis="x", color=c["rule"], lw=0.6, alpha=0.7)
     ax.set_axisbelow(True)
     ax.set_xticks([1e-16, 1e-14, 1e-12, 1e-10, 1e-8])
