@@ -1,0 +1,155 @@
+\section{The universal solution: proof of Theorem~\ref{thm:A}}
+\label{sec:universal}
+
+Throughout, $E$ is a real inner-product space and $R, p, K, h^2, e^2$ are as in~\eqref{eq:invariants}. By Cauchy--Schwarz,
+\begin{equation}
+  \label{eq:hSq}
+  h^2 = R^2\norm{\vv_0}^2 - p^2 = R^2 K + 2\mu R - p^2 \geq 0,
+\end{equation}
+and expanding gives
+\begin{equation}
+  \label{eq:eccSq}
+  \mu^2 e^2 = \mu^2 + K h^2 = (RK + \mu)^2 - K p^2.
+\end{equation}
+If $K \geq 0$, then $e^2 \geq 1$. If $K < 0$, \eqref{eq:eccSq} is a sum of squares, so $e^2 \geq 0$ with equality if and only if $p = 0$ and $RK + \mu = 0$; these are the circular orbits.
+
+\subsection{Universal functions}
+
+With $\sigma_m(z) = \sum_{n \geq 0} z^n/(2n+m)!$ we have $S_K(s) = s\,\sigma_1(Ks^2)$, $C_K(s) = s^2\sigma_2(Ks^2)$ and $D_K(s) = s^3\sigma_3(Ks^2)$. For $K = -\omega^2 < 0$ and $K = k^2 > 0$,
+\begin{equation}
+  \label{eq:closed-forms}
+  S_K = \frac{\sin \omega s}{\omega},\ C_K = \frac{1 - \cos\omega s}{\omega^2}, \qquad
+  S_K = \frac{\sinh k s}{k},\ C_K = \frac{\cosh k s - 1}{k^2},
+\end{equation}
+and $D_K = (S_K - s)/K$; for $K = 0$ one gets $s$, $s^2/2$ and $s^3/6$. Termwise differentiation gives, for all $K \in \R$,
+\begin{equation}
+  \label{eq:universal-odes}
+  S_K' = 1 + K C_K, \quad C_K' = S_K, \quad D_K' = C_K, \quad
+  S_K^2 = 2C_K + K C_K^2, \quad S_K = s + K D_K,
+\end{equation}
+with all three functions vanishing at $s = 0$.
+
+\begin{proposition}
+\label{prop:joint-analytic}
+Each $\sigma_m$ has infinite radius of convergence. Hence $S_K(s)$, $C_K(s)$ and $D_K(s)$ are jointly real-analytic functions of $(K, s) \in \R^2$.
+\end{proposition}
+
+\subsection{The candidate trajectory}
+
+Let $\varrho$ and $F$ be as in~\eqref{eq:rho-F} and
+\[
+  \vq(s) \coloneqq \Bigl(1 - \frac{\mu}{R}C_K(s)\Bigr)\vr_0 + \bigl(R S_K(s) + p C_K(s)\bigr)\vv_0.
+\]
+
+\begin{lemma}[A01--A14]
+\label{lem:norm}
+For all $s \in \R$:
+\begin{enumerate}[label=(\alph*)]
+  \item $F' = \varrho$, $\varrho' = p(1 + K C_K) + (RK + \mu)S_K$, and $\varrho'' = K\varrho + \mu$;
+  \item $\norm{\vq(s)}^2 = \varrho(s)^2$, so $\norm{\vq(s)} = \varrho(s)$ whenever $\varrho(s) \geq 0$;
+  \item $\vq' = \varrho\,\vv_0 - \mu\,\mathbf{u}$ with $\mathbf{u} = R^{-1}S_K\,\vr_0 + C_K\,\vv_0$;
+  \item $\vq'' = K\vq - \mu\ve$, where $\ve = \mu^{-1}\bigl((\norm{\vv_0}^2 - \mu/R)\vr_0 - p\vv_0\bigr)$ is the Laplace--Runge--Lenz vector;
+  \item $\varrho\,\vq'' - \varrho'\,\vq' = -\mu\,\vq$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All parts are polynomial identities in $S = S_K(s)$ and $C = C_K(s)$ modulo~\eqref{eq:universal-odes}. For (b), with $f = 1 - \mu C/R$ and $g = RS + pC$,
+\[
+  f^2R^2 + 2fgp + g^2\Bigl(K + \frac{2\mu}{R}\Bigr) - \varrho^2 = (S^2 - 2C - KC^2)(R^2K + 2\mu R - p^2) = 0.
+\]
+For (e), $\varrho\,\vq'' - \varrho'\,\vq' = \mu(\varrho'\mathbf{u} - \varrho\mathbf{u}')$, and the coefficients of $\vr_0/R$ and $\vv_0$ reduce, using $S^2 = 2C + KC^2$, to $-(R - \mu C)$ and $-(RS + pC)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+\emph{Existence and analyticity (A15--A18).} Since $\varrho(0) = R > 0$, $I$ is an open interval containing $0$, and $F' = \varrho > 0$ on $I$. So $t = t_0 + F(s)$ is a strictly increasing bijection $I \to J$. Its inverse $s(t)$ is real-analytic by the analytic inverse function theorem, with $\dot s = 1/\varrho(s(t))$. Put $\vr(t) = \vq(s(t))$. By \cref{lem:norm}(c), $\dot\vr = \vq'(s)/\varrho(s) = \vv(t)$ as in~\eqref{eq:v-exact}. By \cref{lem:norm}(e),
+\[
+  \dot\vv = \frac{\varrho\,\vq'' - \varrho'\,\vq'}{\varrho^2}\,\dot s = -\frac{\mu\,\vq(s)}{\varrho(s)^3} = -\frac{\mu}{\norm{\vr}^3}\,\vr,
+\]
+and analyticity of $\vr, \vv, \va$ follows from \cref{prop:joint-analytic}.
+
+\emph{Uniqueness and maximality (A19).} Let $\tilde\vr$ be a collision-free solution on an open interval $\tilde J \ni t_0$. Define $\tilde s(t) = \int_{t_0}^t \norm{\tilde\vr}^{-1}$, $\tilde\vq = \tilde\vr \circ \tilde s^{-1}$ and $\tilde\varrho = \norm{\tilde\vq}$. Energy conservation gives $\tilde\varrho'' = K\tilde\varrho + \mu$ with $\tilde\varrho(0) = R$ and $\tilde\varrho'(0) = p$. If $w'' = Kw$ and $w(0) = w'(0) = 0$, then
+\[
+  \frac{d}{d\tau}\bigl[S_K(u-\tau)\,w'(\tau) + S_K'(u-\tau)\,w(\tau)\bigr] = S_K(u-\tau)\bigl(w''(\tau) - K w(\tau)\bigr) = 0,
+\]
+and comparing $\tau = u$ with $\tau = 0$ gives $w(u) = 0$. Hence $\tilde\varrho = \varrho$, so $\tilde s(\tilde J) \subseteq I$, $\tilde s^{-1} = t_0 + F$ and $\tilde J \subseteq J$. Conservation of the Laplace--Runge--Lenz vector gives $\tilde\vq'' - K\tilde\vq = \vq'' - K\vq$ with the same initial data, and the same argument yields $\tilde\vq = \vq$. This argument avoids the Picard--Lindel\"of theorem.
+
+\emph{Exceptional regimes.} Parts (i)--(iv) are \cref{thm:exceptions,thm:A23,thm:A24} below. \qed
+
+\subsection{Exceptional regimes}
+
+\begin{theorem}[A23]
+\label{thm:A23}
+Let $K = 0$ and $\Delta t \in \R$. Put $A = 3h^2/\mu^2 \geq 0$, $B = 2p^3/\mu^3 - 6Rp/\mu^2 - 6\Delta t/\mu$ and $\Delta = (B/2)^2 + (A/3)^3 \geq 0$. Then
+\[
+  s = \cbrt\bigl(-B/2 + \sqrt\Delta\bigr) + \cbrt\bigl(-B/2 - \sqrt\Delta\bigr) - p/\mu
+\]
+is the unique real solution of $F(s) = Rs + ps^2/2 + \mu s^3/6 = \Delta t$, where $\cbrt$ denotes the real cube root.
+\end{theorem}
+
+\begin{proof}
+With $z = s + p/\mu$ and $h^2 = 2\mu R - p^2$ one checks $6(F(s) - \Delta t)/\mu = z^3 + Az + B$. For the two cube roots $\alpha, \beta$, $\alpha^3 + \beta^3 = -B$ and $(\alpha\beta)^3 = -(A/3)^3$, so $\alpha\beta = -A/3$ and $\alpha + \beta$ is a root. Uniqueness holds because $z^3 + Az + B$ is strictly increasing for $A \geq 0$.
+\end{proof}
+
+When $A = 0$, i.e.\ $h^2 = 0$, the point $s = -p/\mu$ is a collision and $s(\Delta t)$ has a cube-root singularity there.
+
+\begin{theorem}[A24]
+\label{thm:A24}
+Let $R, \mu > 0$, $p \in \R$, and let $s_0$ satisfy $R + ps_0 + \mu s_0^2/2 > 0$; put $\Delta t_0 = F_0(s_0)$. There is a function $\hat s$, real-analytic at $(0, \Delta t_0)$, with $\hat s(0, \Delta t_0) = s_0$ such that $F_K(\hat s(K, \Delta t)) = \Delta t$ and $\varrho_K(\hat s(K, \Delta t)) > 0$ for all $(K, \Delta t)$ near $(0, \Delta t_0)$.
+\end{theorem}
+
+\begin{proof}
+The map $\Phi(K, s) = (K, F_K(s))$ is analytic by \cref{prop:joint-analytic}. Its derivative at $(0, s_0)$ is $(u, v) \mapsto (u, \alpha u + \beta v)$ with $\beta = \varrho_0(s_0) > 0$, which is invertible. Apply the analytic inverse function theorem and take the second component of $\Phi^{-1}$; positivity of $\varrho$ persists by continuity.
+\end{proof}
+
+\begin{theorem}[A25--A28]
+\label{thm:exceptions}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item (A25) If $e^2 = 0$, then $p = 0$, $K = -\mu/R$, $\varrho \equiv R$, $I = J = \R$, $s(t) = (t - t_0)/R$, and $\vr(t)$ is as in \cref{thm:A}(ii).
+  \item (A26) $\varrho'(s)^2 + h^2 = K\varrho(s)^2 + 2\mu\varrho(s)$ for all $s$.
+  \item (A27) If $h^2 > 0$, there is $\delta > 0$ with $\varrho \geq \delta$ on $\R$; hence $I = J = \R$ and $t_0 + F \colon \R \to \R$ is bijective.
+  \item (A28) If $\varrho(s_c) = 0$, then $h^2 = 0$, $\varrho'(s_c) = 0$,
+  \begin{equation}
+    \label{eq:collision-exact}
+    \varrho(s_c + \delta) = \mu C_K(\delta), \qquad F(s_c + \delta) - F(s_c) = \mu D_K(\delta) \qquad (\delta \in \R),
+  \end{equation}
+  and $\varrho(s_c + \delta)/\lvert F(s_c + \delta) - F(s_c)\rvert^{2/3} \to (9\mu/2)^{1/3}$ as $\delta \to 0$, $\delta \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(b) The derivative of $\varrho'^2 - K\varrho^2 - 2\mu\varrho$ is $2\varrho'(\varrho'' - K\varrho - \mu) = 0$, and its value at $0$ is $-h^2$. (c) By (b), $\varrho$ never vanishes, so $\varrho > 0$ by the intermediate value theorem. One may take $\delta = \min\{1, h^2/(2(\lvert K\rvert + 2\mu))\}$: if $\varrho(s) < \delta \leq 1$, then (b) gives $h^2 \leq (\lvert K\rvert + 2\mu)\varrho(s) < h^2/2$. Then $\lvert F(s)\rvert \geq \delta\lvert s\rvert$. (d) By (b), $h^2 = -\varrho'(s_c)^2$; since $h^2 \geq 0$, both vanish. The functions $\delta \mapsto \varrho(s_c + \delta)$ and $\mu C_K(\delta)$ solve $w'' = Kw + \mu$ with $w(0) = w'(0) = 0$, so they agree by the argument used for uniqueness; integrating gives the second identity in~\eqref{eq:collision-exact}. Finally, $C_K(\delta)/\delta^2 \to 1/2$, $D_K(\delta)/\delta^3 \to 1/6$, and $\mu^{1/3}(1/2)(1/6)^{-2/3} = (9\mu/2)^{1/3}$. (a) By~\eqref{eq:eccSq}, $p = 0$ and $RK + \mu = 0$; then $\varrho = R$ and $F(s) = RS_K + \mu(S_K - s)/K = Rs$.
+\end{proof}
+
+\begin{remark}[Not formalized]
+\label{rem:next-order}
+One more term of the series gives $C_K(\delta) = \tfrac{\delta^2}{2}(1 + \tfrac{K\delta^2}{12} + O(\delta^4))$ and $D_K(\delta) = \tfrac{\delta^3}{6}(1 + \tfrac{K\delta^2}{20} + O(\delta^4))$, hence
+\[
+  \frac{\varrho(s_c + \delta)}{\lvert t - t_c\rvert^{2/3}} = \Bigl(\frac{9\mu}{2}\Bigr)^{1/3}\Bigl(1 + \frac{K\delta^2}{20} + O(\delta^4)\Bigr).
+\]
+This refinement is checked numerically in \cref{sec:exp-collision} but is not formalized.
+\end{remark}
+
+\emph{Absolute positions (A29).} With masses $m_1, m_2 > 0$, $M = m_1 + m_2$, $\mu = GM$ and uniform centre-of-mass motion $\vR_c(t) = \vR_{c,0} + (t - t_0)\vV_c$, the bodies move along $\vr_1 = \vR_c - (m_2/M)\vr$ and $\vr_2 = \vR_c + (m_1/M)\vr$. These satisfy $m_1\ddot\vr_1 = Gm_1m_2(\vr_2 - \vr_1)/\norm{\vr_2 - \vr_1}^3 = -m_2\ddot\vr_2$.
+
+\subsection{The exponential form of the clock}
+\label{sec:H-form}
+
+Let $K \neq 0$, fix $k \in \C$ with $k^2 = K$ (so $k = i\sqrt{-K}$ for elliptic orbits) and put $H = e^{ks}$. Then $S_K = (H^2 - 1)/(2kH)$, $C_K = (H - 1)^2/(2KH)$ and $D_K = (S_K - s)/K$, whence
+\begin{equation}
+  \label{eq:rho-H}
+  2KH\varrho = (RK + \mu)(H^2 + 1) + kp(H^2 - 1) - 2\mu H.
+\end{equation}
+Substituting into $F$ and collecting terms gives, with
+\begin{equation}
+  \label{eq:canonical-ab}
+  a = -\frac{RK + \mu + kp}{2\mu}, \qquad b = \frac{RK + \mu - kp}{2\mu}, \qquad y = -\frac{k^3(t - t_0) + kp}{\mu},
+\end{equation}
+the identity
+\begin{equation}
+  \label{eq:canonical-kernel}
+  aH + \frac{b}{H} + \log H = y, \qquad\text{equivalently}\qquad H e^{aH + b/H} = e^{y},
+\end{equation}
+where $\log H = ks$. Along the physical branch, $1 + aH - b/H = -K\varrho/\mu \neq 0$. By~\eqref{eq:eccSq}, $ab = -\bigl((RK+\mu)^2 - Kp^2\bigr)/(4\mu^2) = -e^2/4$.

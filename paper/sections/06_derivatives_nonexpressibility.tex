@@ -1,0 +1,100 @@
+\section{Derivative closure and physical non-expressibility}
+\label{sec:derivatives-nonexpressibility}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+
+Let $\mathcal{D}$ be the derivation of $\Z[\mu, K, u, P]$ in \cref{thm:C}. Along a solution with $u = \norm{\vr}^{-1}$ and $P = \ip{\vr}{\vv}$,
+\[
+  \dot u = -P u^3, \qquad \dot P = \norm{\vv}^2 - \mu u = K + \mu u,
+\]
+so $\frac{d}{dt}Q(\mu, K, u, P) = (\mathcal{D}Q)(\mu, K, u, P)$ for every polynomial $Q$, by induction on $Q$. Induction on $n$, using that $J'$ is open so that~\eqref{eq:closure} holds on a neighbourhood, gives
+\[
+  \vr^{(n+1)} = (\mathcal{D}A_n)\vr + A_n\vv + (\mathcal{D}B_n)\vv - \mu u^3 B_n\vr = A_{n+1}\vr + B_{n+1}\vv. \qquad \qed
+\]
+
+\Cref{tab:C04} lists $A_n, B_n$ for $n \leq 6$. Each entry is checked in the formalization and, independently, with SymPy~\cite{meurer2017}. Giving $\mu$, $K$, $u$, $P$ the weights $1, 2, 1, 0$, the derivation $\mathcal{D}$ raises weight by $2$, so $A_n$ is homogeneous of weight $2n$ and $B_n$ of weight $2n - 2$. The numbers of monomials follow the triangular sequence $1, 3, 6, 10, 15, \dots$; we verified this symbolically up to $n = 11$. In particular
+\begin{equation}
+  \label{eq:jerk}
+  \vj = \dddot{\vr} = 3\mu P u^5\,\vr - \mu u^3\,\vv = -\frac{\mu}{\varrho^3}\Bigl(\vv - \frac{3\ip{\vr}{\vv}}{\varrho^2}\,\vr\Bigr).
+\end{equation}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{The polynomials $A_n, B_n \in \Z[\mu, K, u, P]$ of \cref{thm:C} for $n \leq 6$ (C04).}
+  \label{tab:C04}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    $n$ & $A_n$ & $B_n$ \\
+    \midrule
+    $0$ & $1$ & $0$ \\
+    $1$ & $0$ & $1$ \\
+    $2$ & $-\mu u^3$ & $0$ \\
+    $3$ & $3\mu P u^5$ & $-\mu u^3$ \\
+    $4$ & $\mu u^5(3K + 4\mu u - 15P^2u^2)$ & $6\mu P u^5$ \\
+    $5$ & $15\mu P u^7(7P^2u^2 - 3K - 4\mu u)$ & $\mu u^5(9K + 10\mu u - 45P^2u^2)$ \\
+    $6$ & $-\mu u^7(45K^2 - 630KP^2u^2 + 114K\mu u + 945P^4u^4 - 840\mu P^2u^3 + 70\mu^2u^2)$ & $30\mu P u^7(14P^2u^2 - 6K - 7\mu u)$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Reduction to the kernel}
+
+\begin{lemma}[D01--D03]
+\label{lem:D01}
+Let $\mu \neq 0$ and $k^2 = K \neq 0$ in a field of characteristic $\neq 2$, and let $a, b$ be given by~\eqref{eq:canonical-ab}. Then $ab = -e^2/4$; in particular $e^2 \neq 0$ implies $a \neq 0$ and $b \neq 0$. If moreover $(\Omega, D)$ is a differential field in which $R, K, k, \mu, p$ are constants, and $H, \varrho \neq 0$ satisfy $DH = kH/\varrho$ and~\eqref{eq:rho-H}, then for the rescaled derivation $D_y = (-\mu/k^3)\,D$,
+\[
+  aH^2 + H - b = -\frac{KH\varrho}{\mu} \neq 0, \qquad D_y H = \Rstar(a, b; H).
+\]
+\end{lemma}
+
+\begin{proof}
+The formula for $ab$ is~\eqref{eq:eccSq}. By~\eqref{eq:rho-H}, $2\mu(aH^2 + H - b) = -2KH\varrho$, and $D_yH = -\mu H/(K\varrho) = H^2/(aH^2 + H - b)$.
+\end{proof}
+
+In $\R^3$ the Laplace--Runge--Lenz vector satisfies $\norm{\ve}^2 = e^2$.
+
+\subsection{Proof of Theorem~\ref{thm:D}}
+
+\begin{theorem}[D04--D07, abstract form]
+\label{thm:D-abstract}
+Let $(\Omega, D)$ have characteristic zero, let $R, K, k, \mu, p \in C$ satisfy $k^2 = K \neq 0$, $\mu \neq 0$ and $1 + K(R^2K + 2\mu R - p^2)/\mu^2 \neq 0$, and let $H, \varrho \neq 0$ satisfy $DH = kH/\varrho$ and~\eqref{eq:rho-H}. Let $r_i, v_i, a_i \in \Omega$ ($i = 0, 1, 2$) satisfy $\varrho^2 = r_0^2 + r_1^2 + r_2^2$, $Dr_i = v_i$ and $Dv_i = a_i$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $H$ and $\varrho$ are transcendental over every reachable subfield;
+  \item the $r_i$ do not all lie in reachable subfields, and likewise for the $v_i$ and for the $a_i$;
+  \item if $r_{2,i} - r_{1,i} = r_i$, then the vectors $(r_{1,i})$ and $(r_{2,i})$ do not both have all components in reachable subfields.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By \cref{lem:D01}, $a, b \in C\setminus\{0\}$ and $D_y H = \Rstar(a,b;H)$. Every $D$-reachable field is $D_y$-reachable (\cref{lem:tower-ops}(b)), so \cref{thm:B} applies to $H$. If $\varrho$ were algebraic over a reachable $F$, then $F(\varrho)$ would be reachable. But~\eqref{eq:rho-H} reads
+\[
+  (RK + \mu + kp)H^2 - 2(\mu + K\varrho)H + (RK + \mu - kp) = 0,
+\]
+with leading coefficient $-2\mu a \neq 0$, so $H$ would be algebraic over $F(\varrho)$, a contradiction.
+(2) If $r_i \in F_i$ for reachable $F_i$, then $F = F_0 \vee F_1 \vee F_2$ is reachable (\cref{lem:tower-ops}(a)) and $\varrho$ is a root of $T^2 - \sum_i r_i^2 \in F[T]$, contradicting (1). For velocities, adjoin $r_i$ to $F_i$ by a $\cstep{prim}$ step; for accelerations, adjoin $v_i$ in the same way.
+(3) Merge the towers of $r_{1,i}$ and $r_{2,i}$ and apply (2).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:D}]
+Let $t_\ast \in J$, choose $k \in \C$ with $k^2 = K$, and expand $H(t) = e^{k s(t)}$, $\varrho(t) = \varrho(s(t))$ and the components of $\vr, \vv, \va$ in $(\Laurent{\C}{X}, \partial_X)$. These functions are smooth at $t_\ast$ (\cref{thm:A}), and the Taylor map is an injective homomorphism of differential rings, so all hypotheses of \cref{thm:D-abstract} transfer. Here $\hat H \neq 0$ and $\hat\varrho \neq 0$ have nonzero constant terms, $\partial_X\hat H = k\hat H/\hat\varrho$, and~\eqref{eq:rho-H} holds. Because the components $r_i(t)$ are real, $\varrho^2 = \sum_i r_i^2$ holds as an identity of complex-valued functions without conjugation, and hence also for the expansions.
+\end{proof}
+
+\begin{remark}
+Part (2) of \cref{thm:D-abstract} cannot be sharpened to individual components without further hypotheses. A planar orbit has $r_2 \equiv 0$, and a radial orbit along the first axis has $r_1 \equiv r_2 \equiv 0$, so in that case the whole obstruction sits in $r_0 = \pm\varrho$.
+\end{remark}
+
+\begin{example}[Radial free fall]
+For $\mu = 1$, $\vr_0 = (1, 0, 0)$ and $\vv_0 = \mathbf{0}$ one has $K = -2$, $h^2 = 0$, $e^2 = 1$ and $ab = -1/4$, so $1 + 4ab = 0$ (\cref{prop:B23}(d)). \Cref{thm:D} applies: rectilinear free fall with nonzero energy is not expressible over finite Lambert--Liouvillian towers. Within the physical region of the $(K, e^2)$ plane, the expressible cases are exactly the circular orbits ($e^2 = 0$, elementary) and the parabolic orbits ($K = 0$, algebraic via \cref{thm:A23}); see \cref{fig:landscape}(b).
+\end{example}
+
+\subsection{A one-parameter normal form}
+\label{sec:B-kappa}
+
+Setting $X = aH$, $Z = ae^{y}$ and $\kappa = ab = -e^2/4$ turns~\eqref{eq:canonical-kernel} into
+\begin{equation}
+  \label{eq:B-kappa}
+  X\exp\Bigl(X + \frac{\kappa}{X}\Bigr) = Z, \qquad \frac{dX}{dZ} = \frac{X}{Z\,(1 + X - \kappa/X)}
+\end{equation}
+(D08). For $\kappa = 0$ this is the Lambert equation $Xe^X = Z$. Let $B_\kappa$ denote a local inverse. A tower over $C(Z)$ for $d/dZ$ becomes a tower for $d/dy = Z\,d/dZ$ after adjoining $Z = ae^y$, which is an $\cstep{expInt}$ step. It follows from \cref{thm:B} that $B_\kappa$ is not expressible over finite Lambert--Liouvillian towers when $\kappa \neq 0$. The algebraic identity~\eqref{eq:B-kappa} is formalized; this change-of-variable argument is not.

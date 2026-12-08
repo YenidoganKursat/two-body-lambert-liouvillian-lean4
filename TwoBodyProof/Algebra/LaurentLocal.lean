@@ -11,7 +11,7 @@ Defines:
 - `laurentDeriv k : FieldDerivation (LaurentSeries k)`: the formal derivative `∂_U`
   (coinciding with `LaurentSeries.derivative k = LaurentSeries.hasseDeriv k 1`),
   proved to satisfy the Leibniz rule using `LaurentSeries.single_order_mul_powerSeriesPart`.
-- `laurentDeriv_constants`: in characteristic zero, `ker ∂_U` consists precisely of constant
+- `laurentDeriv_eq_zero_iff`: in characteristic zero, `ker ∂_U` consists precisely of constant
   series `HahnSeries.C c` (`c : k`).
 - `laurentRes f : k := f.coeff (-1)` and `laurentRes_deriv_zero`: `res (∂_U f) = 0`.
 - `laurent_logDeriv_decomp`: for `f ≠ 0` with `n = f.order`,
@@ -215,7 +215,7 @@ theorem laurentRes_C_mul (c : k) (f : k⸨X⸩) :
 theorem laurentRes_psToL (p : k⟦X⟧) : laurentRes (psToL p) = 0 :=
   coeff_psToL_of_neg p (by omega)
 
-/-- **B12 (`res_deriv_zero`):** Every formal derivative has zero residue. -/
+/-- **B12:** Every formal derivative has zero residue. -/
 @[simp]
 theorem laurentRes_deriv_zero (f : k⸨X⸩) : laurentRes (laurentDeriv k f) = 0 := by
   simp [laurentRes, coeff_laurentDeriv]
@@ -287,7 +287,7 @@ theorem laurent_logDeriv_decomp {f : k⸨X⸩} (hf : f ≠ 0) :
         rw [h1, h2, hvw, one_mul]
         simp [psToL]
 
-/-- **B12 (`res_logDeriv`):** For `f ≠ 0`, `res (∂_U f / f) = (f.order : k)`. -/
+/-- **B12:** For `f ≠ 0`, `res (∂_U f / f) = (f.order : k)`. -/
 theorem laurentRes_logDeriv {f : k⸨X⸩} (hf : f ≠ 0) :
     laurentRes (laurentDeriv k f / f) = (f.order : k) := by
   rcases laurent_logDeriv_decomp hf with ⟨r, hr⟩

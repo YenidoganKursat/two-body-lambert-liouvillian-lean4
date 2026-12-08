@@ -17,7 +17,7 @@ field `(Ω, D)` with constants `C = D.constants = ker D`:
 - `reachable_rescale`: nonzero constant rescaling of `D` preserves `Reachable`.
 - `lambert_w_ode` (**B04**): if `g * e = h` with `D e = e * D g`, `h ≠ 0`, `1 + g ≠ 0`, then
   `D g = (D h / h) * (g / (1 + g))` (a `LambertLike` step!).
-- `wright_omega_ode`: if `D g = D h * (g / (1 + g))`, directly a `LambertLike` step.
+- `allowedStep_wright_omega`: if `D g = D h * (g / (1 + g))`, directly a `LambertLike` step.
 - `target_transcendental_over_reachable` (**Main Theorem B**, inductive form):
   if `a, b ∈ D.constants`, `a ≠ 0`, `b ≠ 0`, `x ≠ 0`, `a * x^2 + x - b ≠ 0`,
   `D x = Rtarget a b x`, and `Reachable D F`, then `¬ IsAlgebraic F x` (and `x ∉ F`).

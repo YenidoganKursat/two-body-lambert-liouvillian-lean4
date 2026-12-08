@@ -255,7 +255,7 @@ theorem hasDerivAt_inv_norm_twoBody {r : ℝ → E} {v : E} {t : ℝ}
     field_simp [hnr]
     ring)
 
-/-- **Main Theorem C (`all_order_derivative_closure`, §I.3 & §III.2):**
+/-- **Main Theorem C (all-order derivative closure, §I.3 & §III.2):**
 On any open collision-free set `J ⊆ ℝ`, if `r, v : ℝ → E` solve the Newtonian two-body ODE
 `r' = v`, `v' = (-μ / ‖r‖³) • r` with energy constant `K = ‖v t‖² - 2μ / ‖r t‖`, then for
 **every** `n : ℕ` and every `t ∈ J`, the standard physical `n`-th derivative `iteratedDeriv n r t`

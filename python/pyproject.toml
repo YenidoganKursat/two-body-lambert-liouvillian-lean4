@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "twobody-exact"
-version = "1.0.0"
+version = "1.0.1"
 description = "Simple, exact universal Sundman-variable solver and all-order derivative calculator for the Newtonian two-body problem (paired with Lean 4 formal proofs)."
 readme = "README.md"
 authors = [{ name = "Kürşat Yenidoğan", email = "yenidogankursat@gmail.com" }]

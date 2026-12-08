@@ -1,150 +1,192 @@
-# Two-Body Problem: Exact Universal Solution & Lambert–Liouvillian Non-Expressibility (Lean 4)
+# The Two-Body Problem over Lambert–Liouvillian Towers
 
-[![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.0-12355B.svg)](https://lean-lang.org/)
-[![Sorry Count](https://img.shields.io/badge/sorry%20%2F%20admit-0-0E6B5E.svg)](PROOF_STATUS.md)
-[![Axioms](https://img.shields.io/badge/axioms-58%2F58%20standard-0E6B5E.svg)](AxiomAudit.lean)
-[![Python Tests](https://img.shields.io/badge/pytest-89%2F89%20passing-12355B.svg)](python/tests/test_twobody_exact.py)
+**One exact formula for every Kepler orbit, and a machine-checked proof that its clock cannot be inverted by any finite tower of algebraic functions, integrals, exponentials, Lambert W or Wright ω.**
+
+[![CI](https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4/actions/workflows/ci.yml/badge.svg)](https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4/actions/workflows/ci.yml)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.0-12355B.svg)](https://lean-lang.org/)
+[![sorry](https://img.shields.io/badge/sorry%20%2F%20axiom-0-0E6B5E.svg)](PROOF_STATUS.md)
+[![Axioms](https://img.shields.io/badge/axioms-standard_only-0E6B5E.svg)](AxiomAudit.lean)
+[![Tests](https://img.shields.io/badge/pytest-98_passing-12355B.svg)](python/tests/test_twobody_exact.py)
+[![Paper](https://img.shields.io/badge/paper-PDF-7A1F2B.svg)](paper/two-body-lambert-liouvillian.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8C4A00.svg)](LICENSE)
 
-> **Independent Research Monograph & Verified Artifact** — Sole Author: **Kürşat Yenidoğan** (`yenidogankursat@gmail.com`), December 2026.  
-> Developed with the joint technical assistance of **Gemini** and **GPT**; every mathematical theorem is independently kernel-verified by **Lean 4 (`v4.33.0`)** under standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
-
-📄 **[Download / Read the Full Monograph PDF (`paper/TwoBody_Lambert_Liouvillian_Monograph.pdf`)](paper/TwoBody_Lambert_Liouvillian_Monograph.pdf)**  
-📋 **[Full Verification Matrix (`PROOF_STATUS.md`)](PROOF_STATUS.md)** · **[3-Round Adversarial Audit Log (`AUDIT_LOG.md`)](AUDIT_LOG.md)**
-
----
-
-## Overview (English)
-
-This repository delivers a complete, self-contained, **unconditionally machine-verified** study of the Newtonian gravitational two-body problem $\mathbf{r}''(t) = -\mu \mathbf{r}(t) / \|\mathbf{r}(t)\|^3$:
-
-1. **Main Theorem A** *(classical astrodynamics, unified & formalized)*: Division-by-$K$-free universal exact parametric solution $\mathbf{r}(t), \mathbf{v}(t), \mathbf{a}(t)$ via entire Stumpff-type functions $S_K, C_K, D_K$ and Sundman clock $F(s) = R S_K(s) + p C_K(s) + \mu D_K(s) = t - t_0$, including Green-function uniqueness & maximality, full **$C^\omega$ real-analyticity**, exact zero-energy **Cardano cubic** (`A23`), full **bivariate real-analytic implicit function theorem** across $K = 0$ (`A24`), circular orbit (`A25`), global bijection for $h^2 > 0$ (`A27`), radial collision power law $\varrho / |t - t_c|^{2/3} \to (9\mu/2)^{1/3}$ (`A28`), and absolute two-body positions (`A29`).
-2. **Main Theorem B** *(core differential-algebraic obstruction, **unconditional**)*: In any characteristic-zero differential field $(\Omega, D)$ with constants $C = \ker D$, for $a, b \in C \setminus \{0\}$, any solution of the two-pole kernel ODE $Dx = x^2/(ax^2 + x - b)$ (equivalent to inverting $y = ax + b/x + \log x$) is **transcendental** over **every arbitrary finite tower** built from algebraic extensions (`Alg`), primitives (`Prim`), exponentials of integrals (`ExpInt`), standard **Lambert $W$**, and **Wright $\omega$** (`LambertLike`, $Dg = c\,g/(1+g)$). Local uniformization (`B11`) is proved **unconditionally** via Dedekind integral closure, DVR localization, and formal power-series embeddings — zero external algebraic-geometry axioms! Includes explicit syntax tree `LLWExpr`, holomorphic germ embedding `holoTaylor`, and sharp counterexamples (`b=0`, `a=0`, `a=b=0`, plus obstructed coalesced locus `1+4ab=0`).
-3. **Main Theorem C** *(classical recurrence, formalized)*: All-order physical derivative closure $\mathbf{r}^{(n)}(t) = A_n(\mu, K, u, P)\,\mathbf{r}(t) + B_n(\mu, K, u, P)\,\mathbf{v}(t)$ with $A_n, B_n \in \mathbb{Z}[\mu, K, u, P]$, verified explicitly for $n = 0 \dots 6$, jerk, and snap.
-4. **Main Theorem D** *(physical 3D non-expressibility)*: Whenever $K \neq 0$ and $e^2 = 1 + K h^2/\mu^2 \neq 0$ (elliptic non-circular, hyperbolic, **and** nonzero-energy radial collision $h^2=0, e^2=1$!), $ab = -e^2/4 \neq 0$. Expanding around any collision-free epoch $t_\ast$ inside $(\mathbb{C}(\!(X)\!), \partial_X)$, $\varrho(t)$ is transcendental over every finite Lambert–Liouvillian tower, and the three components of $\mathbf{r}(t)$, $\mathbf{v}(t)$, or $\mathbf{a}(t)$ cannot **simultaneously** lie in finite towers *(note: single components such as $r_2 \equiv 0$ in a planar orbit can trivially be constant — see Caveat T27)*.
-
-### Scientific Honesty & Non-Claims
-- Theorems A and C are **classical** results (Sundman, Stumpff, Goodyear, Battin) unified and formally verified — not claimed as discoveries.
-- Theorems B and D exclude **finite univariate** towers over `Alg`, `Prim`, `ExpInt`, standard Lambert $W$, and Wright $\omega$. They do **not** contradict infinite Kapteyn/Lagrange series, definite parametric contour integrals (Siewert–Burniston 1972; Philcox–Goodman–Slepian 2021), or generalized multi-parameter Lambert / $B_\kappa$ hyperfunctions.
-- Numerical benchmarks in `benchmarks/` are purely empirical checks and **never** substitutes for the Lean 4 kernel proofs.
+<p align="center">
+  <img src="docs/figures/hero_orbits.png" width="720" alt="Elliptic, parabolic, hyperbolic and radial orbits through one initial point, all generated by the same universal formula">
+  <br><sub>Every orbit above comes from the <em>same</em> four equations below; only the initial velocity changes.</sub>
+</p>
 
 ---
 
-## Kısa Özet (Türkçe)
+## The signature equations
 
-Bu depo, klasik Newton iki-cisim probleminin ($\mathbf{r}'' = -\mu \mathbf{r}/\|\mathbf{r}\|^3$) hem **$K$'ye bölme yapmayan tam evrensel Sundman çözümünü** (Ana Teorem A, tam $C^\omega$ analitiklik, $K=0$ Cardano kübik tersi, $K=0$ etrafında iki değişkenli analitik kapalı fonksiyon teoremi `A24` ve çarpışma asimptotiği `A28`) ve **tüm mertebeden fiziksel türev kapanışını** (Ana Teorem C, $A_n, B_n \in \mathbb{Z}[\mu, K, u, P]$), hem de **sonlu Lambert–Liouvillian kuleleri üzerinde ifade edilemezlik ispatını** (Ana Teorem B ve D) **Lean 4 (`v4.33.0`)** çekirdeğiyle koşulsuz doğrulamalı (`7.717` satır, `0 sorry`, `0` uyarı, `58/58` standart aksiyom) olarak sunmaktadır.
+For initial data $\mathbf r_0 \neq \mathbf 0$, $\mathbf v_0$ and $\mu > 0$, set
 
-$K \neq 0$ ve $e^2 \neq 0$ olan tüm fiziksel yörüngelerde (eliptik, hiperbolik ve sıfır-dışı enerjili radyal çarpışma $e=1$ dahil!), saat denklemi $y = aH + b/H + \log H$ ($ab = -e^2/4 \neq 0$) iki-kutuplu çekirdeğine indirgenir; $\varrho(t)$ ile eşzamanlı olarak $\mathbf{r}(t), \mathbf{v}(t), \mathbf{a}(t)$ vektörlerinin üç bileşeni cebirsel kökler, integraller, üsteller, standart Lambert $W$ ve Wright $\omega$ ile kurulan hiçbir **sonlu** kulede yer alamaz. Depoda ayrıca Türkçe özet içeren tam yayın kalitesinde **[PDF monografi](paper/TwoBody_Lambert_Liouvillian_Monograph.pdf)**, sade arayüzlü **`twobody-exact` Python paketi** (`89/89` test) ve **80 basamaklı `mpmath` referansına karşı yüksek hassasiyetli nümerik integratör kıyaslamaları** (`DOP853`, `Radau`, `RK45`, Yoshida-6/8, `RK4`, Taylor-$p$) yer almaktadır.
+```math
+R=\|\mathbf r_0\|,\qquad p=\langle\mathbf r_0,\mathbf v_0\rangle,\qquad K=\|\mathbf v_0\|^2-\frac{2\mu}{R},\qquad
+S_K(s)=\sum_{n\ge0}\frac{K^n s^{2n+1}}{(2n+1)!},\quad C_K(s)=\sum_{n\ge0}\frac{K^n s^{2n+2}}{(2n+2)!},\quad D_K(s)=\sum_{n\ge0}\frac{K^n s^{2n+3}}{(2n+3)!}.
+```
+
+The universal variable $s = s(t)$ is the unique solution of the **clock equation**, and $\varrho(s) = \|\mathbf r(t)\|$:
+
+```math
+t-t_0 \;=\; R\,S_K(s)+p\,C_K(s)+\mu\,D_K(s),\qquad \varrho(s)=R+p\,S_K(s)+(RK+\mu)\,C_K(s).
+```
+
+Then position, velocity, acceleration and jerk are, **in every regime at once** (circular, elliptic, parabolic, hyperbolic, radial), with no division by $K$ anywhere:
+
+```math
+\mathbf r(t)=\Bigl(1-\frac{\mu}{R}\,C_K(s)\Bigr)\,\mathbf r_0+\bigl(R\,S_K(s)+p\,C_K(s)\bigr)\,\mathbf v_0
+```
+
+```math
+\mathbf v(t)=\mathbf v_0-\frac{\mu}{\varrho(s)}\Bigl(\frac{S_K(s)}{R}\,\mathbf r_0+C_K(s)\,\mathbf v_0\Bigr)
+```
+
+```math
+\mathbf a(t)=-\frac{\mu}{\varrho(s)^3}\,\mathbf r(t)
+```
+
+```math
+\mathbf j(t)=\dot{\mathbf a}(t)=-\frac{\mu}{\varrho(s)^3}\Bigl(\mathbf v(t)-\frac{3\,\langle\mathbf r(t),\mathbf v(t)\rangle}{\varrho(s)^2}\,\mathbf r(t)\Bigr)
+```
+
+All higher derivatives close in the same way: $\mathbf r^{(n)}(t) = A_n\,\mathbf r(t) + B_n\,\mathbf v(t)$ with explicit integer polynomials $A_n, B_n \in \mathbb Z[\mu, K, \|\mathbf r\|^{-1}, \langle\mathbf r,\mathbf v\rangle]$ (for the jerk, $A_3 = 3\mu P u^5$, $B_3 = -\mu u^3$).
+
+Each of these four equations is a **theorem in Lean**: `physR` solves Newton's equation (`hasDerivAt_physR`, `hasDerivAt_physV`), is the unique maximal collision-free solution (`unique_and_maximal`), and the jerk formula is `physical_jerk_formula`.
 
 ---
 
-## Minimal Python API (`twobody-exact`)
+## The impossibility result
+
+Put $H = e^{ks}$ with $k^2 = K \neq 0$. The clock equation becomes the **two-pole kernel**
+
+```math
+y \;=\; aH+\frac{b}{H}+\log H,\qquad ab=-\frac{e^2}{4},\qquad y=-\frac{k^3(t-t_0)+kp}{\mu}.
+```
+
+If $a = 0$ or $b = 0$, a single Lambert $W$ solves it. When both are nonzero, the differential $(a + H^{-1} - bH^{-2})\,dH$ has *double* poles at $0$ and $\infty$, while every Lambert/Wright step produces a *simple* pole. This difference cannot be bridged:
+
+> **Theorem B (tower obstruction).** Let $(\Omega, D)$ be a differential field of characteristic zero with constants $C$, let $a, b \in C\setminus\{0\}$, and let $x \in \Omega$ satisfy
+> $$x \neq 0,\qquad ax^2 + x - b \neq 0,\qquad Dx = \frac{x^2}{ax^2 + x - b}.$$
+> Then $x$ is transcendental over **every finite tower** built from algebraic extensions, primitives, exponentials of primitives, Lambert $W$ and Wright $\omega$. Both $a \ne 0$ and $b \ne 0$ are necessary; the conditions $x \ne 0$ and $ax^2+x-b \neq 0$ cannot be dropped either ($x = 0$ solves the equation and is algebraic).
+
+> **Theorem D (physical non-expressibility).** If $K \neq 0$ and $e \neq 0$ (every non-circular ellipse, every hyperbola, and every radial orbit with nonzero energy), then around any collision-free instant, $\|\mathbf r(t)\|$ lies in no such tower, and the three Cartesian components of $\mathbf r(t)$, of $\mathbf v(t)$ or of $\mathbf a(t)$ cannot all lie in such towers.
+
+Within the physical $(K, e^2)$ plane, the only expressible cases are the circular orbits ($e = 0$, elementary) and the parabolic orbits ($K = 0$, Cardano's formula).
+
+<p align="center"><img src="benchmarks/figures/fig7_kernel_pole_landscape.png" width="860" alt="Pole structure of the kernel versus Lambert W, and the (K, e^2) phase diagram"></p>
+
+---
+
+## Results at a glance
+
+| | Statement | Nature | Lean declaration |
+|---|---|---|---|
+| **A** | Universal solution: existence, uniqueness, maximality, real-analyticity; Cardano at $K=0$; analytic across $K=0$; circular; collision law $\varrho \sim (9\mu/2)^{1/3}\lvert t-t_c\rvert^{2/3}$ | classical, formalized | `unique_and_maximal`, `analyticAt_physR_physV_physA`, `zero_energy_cardano_solution`, `collision_local_asymptotic` |
+| **B** | Two-pole kernel is transcendental over all finite Lambert–Liouvillian towers | **new proof, formalized** | `main_theorem_B_finite_tower` |
+| **C** | $\mathbf r^{(n)} = A_n\mathbf r + B_n\mathbf v$, $A_n,B_n \in \mathbb Z[\mu,K,u,P]$ | classical, formalized | `main_theorem_C_iteratedDeriv` |
+| **D** | Physical $\varrho$, $\mathbf r$, $\mathbf v$, $\mathbf a$ are not expressible (for $K\neq0$, $e\neq0$) | **new, formalized** | `main_theorem_D_physical_3D` |
+
+The proof of B avoids algebraic geometry entirely: a commuting relative derivation gives a constant ratio, local parameters are built directly from discrete valuation rings, and the contradiction is a residue/pole-order comparison in formal Laurent series.
+
+```mermaid
+flowchart LR
+  T["Tower step<br/>Alg · Prim · ExpInt · Lambert/Wright"] --> CR["Constant-ratio theorem<br/>δx = h·R(a,b;x), h ∈ C×"]
+  CR --> U["DVR local uniformization<br/>L ↪ k((X))"]
+  U --> P["Laurent comparison<br/>kernel: no simple pole<br/>Lambert: simple pole"]
+  P --> B["Theorem B<br/>induction over towers"]
+  S["Universal solution<br/>Theorem A"] --> H["Clock in H = e^{ks}<br/>ab = −e²/4"]
+  H --> D["Theorem D<br/>ρ, r, v, a not expressible"]
+  B --> D
+```
+
+---
+
+## What is verified, and what is not
+
+- **Lean 4.33.0 + mathlib** (pinned to tag `v4.33.0`), 14 modules, 7,717 lines. No `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `implemented_by` or `native_decide`.
+- **Axiom audit:** `AxiomAudit.lean` prints the axioms of 58 key declarations; each uses only `propext`, `Classical.choice`, `Quot.sound`.
+- **CI** rebuilds everything on every push with warnings as errors, scans for forbidden keywords (comment-aware), and parses the axiom report mechanically ([`ci.yml`](.github/workflows/ci.yml), [`scripts/`](scripts)).
+- **Not formalized** (paper proofs only, marked as such in the paper): the extension to general Laurent-polynomial kernels, the second-order collision asymptotics $1 + K\delta^2/20$, and the transfer of Theorem B to the one-parameter normal form $B_\kappa$.
+- **Scope.** Theorems B and D concern *finite, univariate* towers. They do not contradict infinite series (Lagrange, Kapteyn), definite integrals depending on a parameter (Siewert–Burniston 1972; Philcox–Goodman–Slepian 2021), or purpose-built special functions. Theorems A and C are classical (Sundman, Stumpff, Goodyear, Battin); the contribution there is a uniform, division-free statement and its verification.
+
+Theorem-by-theorem status: [`PROOF_STATUS.md`](PROOF_STATUS.md) · Review history: [`AUDIT_LOG.md`](AUDIT_LOG.md) · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+
+---
+
+## Python: `twobody-exact`
 
 ```python
 from twobody_exact import solve_two_body
 
-res = solve_two_body(
-    r0=[1.0, 0.0, 0.0],
-    v0=[0.0, 1.2, 0.0],
-    t=2.5,
-    mu=1.0,
-)
-print(res.regime, res.eccentricity, res.K)
-print("r(t) =", res.r, "v(t) =", res.v, "a(t) =", res.a)
-print("jerk =", res.derivative(3), "snap =", res.derivative(4))
+state = solve_two_body(r0=[1.0, 0.0, 0.0], v0=[0.0, 1.2, 0.0], t=2.5, mu=1.0)
+state.r, state.v, state.a        # position, velocity, acceleration
+state.derivative(3)              # jerk j(t), exact
+state.regime, state.eccentricity # 'elliptic', 0.44
 ```
 
-Array epochs, reusable `TwoBodyOrbit` objects, arbitrary-precision `orb.at_mp(t, dps=80)`, exact sparse polynomial derivation `derivative_polynomials(n)`, and absolute two-body motion `solve_absolute_two_body(...)` are demonstrated in [`examples/`](examples/).
+```python
+from twobody_exact import TwoBodyOrbit
+orbit = TwoBodyOrbit(["1.00000000000000000001", "0", "0"], ["0", "1", "0"], mu="1")
+orbit.at_mp("0.75", dps=80)      # 80 digits for *your* data (strings / Fraction / Decimal / mpf are exact)
+```
+
+Guarantees: queries outside the maximal collision-free interval raise `CollisionError` (never a silent post-collision continuation); an orbit is radial only if $h = 0$ up to round-off; both solvers certify convergence or raise `ConvergenceError`. Against 80-digit references the float64 solver is 119–2,985× more accurate and 6–222× faster than `DOP853` at `rtol=1e-13` across all regimes (paper, §8).
+
+| 100-orbit drift ($e = 0.75$) | Work–precision ($e = 0.5$, $e = 0.95$) |
+| :---: | :---: |
+| ![drift](benchmarks/figures/fig2_long_term_drift.png) | ![pareto](benchmarks/figures/fig3_work_precision_pareto.png) |
 
 ---
 
-## Highlight Figures (Benchmarks vs. 80-Digit `mpmath` Oracle)
+## Reproduce
 
-| 100-Orbit Secular Drift ($e = 0.75$) | Work–Precision Pareto ($e = 0.5$ & $e = 0.95$) |
-| :---: | :---: |
-| ![100-Orbit Drift](benchmarks/figures/fig2_long_term_drift.png) | ![Work-Precision Pareto](benchmarks/figures/fig3_work_precision_pareto.png) |
+```bash
+# Lean proofs and axiom audit
+lake exe cache get && lake build --wfail
+lake env lean AxiomAudit.lean | tee axioms.log && python3 scripts/check_axioms.py AxiomAudit.lean axioms.log
 
-| Near-Parabolic $K \to 0^\pm$ Stability (Theorem A24) | Two-Pole Kernel & $(K, e^2)$ Phase Diagram |
-| :---: | :---: |
-| ![Near-Parabolic Stability](benchmarks/figures/fig4_near_parabolic_stability.png) | ![Phase Diagram](benchmarks/figures/fig7_kernel_pole_landscape.png) |
+# Python package (98 tests) and examples
+pip install -e "./python[dev]" && pytest -q python/tests && python examples/quickstart.py
 
-All 7 figures (`.pdf` + 300 DPI `.png`) live in [`benchmarks/figures/`](benchmarks/figures/), produced deterministically from [`benchmarks/results/benchmark_results.json`](benchmarks/results/benchmark_results.json) (e.g., on `e = 0.5` over 20 orbits, float64 exact Sundman runs in **0.81 ms** with max error **5.32e-14**, while 50-digit `mpmath` Sundman achieves **1.31e-51** in **37.9 ms** — faster than `DOP853` at `rtol=1e-8`!).
+# Benchmarks, figures, paper
+python benchmarks/run_benchmarks.py && python benchmarks/generate_figures.py
+python paper/extract_snippets.py && (cd paper && latexmk -pdf main.tex)
+```
 
----
-
-## Repository Layout
+## Repository layout
 
 ```text
-.
-├── TwoBodyProof/                     # Lean 4.33 + mathlib4 formalization (14 modules)
-│   ├── Algebra/                      # Derivation, AlgebraicExtension, RelativeDerivation,
-│   │                                 # LaurentLocal, Uniformization (B11), PoleObstruction, Tower (Thm B)
-│   ├── Analysis/                     # ExpressionTower (B20–B23, LLWExpr, holoTaylor)
-│   └── Mechanics/                    # Identities, UniversalFunctions, ExactSolution (Thm A),
-│                                     # DerivativeClosure (Thm C), Exceptions (A23–A29, C^ω),
-│                                     # NonExpressibility (Thm D)
-├── TwoBodyProof.lean                 # Top-level library import
-├── AxiomAudit.lean                   # 58 #print axioms checks
-├── lakefile.lean / lean-toolchain    # Pinned Lean v4.33.0 & mathlib4 (db584cd6d46c)
-├── python/                           # Installable `twobody-exact` package + 89 pytest tests
-├── examples/                         # quickstart, all_regimes, derivatives, absolute_two_body
-├── benchmarks/                       # run_benchmarks.py, generate_figures.py, results/, figures/
-├── paper/
-│   ├── TwoBody_Lambert_Liouvillian_Monograph.pdf   # Compiled monograph PDF
-│   ├── main.tex / preamble.tex / references.bib    # Complete LaTeX source (26 verified refs)
-│   ├── sections/                     # Modular section files
-│   ├── extract_snippets.py           # Deterministic verbatim Lean/Python snippet extractor
-│   └── snippets/                     # Escaped verbatim snippets used during PDF compilation
-├── PROOF_STATUS.md                   # Complete theorem-by-theorem verification status
-├── AUDIT_LOG.md                      # Full record of 3 adversarial critique & revision rounds
-├── .github/workflows/ci.yml          # GitHub Actions CI (Python tests + Lean 4 verification)
-└── LICENSE                           # MIT License (Kürşat Yenidoğan, 2026)
+TwoBodyProof/Algebra/      differential fields, towers, constant ratio, DVR uniformization, Laurent obstruction, Theorem B
+TwoBodyProof/Analysis/     closed-form expression language LLWExpr, holomorphic bridge, sharpness
+TwoBodyProof/Mechanics/    universal solution (A), exceptions & analyticity, derivative closure (C), non-expressibility (D)
+AxiomAudit.lean            #print axioms for 58 declarations
+python/                    twobody-exact package and tests
+benchmarks/                benchmark harness, raw results, figures
+paper/                     LaTeX source and PDF of the paper
+scripts/                   CI checkers (forbidden tokens, axiom report)
 ```
 
 ---
 
-## Reproducing Everything Locally
+## Türkçe özet
 
-### 1. Verify Lean 4 Proofs (0 errors, 0 warnings, 58/58 standard axioms)
-```bash
-lake exe cache get
-lake build
-lake env lean AxiomAudit.lean
-```
-
-### 2. Install Python Package & Run 89 Tests + Examples
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e "./python[dev]"
-pytest -q python/tests/test_twobody_exact.py
-python examples/quickstart.py
-```
-
-### 3. Re-run Benchmarks & Regenerate All 7 Figures
-```bash
-python benchmarks/run_benchmarks.py
-python benchmarks/generate_figures.py
-```
-
-### 4. Recompile Monograph PDF (Tectonic)
-```bash
-python paper/extract_snippets.py
-cd paper && tectonic -X compile main.tex
-```
+Bu depo Newton iki-cisim problemini iki yönden ele alır. **Birincisi:** enerji sabiti $K$'ye hiç bölme yapmayan tam fonksiyonlar $S_K, C_K, D_K$ ile, yukarıdaki dört imza denklemi ($\mathbf r, \mathbf v, \mathbf a, \mathbf j$) dairesel, eliptik, parabolik, hiperbolik ve radyal bütün yörüngeleri tek formülle verir; tüm türevler $\mathbf r^{(n)} = A_n\mathbf r + B_n\mathbf v$ biçiminde kapanır. Bu kısım klasik sonuçların birleşik ve Lean'de doğrulanmış hâlidir. **İkincisi (yeni sonuç):** $H = e^{ks}$ ile saat denklemi $y = aH + b/H + \log H$ ($ab = -e^2/4$) çekirdeğine dönüşür ve $a, b \neq 0$ iken bu denklemin çözümünün cebirsel genişlemeler, integraller, üsteller, Lambert $W$ ve Wright $\omega$ ile kurulan **hiçbir sonlu kulede** bulunamayacağı ispatlanır. Dolayısıyla $K \neq 0$ ve $e \neq 0$ olan her yörüngede (radyal çarpışma dahil) $\|\mathbf r(t)\|$ böyle bir formülle ifade edilemez. Bütün ana teoremler Lean 4'te yalnızca standart aksiyomlarla doğrulanmıştır; makalede biçimselleştirilmemiş birkaç ek gözlem açıkça işaretlenmiştir. Ayrıntılar için [makaleye](paper/two-body-lambert-liouvillian.pdf) bakınız.
 
 ---
 
 ## Citation
 
-If you use this codebase, formalization, or monograph, please cite:
-
 ```bibtex
 @misc{yenidogan2026twobody,
   author       = {Yenido{\u{g}}an, K{\"u}r{\c{s}}at},
-  title        = {Exact Universal Solution, All-Order Derivative Closure, and Non-Expressibility of the Newtonian Two-Body Problem Over Finite {Lambert}--{Liouvillian} Towers: A Machine-Verified Formalization in {Lean}~4},
+  title        = {Non-expressibility of the {N}ewtonian two-body problem over finite {L}ambert--{L}iouvillian towers,
+                  with a formally verified universal solution},
   year         = {2026},
   month        = dec,
-  howpublished = {Independent Research Monograph, GitHub},
-  url          = {https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4}
+  note         = {Version 1.0.1. Lean~4 formalization and Python package},
+  howpublished = {\url{https://github.com/YenidoganKursat/two-body-lambert-liouvillian-lean4}}
 }
 ```
+
+**Author:** Kürşat Yenidoğan (yenidogankursat@gmail.com). Developed with the assistance of large language models (Gemini, GPT; the v1.0.1 review with Claude). The formal results do not depend on these tools: they are checked by the Lean kernel. MIT License.

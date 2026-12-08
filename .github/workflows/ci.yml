@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
 
+# `shell: bash` makes GitHub run `bash --noprofile --norc -eo pipefail {0}`:
+# every failing command (including one in the middle of a pipe) fails the step.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   python-tests:
     runs-on: ubuntu-latest
@@ -18,30 +24,31 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e "./python[dev]"
-      - name: Run pytest suite
-        run: pytest -v python/tests/test_twobody_exact.py
-      - name: Smoke-test examples
+      - name: Run pytest suite (warnings are errors)
+        run: python -W error -m pytest -v python/tests/test_twobody_exact.py
+      - name: Smoke-test examples (warnings are errors)
         run: |
-          python examples/quickstart.py
-          python examples/all_regimes_demo.py
-          python examples/derivatives_demo.py
-          python examples/absolute_two_body_demo.py
+          for example in examples/*.py; do
+            echo "::group::$example"
+            python -W error "$example"
+            echo "::endgroup::"
+          done
 
   lean-verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Forbid proof escape hatches (comment-aware scan)
+        run: python3 scripts/check_forbidden.py TwoBodyProof TwoBodyProof.lean AxiomAudit.lean
       - name: Install elan
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch mathlib cache & build TwoBodyProof
+      - name: Fetch mathlib cache & build TwoBodyProof (warnings are errors)
         run: |
           lake exe cache get
-          lake build
-      - name: Audit axioms & forbid sorry/admit/custom axiom
+          lake build --wfail
+      - name: Axiom audit (only propext, Classical.choice, Quot.sound)
         run: |
-          ! grep -rnE '^\s*(axiom|opaque)\b|\bsorry\b|\badmit\b|\bnative_decide\b' TwoBodyProof/ TwoBodyProof.lean AxiomAudit.lean | grep -vE 'Uniformization\.lean:14:|AxiomAudit\.lean:[68]:'
-          lake env lean AxiomAudit.lean | tee axioms.log
-          test "$(grep -c 'depends on axioms:' axioms.log)" -eq 58
-          ! grep 'depends on axioms:' axioms.log | grep -vE 'depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'
+          lake env lean AxiomAudit.lean 2>&1 | tee axioms.log
+          python3 scripts/check_axioms.py AxiomAudit.lean axioms.log
