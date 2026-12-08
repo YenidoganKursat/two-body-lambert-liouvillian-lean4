@@ -21,7 +21,7 @@ All errors below are measured against 80-digit references computed by the arbitr
 \end{figure}
 
 \subsection{Experiment 1: all regimes}
-\Cref{tab:regimes} compares the methods on seven trajectories, with 61 output times each. In maximum position error, the universal solver is more accurate than \texttt{DOP853} at $\mathrm{rtol} = 10^{-13}$ by factors between $119$ and $2{,}985$, and faster by factors between $5.8$ and $222$. It needs on average $0$ to $6.7$ Halley iterations per output time. The fixed-step Yoshida-8 scheme performs well on smooth orbits but degrades near a sharp periapsis ($e = 0.95$) and near collision. In the near-parabolic row, $\lvert\Delta K/K\rvert$ is large for every method only because a round-off error of order $10^{-16}$ in $\norm{\vv}^2 - 2\mu/\varrho$ is divided by $\lvert K\rvert = 10^{-9}$.
+\Cref{tab:regimes} compares the methods on seven trajectories, with 61 output times each. In maximum position error, the universal solver is more accurate than \texttt{DOP853} at $\mathrm{rtol} = 10^{-13}$ by factors between $119$ and $2{,}986$, and faster by factors between $5.8$ and $223$. It needs on average $0$ to $6.7$ Halley iterations per output time. The fixed-step Yoshida-8 scheme performs well on smooth orbits but degrades near a sharp periapsis ($e = 0.95$) and near collision. In the near-parabolic row, $\lvert\Delta K/K\rvert$ is large for every method only because a round-off error of order $10^{-16}$ in $\norm{\vv}^2 - 2\mu/\varrho$ is divided by $\lvert K\rvert = 10^{-9}$.
 
 \begin{table}[!htbp]
   \centering
