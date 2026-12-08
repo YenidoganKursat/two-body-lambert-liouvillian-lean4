@@ -211,7 +211,7 @@ Bu çalışma Newton iki-cisim problemine iki yönden bakar. **Birincisi:** dair
 
 ```bibtex
 @misc{yenidogan2026twobody,
-  author       = {Yenido{\u{g}}an, K{\"u}r{\c{s}}at},
+  author       = {Yenidogan, Kursat},
   title        = {Non-expressibility of the {N}ewtonian two-body problem over finite
                   {L}ambert--{L}iouvillian towers, with a formally verified universal solution},
   year         = {2026},
